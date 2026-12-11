@@ -95,10 +95,37 @@ if (navToggle) {
   navToggle.addEventListener("click", () => mainNav.classList.toggle("open"));
 }
 
+// Set your Formspree endpoint (e.g., "https://formspree.io/f/your_id") to enable direct inbox delivery:
+const FORMSPREE_ENDPOINT = "";
+
 if (consignForm) {
-  consignForm.addEventListener("submit", (e) => {
+  consignForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    formStatus.textContent = "Thank you! Our gallery team will contact you within 1 business day (or call 989-256-3040).";
+    const data = new FormData(consignForm);
+    const name = data.get("name") || "";
+    const contact = data.get("contact") || "";
+    const interest = data.get("interest") || "";
+    const message = data.get("message") || "";
+
+    if (FORMSPREE_ENDPOINT) {
+      formStatus.textContent = "Sending inquiry...";
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" }
+        });
+        if (res.ok) {
+          formStatus.textContent = "Thank you! Your inquiry has been sent to The Golden Tree.";
+          consignForm.reset();
+          return;
+        }
+      } catch (_) {}
+    }
+
+    const subject = encodeURIComponent(`Gallery Inquiry: ${interest} (${name})`);
+    const body = encodeURIComponent(`Name: ${name}\nContact: ${contact}\nInterest: ${interest}\n\nDetails:\n${message}`);
+    formStatus.innerHTML = `Inquiry prepared! <a href="mailto:?subject=${subject}&body=${body}" style="color:#D4AF37;text-decoration:underline;">Open in Email App</a> or call <a href="tel:9892563040" style="color:#D4AF37;text-decoration:underline;">989-256-3040</a>.`;
     consignForm.reset();
   });
 }

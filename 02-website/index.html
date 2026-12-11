@@ -141,11 +141,11 @@
         <p>We welcome quality consignments and curated vendor booths in downtown Gladwin.</p>
         <form id="consignForm" class="consign-form">
           <div class="form-row">
-            <label>Your Name <input type="text" required placeholder="Jane Doe" /></label>
-            <label>Phone or Email <input type="text" required placeholder="(989) 555-0142" /></label>
+            <label>Your Name <input type="text" name="name" required placeholder="Jane Doe" /></label>
+            <label>Phone or Email <input type="text" name="contact" required placeholder="(989) 555-0142" /></label>
           </div>
           <label>Interest
-            <select>
+            <select name="interest">
               <option>Consignment Opportunities</option>
               <option>Vendor Booth Rental</option>
               <option>Private Showing Appointment</option>
@@ -153,7 +153,7 @@
             </select>
           </label>
           <label>Tell us about your items or inquiry
-            <textarea rows="3" placeholder="Brief description of pieces, era, or booth needs..."></textarea>
+            <textarea name="message" rows="3" placeholder="Brief description of pieces, era, or booth needs..."></textarea>
           </label>
           <button type="submit" class="btn btn-gold">Request Gallery Consultation</button>
           <p class="form-status" id="formStatus" aria-live="polite"></p>
