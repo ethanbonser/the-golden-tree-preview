@@ -2,7 +2,9 @@
 **Business Name:** The Golden Tree — Antiques & Resale Gallery  
 **Address:** 127 E. Maple St., Gladwin, MI 48624  
 **Phone:** 989-256-3040  
-**Hours:** Monday – Saturday: 11:00 AM – 5:00 PM | Closed on Sundays | Private Showings by Appointment
+**Hours:** Monday – Saturday: 11:00 AM – 5:00 PM | Closed on Sundays | Private Showings by Appointment  
+**Website:** https://ethanbonser.github.io/the-golden-tree-preview/02-website/  
+**Mobile App:** https://ethanbonser.github.io/the-golden-tree-preview/03-mobile-app/
 
 ---
 
