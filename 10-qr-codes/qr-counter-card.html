@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Golden Tree — QR Counter Display Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #14100C;
+      --charcoal: #1E1813;
+      --gold: #D4AF37;
+      --champagne: #F3E2B3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0907;
+      color: var(--champagne);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+    .counter-card {
+      width: min(960px, 100%);
+      background: linear-gradient(160deg, var(--charcoal), var(--espresso));
+      border: 2px solid var(--gold);
+      outline: 1px solid rgba(212, 175, 55, 0.35);
+      outline-offset: -12px;
+      padding: 48px 40px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .brand {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 2.2rem;
+      letter-spacing: 0.14em;
+    }
+    .sub {
+      font-size: 0.85rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--champagne);
+      margin: 18px 0 32px;
+    }
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    .qr-box {
+      background: rgba(20, 16, 12, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 20px;
+      border-radius: 6px;
+    }
+    .qr-box img {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      border-radius: 4px;
+    }
+    .footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      padding-top: 20px;
+      font-size: 0.92rem;
+      color: var(--champagne);
+      line-height: 1.6;
+    }
+    .footer strong { color: var(--gold); }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .counter-card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="counter-card">
+    <h1 class="brand">THE GOLDEN TREE</h1>
+    <p class="sub">Antiques &amp; Resale Gallery</p>
+    <p class="tagline">Discover something worth keeping.</p>
+    <div class="qr-grid">
+      <div class="qr-box">
+        <img src="qr-website.png" alt="Website QR Code" />
+      </div>
+      <div class="qr-box">
+        <img src="qr-mobile-app.png" alt="Mobile App QR Code" />
+      </div>
+    </div>
+    <div class="footer">
+      <strong>127 E Maple St., Gladwin, MI 48624</strong> &bull; 989-256-3040<br />
+      Monday – Saturday: 11:00 AM – 5:00 PM &bull; Closed Sundays &bull; Private Showings by Appointment
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Golden Tree — Antiques &amp; Resale Gallery | Gladwin, MI</title>
+  <meta name="description" content="Discover something worth keeping at The Golden Tree Antiques & Resale Gallery in Gladwin, MI. Fine vintage jewelry, home heritage furniture, rare porcelain, consignment, and photography services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand-lockup">
+        <span class="brand-crown">THE GOLDEN TREE</span>
+        <span class="brand-sub">Antiques &amp; Resale Gallery</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="#pillars">Collections</a>
+        <a href="#treasures">Treasures</a>
+        <a href="#photography">Photography</a>
+        <a href="#consignment">Consign &amp; Booths</a>
+        <a href="#gifts">Gifts</a>
+        <a href="#visit" class="nav-cta">Visit Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="../01-brand-assets/golden-tree-hero.png" alt="The Golden Tree glowing golden oak" />
+      <div class="hero-scrim"></div>
+    </div>
+    <div class="container hero-content">
+      <p class="eyebrow">127 E Maple St. &bull; Gladwin, Michigan</p>
+      <div class="wordmark-lockup">
+        <span class="wm-the">THE</span>
+        <h1 class="metallic-gold"><span class="wm-cap">G</span>OLDEN <span class="wm-cap">T</span>REE</h1>
+        <p class="hero-subtitle">Antiques &amp; Resale Gallery</p>
+      </div>
+      <p class="hero-tagline">Discover something worth keeping.</p>
+      <p class="hero-lead">Timeless treasures. Beautiful finds. New stories.</p>
+      <div class="hero-actions">
+        <a href="#treasures" class="btn btn-gold">Explore Curated Finds</a>
+        <a href="#visit" class="btn btn-outline">Hours &amp; Directions</a>
+      </div>
+      <div class="hero-meta">
+        <span>Mon &ndash; Sat: 11:00 AM &ndash; 5:00 PM</span>
+        <span>&bull;</span>
+        <span>Closed Sundays</span>
+        <span>&bull;</span>
+        <span>989-256-3040</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pillars" id="pillars">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Our Three Pillars</span>
+        <h2>Curated Across Generations</h2>
+        <p>Every piece in our Gladwin gallery is hand-selected for craftsmanship, character, and enduring beauty.</p>
+      </div>
+      <div class="pillar-grid">
+        <article class="pillar-card">
+          <div class="pillar-img">
+            <img src="../09-photography-samples/Sample (1).png" alt="Style and Sparkle vintage jewelry" />
+          </div>
+          <div class="pillar-body">
+            <h3>Style &amp; Sparkle</h3>
+            <p>Fine &amp; Vintage Jewelry &bull; Watches &bull; Handbags &bull; Silver &amp; Brooches</p>
+          </div>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-img">
+            <img src="../09-photography-samples/Sample (2).png" alt="Home and Heritage antique lamp and furniture" />
+          </div>
+          <div class="pillar-body">
+            <h3>Home &amp; Heritage</h3>
+            <p>Furniture &bull; Lamps &bull; Decor &bull; Collectibles &amp; Vintage Kitchenware</p>
+          </div>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-img">
+            <img src="../09-photography-samples/Sample (3).png" alt="Rare Finds antique porcelain" />
+          </div>
+          <div class="pillar-body">
+            <h3>Rare Finds</h3>
+            <p>Antiques &bull; Curiosities &bull; Porcelain &bull; Fine China &amp; One-of-a-Kind Pieces</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section treasures" id="treasures">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Gallery Showcase</span>
+        <h2>Featured Treasures</h2>
+        <p>Browse recent arrivals from our gallery floor and trusted consignors.</p>
+      </div>
+      <div class="filter-bar" role="tablist" aria-label="Filter treasures">
+        <button class="filter-btn active" data-filter="all">All Finds</button>
+        <button class="filter-btn" data-filter="style">Style &amp; Sparkle</button>
+        <button class="filter-btn" data-filter="home">Home &amp; Heritage</button>
+        <button class="filter-btn" data-filter="rare">Rare Finds</button>
+      </div>
+      <div class="treasure-grid" id="treasureGrid"></div>
+    </div>
+  </section>
+
+  <section class="section photography" id="photography">
+    <div class="container split-layout">
+      <div class="split-text">
+        <span class="section-kicker">In-House Studio</span>
+        <h2>Antique &amp; Estate Photography Service</h2>
+        <p>Selling an heirloom, documenting an estate, or elevating your vendor booth? Our in-house photography service captures fine jewelry, furniture, porcelain, and collectibles in museum-grade chiaroscuro lighting.</p>
+        <ul class="gold-list">
+          <li>Macro detail shots for fine jewelry, hallmarks, and timepieces</li>
+          <li>Styled interior vignettes for furniture and lighting</li>
+          <li>High-resolution deliverables ready for appraisals, insurance, or online listings</li>
+        </ul>
+        <a href="../09-photography-samples/photography-portfolio.html" class="btn btn-gold">View Full Photography Portfolio</a>
+      </div>
+      <div class="photo-mosaic">
+        <img src="../09-photography-samples/Sample (4).png" alt="Vintage pocket watch photography sample" />
+        <img src="../09-photography-samples/Sample (5).png" alt="Victorian armchair photography sample" />
+        <img src="../09-photography-samples/Sample (6).png" alt="Sterling silver tea service photography sample" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section consignment" id="consignment">
+    <div class="container split-layout reverse">
+      <div class="consign-card">
+        <h3>Partner With Our Gallery</h3>
+        <p>We welcome quality consignments and curated vendor booths in downtown Gladwin.</p>
+        <form id="consignForm" class="consign-form">
+          <div class="form-row">
+            <label>Your Name <input type="text" required placeholder="Jane Doe" /></label>
+            <label>Phone or Email <input type="text" required placeholder="(989) 555-0142" /></label>
+          </div>
+          <label>Interest
+            <select>
+              <option>Consignment Opportunities</option>
+              <option>Vendor Booth Rental</option>
+              <option>Private Showing Appointment</option>
+              <option>Photography Service Booking</option>
+            </select>
+          </label>
+          <label>Tell us about your items or inquiry
+            <textarea rows="3" placeholder="Brief description of pieces, era, or booth needs..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-gold">Request Gallery Consultation</button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="split-text">
+        <span class="section-kicker">Sell &amp; Showcase</span>
+        <h2>Consignment &amp; Vendor Booths</h2>
+        <p>Whether you are downsizing a family estate or curating your own antique collection, The Golden Tree offers a warm, high-visibility gallery space on Maple Street.</p>
+        <div class="feature-badges">
+          <div class="badge-item">
+            <strong>Consignment</strong>
+            <span>Curated intake, professional staging, and fair transparent splits.</span>
+          </div>
+          <div class="badge-item">
+            <strong>Vendor Booths</strong>
+            <span>Dedicated gallery spaces with central checkout &amp; marketing support.</span>
+          </div>
+          <div class="badge-item">
+            <strong>Private Showings</strong>
+            <span>After-hours appointments available upon request.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gifts" id="gifts">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Share Timeless Joy</span>
+        <h2>Gift Certificates &amp; Gift Cards</h2>
+        <p>Give the joy of discovery. Available in-store as embossed gift certificates and keepsake gift cards.</p>
+      </div>
+      <div class="gift-showcase">
+        <div class="gift-item">
+          <img src="../07-gift-certificates-and-cards/gift-certificate.png" alt="The Golden Tree Gift Certificate" />
+          <span>Embossed Gallery Gift Certificate</span>
+        </div>
+        <div class="gift-item">
+          <img src="../07-gift-certificates-and-cards/gift-card-front.png" alt="The Golden Tree Gift Card" />
+          <span>Keepsake Metallic-Gold Gift Card</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section visit" id="visit">
+    <div class="container visit-grid">
+      <div class="visit-info">
+        <span class="section-kicker">Plan Your Visit</span>
+        <h2>Come Explore Your Next Great Find</h2>
+        <div class="info-block">
+          <strong>Address</strong>
+          <p>127 E Maple St., Gladwin, MI 48624</p>
+        </div>
+        <div class="info-block">
+          <strong>Gallery Hours</strong>
+          <p>Monday &ndash; Saturday: 11:00 AM &ndash; 5:00 PM<br />Closed on Sundays<br /><em>Private Showings by Appointment</em></p>
+        </div>
+        <div class="info-block">
+          <strong>Telephone</strong>
+          <p><a href="tel:9892563040" class="gold-link">989-256-3040</a></p>
+        </div>
+        <div class="visit-actions">
+          <a href="tel:9892563040" class="btn btn-gold">Call 989-256-3040</a>
+          <a href="../03-mobile-app/index.html" class="btn btn-outline">Open Mobile App</a>
+        </div>
+      </div>
+      <div class="qr-panel">
+        <div class="qr-card">
+          <img src="../10-qr-codes/qr-website.png" alt="Website QR Code" />
+        </div>
+        <div class="qr-card">
+          <img src="../10-qr-codes/qr-mobile-app.png" alt="Mobile App QR Code" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>THE GOLDEN TREE</strong> &bull; Antiques &amp; Resale Gallery</p>
+      <p>127 E Maple St., Gladwin, MI 48624 &bull; 989-256-3040 &bull; Discover something worth keeping.</p>
+      <p style="margin-top:6px;font-size:0.8rem;color:#D4AF37;">Designed &amp; Built by ChillVibez Studios</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

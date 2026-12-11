@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#14100C" />
+  <title>The Golden Tree — Mobile App</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-bar">
+      <div>
+        <span class="app-title">THE GOLDEN TREE</span>
+        <span class="app-sub">Antiques &amp; Resale Gallery</span>
+      </div>
+      <span class="open-pill" id="openPill">Gladwin, MI</span>
+    </header>
+
+    <main class="app-content">
+      <!-- HOME TAB -->
+      <section class="tab-panel active" id="tab-home">
+        <div class="hero-card">
+          <img src="../01-brand-assets/golden-tree-hero.png" alt="The Golden Tree" />
+          <div class="hero-overlay">
+            <p class="italic-tag">Discover something worth keeping.</p>
+            <h2>Timeless Treasures</h2>
+            <p class="small-copy">127 E Maple St. &bull; Mon&ndash;Sat 11 AM &ndash; 5 PM</p>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="qa-btn" data-go="treasures">Browse Finds</button>
+          <button class="qa-btn" data-go="photo">Photo Service</button>
+          <button class="qa-btn" data-go="gifts">Gift Pass</button>
+          <a class="qa-btn" href="tel:9892563040">Call Gallery</a>
+        </div>
+
+        <h3 class="sec-title">Three Gallery Pillars</h3>
+        <div class="pillar-list">
+          <div class="pillar-row">
+            <img src="../09-photography-samples/Sample (1).png" alt="Style & Sparkle" />
+            <div>
+              <strong>Style &amp; Sparkle</strong>
+              <span>Fine &amp; Vintage Jewelry, Watches, Handbags, Silver &amp; Brooches</span>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <img src="../09-photography-samples/Sample (2).png" alt="Home & Heritage" />
+            <div>
+              <strong>Home &amp; Heritage</strong>
+              <span>Furniture, Lamps, Decor, Collectibles &amp; Vintage Kitchenware</span>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <img src="../09-photography-samples/Sample (3).png" alt="Rare Finds" />
+            <div>
+              <strong>Rare Finds</strong>
+              <span>Antiques, Curiosities, Porcelain, Fine China &amp; One-of-a-Kind Pieces</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TREASURES TAB -->
+      <section class="tab-panel" id="tab-treasures">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" placeholder="Search jewelry, lamps, porcelain..." />
+        </div>
+        <div class="chip-row">
+          <button class="chip active" data-cat="all">All</button>
+          <button class="chip" data-cat="style">Style &amp; Sparkle</button>
+          <button class="chip" data-cat="home">Home &amp; Heritage</button>
+          <button class="chip" data-cat="rare">Rare Finds</button>
+          <button class="chip" data-cat="saved">Saved (<span id="savedCount">0</span>)</button>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </section>
+
+      <!-- PHOTO SERVICE TAB -->
+      <section class="tab-panel" id="tab-photo">
+        <div class="info-banner">
+          <h3>Antique &amp; Estate Photography</h3>
+          <p>Museum-grade lighting for appraisals, insurance, consignment, and collector archives.</p>
+        </div>
+        <div class="sample-stack">
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (1).png" alt="Jewelry Macro" />
+            <figcaption><strong>Macro Jewelry &amp; Watches</strong><span>Chiaroscuro velvet studio lighting</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (4).png" alt="Pocket Watch" />
+            <figcaption><strong>Heirloom Timepieces</strong><span>Crisp brass &amp; dial detail</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (6).png" alt="Silver Heirlooms" />
+            <figcaption><strong>Silver &amp; Crystal</strong><span>Editorial tabletop composition</span></figcaption>
+          </figure>
+        </div>
+        <a href="tel:9892563040" class="primary-cta">Book Photo Session: 989-256-3040</a>
+      </section>
+
+      <!-- GIFTS TAB -->
+      <section class="tab-panel" id="tab-gifts">
+        <div class="gift-card-preview">
+          <img src="../07-gift-certificates-and-cards/gift-card-front.png" alt="Digital Gift Card" />
+        </div>
+        <div class="pass-card">
+          <h3>Gallery Gift &amp; App Pass</h3>
+          <p>Show this QR code at checkout in Gladwin to share the app or redeem in-store gift perks.</p>
+          <img class="mini-qr" src="../10-qr-codes/qr-mobile-app.png" alt="Mobile App QR" />
+        </div>
+      </section>
+
+      <!-- VISIT TAB -->
+      <section class="tab-panel" id="tab-visit">
+        <div class="visit-card">
+          <h3>Visit The Gallery</h3>
+          <div class="v-row"><strong>Address</strong><span>127 E Maple St., Gladwin, MI 48624</span></div>
+          <div class="v-row"><strong>Hours</strong><span>Mon &ndash; Sat: 11:00 AM &ndash; 5:00 PM<br />Closed Sundays</span></div>
+          <div class="v-row"><strong>Private Showings</strong><span>Available by Appointment</span></div>
+          <div class="v-row"><strong>Phone</strong><span>989-256-3040</span></div>
+          <a href="tel:9892563040" class="primary-cta">Call 989-256-3040</a>
+          <a href="https://maps.google.com/?q=127+E+Maple+St+Gladwin+MI+48624" target="_blank" rel="noopener" class="secondary-cta">Open in Maps</a>
+          <p style="text-align:center;font-size:0.74rem;opacity:0.75;margin-top:14px;color:#D4AF37;">Mobile Experience by ChillVibez Studios</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="App Navigation">
+      <button class="nav-btn active" data-tab="home"><span>&#127968;</span><small>Home</small></button>
+      <button class="nav-btn" data-tab="treasures"><span>&#128142;</span><small>Treasures</small></button>
+      <button class="nav-btn" data-tab="photo"><span>&#128247;</span><small>Photo</small></button>
+      <button class="nav-btn" data-tab="gifts"><span>&#127873;</span><small>Gifts</small></button>
+      <button class="nav-btn" data-tab="visit"><span>&#128205;</span><small>Visit</small></button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

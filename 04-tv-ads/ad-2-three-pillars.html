@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV Ad 2: Three Pillars (30s) — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #14100C; color: #F3E2B3; font-family: 'Inter', sans-serif; height: 100vh; overflow: hidden; }
+    .stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+    .scene {
+      position: absolute; inset: 0; opacity: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.62); animation: zoom 8s ease-out infinite alternate; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,16,12,0.92), rgba(20,16,12,0.2)); }
+    .caption { position: relative; z-index: 2; text-align: center; padding: 4vw; max-width: 900px; }
+    .kicker { font-size: clamp(0.85rem, 1.4vw, 1.2rem); letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin-bottom: 10px; }
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      margin-bottom: 12px;
+      background: linear-gradient(180deg, #FFF7D6 0%, #F4D272 24%, #D4A438 50%, #7A4E0D 72%, #F7DF94 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.9));
+    }
+    p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.3rem, 2.5vw, 2.1rem); color: #F3E2B3; }
+    .c1 { animation: seq1 30s infinite; }
+    .c2 { animation: seq2 30s infinite; }
+    .c3 { animation: seq3 30s infinite; }
+    .c4 { animation: seq4 30s infinite; }
+    @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.09); } }
+    @keyframes seq1 { 0%, 23% { opacity: 1; } 25%, 100% { opacity: 0; } }
+    @keyframes seq2 { 0%, 23% { opacity: 0; } 25%, 48% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes seq3 { 0%, 48% { opacity: 0; } 50%, 73% { opacity: 1; } 75%, 100% { opacity: 0; } }
+    @keyframes seq4 { 0%, 73% { opacity: 0; } 75%, 98% { opacity: 1; } 100% { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="scene c1">
+      <img src="../09-photography-samples/Sample (1).png" alt="Style and Sparkle" />
+      <div class="scrim"></div>
+      <div class="caption">
+        <div class="kicker">Pillar I</div>
+        <h2>Style &amp; Sparkle</h2>
+        <p>Fine &amp; Vintage Jewelry &bull; Watches &bull; Handbags &bull; Silver &amp; Brooches</p>
+      </div>
+    </div>
+    <div class="scene c2">
+      <img src="../09-photography-samples/Sample (2).png" alt="Home and Heritage" />
+      <div class="scrim"></div>
+      <div class="caption">
+        <div class="kicker">Pillar II</div>
+        <h2>Home &amp; Heritage</h2>
+        <p>Furniture &bull; Lamps &bull; Decor &bull; Collectibles &amp; Vintage Kitchenware</p>
+      </div>
+    </div>
+    <div class="scene c3">
+      <img src="../09-photography-samples/Sample (3).png" alt="Rare Finds" />
+      <div class="scrim"></div>
+      <div class="caption">
+        <div class="kicker">Pillar III</div>
+        <h2>Rare Finds</h2>
+        <p>Antiques &bull; Curiosities &bull; Porcelain &bull; Fine China &amp; One-of-a-Kind Pieces</p>
+      </div>
+    </div>
+    <div class="scene c4">
+      <img src="../01-brand-assets/golden-tree-hero.png" alt="The Golden Tree" />
+      <div class="scrim"></div>
+      <div class="caption">
+        <div class="kicker">Come Explore Your Next Great Find</div>
+        <h2 style="color:#D4AF37;">THE GOLDEN TREE</h2>
+        <p>127 E Maple St., Gladwin, MI 48624 &bull; Mon&ndash;Sat 11 AM&ndash;5 PM &bull; 989-256-3040</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

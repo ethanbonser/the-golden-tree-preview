@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor Booth Rules &amp; Pricing Sheet — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --espresso:#14100C; --forest:#1B241E; --gold:#B8860B; --cream:#F8F2E4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:#ede6d6; color:var(--espresso); font-family:'Inter',sans-serif; font-size:13px; line-height:1.45; padding:24px; }
+    .sheet { max-width:850px; margin:0 auto; background:#fff; border:2px solid var(--espresso); outline:1px solid var(--gold); outline-offset:-8px; padding:32px 38px; }
+    .hdr { text-align:center; border-bottom:2px solid var(--gold); padding-bottom:12px; margin-bottom:16px; }
+    .hdr h1 { font-family:'Cinzel',serif; font-size:1.55rem; letter-spacing:0.1em; }
+    .hdr p { font-size:0.75rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-top:3px; }
+    .hdr h2 { font-family:'Cinzel',serif; font-size:1.08rem; color:var(--forest); margin-top:6px; }
+    .tiers { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:14px 0 18px; }
+    .tier { background:var(--cream); border:1px solid var(--gold); border-radius:4px; padding:12px; text-align:center; }
+    .tier h3 { font-family:'Cinzel',serif; font-size:0.9rem; color:var(--forest); }
+    .tier .rate { font-size:1.25rem; font-weight:700; color:var(--espresso); margin:4px 0; }
+    .tier small { font-size:0.76rem; color:#444; display:block; }
+    h3.sec { font-family:'Cinzel',serif; font-size:0.92rem; color:var(--forest); border-left:3px solid var(--gold); padding-left:8px; margin:14px 0 6px; text-transform:uppercase; }
+    ul { margin:0 0 10px 18px; }
+    li { margin-bottom:5px; }
+    .foot { border-top:1px solid var(--gold); padding-top:10px; margin-top:16px; text-align:center; font-size:0.8rem; color:#444; }
+    .print-bar { text-align:center; margin-bottom:14px; }
+    .btn { background:var(--espresso); color:#F3E2B3; border:1px solid var(--gold); padding:8px 18px; border-radius:4px; cursor:pointer; font-weight:600; }
+    [contenteditable="true"]:focus { outline:none; }
+    @media print { body { background:#fff; padding:0; } .print-bar { display:none; } .sheet { border:1px solid #000; } }
+  </style>
+</head>
+<body>
+  <div class="print-bar"><button class="btn" onclick="window.print()">Print / Save Rules &amp; Pricing Sheet</button></div>
+  <div class="sheet" contenteditable="true">
+    <div class="hdr">
+      <h1>THE GOLDEN TREE</h1>
+      <p>Antiques &amp; Resale Gallery &bull; 127 E. Maple St., Gladwin, MI 48624 &bull; 989-256-3040</p>
+      <h2>Vendor Booth Rules &amp; Monthly Pricing Sheet</h2>
+    </div>
+
+    <div class="tiers">
+      <div class="tier">
+        <h3>Showcase / Shelf</h3>
+        <div class="rate">$55 / mo</div>
+        <small>Locked glass case or curated shelf + 10% commission</small>
+      </div>
+      <div class="tier">
+        <h3>Standard Booth (6'&times;8')</h3>
+        <div class="rate">$125 / mo</div>
+        <small>48 sq ft gallery space + 10% commission</small>
+      </div>
+      <div class="tier">
+        <h3>Corner Gallery (8'&times;10')</h3>
+        <div class="rate">$185 / mo</div>
+        <small>80 sq ft prime corner + 10% commission</small>
+      </div>
+    </div>
+
+    <h3 class="sec">1. Display &amp; Staging Standards</h3>
+    <ul>
+      <li>Merchandise must align with our three gallery pillars: <strong>Style &amp; Sparkle</strong> (jewelry, watches, handbags, silver), <strong>Home &amp; Heritage</strong> (furniture, lamps, decor, vintage kitchenware), and <strong>Rare Finds</strong> (antiques, porcelain, fine china, curiosities).</li>
+      <li>All items must be clean, dust-free, and tastefully staged. Battery-operated warm accent lighting is encouraged; no exposed extension cords across aisles.</li>
+      <li>No counterfeit items, hazardous materials, or unapproved clearance bins.</li>
+    </ul>
+
+    <h3 class="sec">2. Tagging &amp; Restocking Procedures</h3>
+    <ul>
+      <li>Every item must carry a legible <strong>Golden Tree Inventory Tag</strong> showing your <strong>Vendor Code</strong>, <strong>Item ID</strong>, <strong>Category</strong>, and firm <strong>Price</strong>. Untagged items cannot be sold at checkout.</li>
+      <li>Restocking and booth refreshes are welcome <strong>Monday – Saturday, 11:00 AM – 5:00 PM</strong>. Large furniture moves should be scheduled prior to 11:00 AM or after 5:00 PM by calling <strong>989-256-3040</strong>.</li>
+      <li>Keep aisles clear and return any gallery carts or step stools after restocking.</li>
+    </ul>
+
+    <h3 class="sec">3. Rent, Commission &amp; Payout Schedule</h3>
+    <ul>
+      <li>Monthly booth rent is due on the <strong>1st of each month</strong> (or deducted directly from prior-month sales upon written request).</li>
+      <li>A <strong>10% gallery commission</strong> covers central POS checkout, credit/debit processing fees, bags/wrapping, and store-wide marketing.</li>
+      <li><strong>Payouts:</strong> Itemized vendor payout statements and checks are issued by the <strong>10th of each month</strong> for the prior calendar month's settled sales.</li>
+      <li><strong>Notice:</strong> A 30-day written notice is required prior to vacating a booth.</li>
+    </ul>
+
+    <div class="foot">
+      <strong>The Golden Tree — Antiques &amp; Resale Gallery</strong> &bull; Mon&ndash;Sat: 11:00 AM &ndash; 5:00 PM &bull; Closed Sundays &bull; <em>"Discover something worth keeping."</em>
+    </div>
+  </div>
+</body>
+</html>

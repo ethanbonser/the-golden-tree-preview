@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV Ad 3: Consignment, Gifts &amp; Visit (15s) — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #14100C; color: #F3E2B3; font-family: 'Inter', sans-serif; height: 100vh; overflow: hidden; }
+    .stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+    .slide { position: absolute; inset: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5vw; }
+    .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.45); z-index: 0; }
+    .content { position: relative; z-index: 2; max-width: 900px; }
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4.6vw, 4rem);
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #FFF7D6 0%, #F4D272 24%, #D4A438 50%, #7A4E0D 72%, #F7DF94 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.9));
+    }
+    p { font-size: clamp(1.1rem, 2.2vw, 1.8rem); color: #F8F2E4; line-height: 1.6; }
+    .s1 { animation: a1 15s infinite; }
+    .s2 { animation: a2 15s infinite; }
+    .s3 { animation: a3 15s infinite; }
+    @keyframes a1 { 0%, 31% { opacity: 1; } 34%, 100% { opacity: 0; } }
+    @keyframes a2 { 0%, 32% { opacity: 0; } 35%, 65% { opacity: 1; } 68%, 100% { opacity: 0; } }
+    @keyframes a3 { 0%, 66% { opacity: 0; } 70%, 98% { opacity: 1; } 100% { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="slide s1">
+      <img src="../09-photography-samples/Sample (5).png" alt="Consignment and Booths" />
+      <div class="content">
+        <h2>Consignment &amp; Vendor Booths</h2>
+        <p>Turn cherished heirlooms into new stories inside Gladwin's premier antique gallery.</p>
+      </div>
+    </div>
+    <div class="slide s2">
+      <img src="../09-photography-samples/Sample (6).png" alt="Gift Certificates and Photography" />
+      <div class="content">
+        <h2>Gift Cards &amp; Estate Photography</h2>
+        <p>Share timeless treasures with embossed gift certificates &amp; studio-lit photography.</p>
+      </div>
+    </div>
+    <div class="slide s3">
+      <img src="../01-brand-assets/golden-tree-hero.png" alt="Visit The Golden Tree" />
+      <div class="content">
+        <h2>THE GOLDEN TREE</h2>
+        <p>127 E Maple St., Gladwin, MI 48624 &bull; Mon&ndash;Sat 11 AM&ndash;5 PM<br /><strong>989-256-3040</strong> &bull; Private Showings by Appointment</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

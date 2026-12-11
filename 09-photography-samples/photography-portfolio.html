@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photography Service Samples — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --espresso: #14100C; --charcoal: #1E1813; --gold: #D4AF37; --champagne: #F3E2B3; --parchment: #F8F2E4; --border: rgba(212,175,55,0.3); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--espresso); color: var(--champagne); font-family: 'Inter', sans-serif; line-height: 1.6; }
+    .container { width: min(1160px, 92%); margin: 0 auto; padding: 48px 0; }
+    header { text-align: center; margin-bottom: 44px; }
+    .kicker { font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); }
+    h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: clamp(2rem, 4vw, 3rem); margin: 8px 0; }
+    .lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.45rem; color: var(--parchment); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 52px; }
+    .card {
+      background: var(--charcoal); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+      cursor: pointer; transition: transform 0.25s, border-color 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .card img { width: 100%; height: 250px; object-fit: cover; display: block; }
+    .card-body { padding: 18px; }
+    .card-body h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.15rem; margin-bottom: 6px; }
+    .card-body p { font-size: 0.88rem; opacity: 0.88; }
+    .packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .pkg {
+      background: var(--charcoal); border: 1px solid var(--border); border-radius: 8px; padding: 24px;
+    }
+    .pkg h4 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.2rem; margin-bottom: 8px; }
+    .pkg .price { font-size: 1.5rem; font-weight: 700; color: var(--parchment); margin-bottom: 12px; }
+    .pkg ul { list-style: none; font-size: 0.88rem; }
+    .pkg li { margin-bottom: 6px; padding-left: 16px; position: relative; }
+    .pkg li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); }
+    .lightbox {
+      display: none; position: fixed; inset: 0; background: rgba(10,8,6,0.92); z-index: 100;
+      align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 85vh; border: 2px solid var(--gold); border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="kicker">The Golden Tree Studio</span>
+      <h1>Antique &amp; Estate Photography Samples</h1>
+      <p class="lead">Editorial lighting and museum-grade detail for appraisals, consignment, and collectors.</p>
+    </header>
+
+    <section class="grid">
+      <article class="card" onclick="openBox('Sample (1).png')">
+        <img src="Sample (1).png" alt="Fine Jewelry Macro" />
+        <div class="card-body">
+          <h3>01. Fine Jewelry &amp; Watches Macro</h3>
+          <p>Dark espresso velvet staging with warm chiaroscuro key light to highlight filigree, pearls, and dial engravings.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox('Sample (2).png')">
+        <img src="Sample (2).png" alt="Home and Heritage" />
+        <div class="card-body">
+          <h3>02. Lighting &amp; Interior Vignettes</h3>
+          <p>Balanced ambient &amp; practical lamp exposure capturing stained-glass warmth and mahogany grain.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox('Sample (3).png')">
+        <img src="Sample (3).png" alt="Rare Porcelain" />
+        <div class="card-body">
+          <h3>03. Porcelain &amp; Fine China</h3>
+          <p>Soft diffused museum spotlighting that preserves delicate gold gilt trim without harsh specular glare.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox('Sample (4).png')">
+        <img src="Sample (4).png" alt="Pocket Watch Studio" />
+        <div class="card-body">
+          <h3>04. Horology &amp; Curiosities</h3>
+          <p>Directional studio light on parchment and aged leather for crisp Roman numeral and brass patina detail.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox('Sample (5).png')">
+        <img src="Sample (5).png" alt="Furniture Craft" />
+        <div class="card-body">
+          <h3>05. Heirloom Furniture &amp; Mirrors</h3>
+          <p>Architectural gallery framing showcasing hand-carved woodwork, upholstery texture, and gilded frames.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox('Sample (6).png')">
+        <img src="Sample (6).png" alt="Silver Heirlooms" />
+        <div class="card-body">
+          <h3>06. Sterling Silver &amp; Crystal</h3>
+          <p>Controlled reflection gradient lighting for polished silver hollowware and cut-crystal decanters.</p>
+        </div>
+      </article>
+    </section>
+
+    <header style="margin-bottom:28px;">
+      <span class="kicker">Client &amp; Field Portfolio</span>
+      <h2 style="font-family:'Cinzel',serif;color:var(--gold);font-size:clamp(1.5rem,3vw,2.2rem);margin:6px 0;">Real-World &amp; Studio Photography Samples</h2>
+      <p class="lead">Additional gallery &amp; field captures from our photography portfolio.</p>
+    </header>
+
+    <section class="grid">
+      <article class="card" onclick="openBox('Sample (6).jpg')">
+        <img src="Sample (6).jpg" alt="Portfolio Sample 07" loading="lazy" />
+        <div class="card-body">
+          <h3>07. Natural Light Capture</h3>
+          <p>Crisp detail and balanced exposure for authentic product &amp; gallery presentation.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox('Sample (2).JPG')">
+        <img src="Sample (2).JPG" alt="Portfolio Sample 08" loading="lazy" />
+        <div class="card-body">
+          <h3>08. Gallery Detail Study</h3>
+          <p>High-resolution framing tailored for listings, appraisals, and print catalogs.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox('Sample (4).JPG')">
+        <img src="Sample (4).JPG" alt="Portfolio Sample 09" loading="lazy" />
+        <div class="card-body">
+          <h3>09. Ambient Composition</h3>
+          <p>Warm depth-of-field styling showcasing texture, character, and craftsmanship.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox('Sample (3).JPG')">
+        <img src="Sample (3).JPG" alt="Portfolio Sample 10" loading="lazy" />
+        <div class="card-body">
+          <h3>10. Showcase Perspective</h3>
+          <p>Clean composition ready for Facebook Marketplace, web galleries, and social posts.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox('Sample (5).JPG')">
+        <img src="Sample (5).JPG" alt="Portfolio Sample 11" loading="lazy" />
+        <div class="card-body">
+          <h3>11. Classic Framing</h3>
+          <p>Balanced contrast and color accuracy for consignors and collectors.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox('Sample (1).jpeg')">
+        <img src="Sample (1).jpeg" alt="Portfolio Sample 12" loading="lazy" />
+        <div class="card-body">
+          <h3>12. Editorial Styling</h3>
+          <p>Rich mood and lighting designed to make vintage pieces stand out.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox('Sample (1).webp')">
+        <img src="Sample (1).webp" alt="Portfolio Sample 13" loading="lazy" />
+        <div class="card-body">
+          <h3>13. Curated Feature Shot</h3>
+          <p>Polished digital-ready capture for online stores and promotional flyers.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox('Sample (1).jpg')">
+        <img src="Sample (1).jpg" alt="Portfolio Sample 14" loading="lazy" />
+        <div class="card-body">
+          <h3>14. Studio Archive Shot</h3>
+          <p>Compact, fast-loading web preview alongside full-resolution archival files.</p>
+        </div>
+      </article>
+    </section>
+
+    <header style="margin-bottom:24px;">
+      <span class="kicker">Gladwin &amp; Mid-Michigan Local Rates</span>
+      <h2 style="font-family:'Cinzel',serif;color:var(--gold);font-size:clamp(1.5rem,3vw,2.2rem);margin:6px 0;">Affordable Michigan Photography Packages</h2>
+    </header>
+
+    <section class="packages">
+      <div class="pkg">
+        <h4>Single Item / Quick Listing</h4>
+        <div class="price">$15 / piece</div>
+        <ul>
+          <li>3&ndash;5 high-resolution edited angles</li>
+          <li>Detail, maker's mark &amp; hallmark shots</li>
+          <li>24&ndash;48 hr digital delivery</li>
+        </ul>
+      </div>
+      <div class="pkg">
+        <h4>Consignor &amp; Booth Pack</h4>
+        <div class="price">$65 / 10 pieces</div>
+        <ul>
+          <li>Just $6.50/item for Mid-Michigan vendors</li>
+          <li>Styled gallery vignette + detail shots</li>
+          <li>Web, Marketplace &amp; print-ready exports</li>
+        </ul>
+      </div>
+      <div class="pkg">
+        <h4>Estate &amp; Collection Archive</h4>
+        <div class="price">Starting at $125</div>
+        <ul>
+          <li>Gladwin &amp; Mid-Michigan on-site or in-gallery</li>
+          <li>Insurance &amp; appraisal photo documentation</li>
+          <li>Call 989-256-3040 to schedule</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lbImg" src="" alt="Enlarged Sample" />
+  </div>
+  <footer style="text-align:center;padding:24px 0 36px;font-size:0.84rem;color:#D4AF37;opacity:0.9;">
+    Portfolio Showcase by ChillVibez Studios
+  </footer>
+  <script>
+    function openBox(src) {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+  </script>
+</body>
+</html>

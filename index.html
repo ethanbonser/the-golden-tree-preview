@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Golden Tree — Complete Brand Suite Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --espresso: #14100C; --charcoal: #1E1813; --gold: #D4AF37; --champagne: #F3E2B3; --parchment: #F8F2E4; --border: rgba(212,175,55,0.32); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--espresso); color: var(--champagne); font-family: 'Inter', sans-serif; line-height: 1.6; }
+    .container { width: min(1180px, 92%); margin: 0 auto; padding: 48px 0; }
+    .hero {
+      position: relative; border: 1px solid var(--gold); border-radius: 10px; overflow: hidden;
+      margin-bottom: 40px; text-align: center; padding: 64px 24px;
+      background: linear-gradient(rgba(20,16,12,0.58), rgba(20,16,12,0.92)), url('01-brand-assets/golden-tree-hero.png') center/cover;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+      letter-spacing: 0.1em;
+      background: linear-gradient(180deg, #FFF7D6 0%, #F4D272 22%, #D4A438 48%, #7A4E0D 68%, #C9962C 86%, #F7DF94 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.92));
+    }
+    .wm-the { display: inline-flex; align-items: center; gap: 12px; font-family: 'Cinzel', serif; font-size: 0.95rem; letter-spacing: 0.25em; color: #F4D272; margin-bottom: 4px; }
+    .wm-the::before, .wm-the::after { content: ""; width: 48px; height: 1px; background: linear-gradient(90deg, transparent, #F4D272, transparent); }
+    .wm-cap { font-size: 1.18em; }
+    .sub { font-size: 0.9rem; letter-spacing: 0.28em; text-transform: uppercase; margin-top: 6px; }
+    .tag { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.6rem; color: var(--parchment); margin: 14px 0 24px; }
+    .pdf-btn {
+      display: inline-block; background: var(--gold); color: var(--espresso); padding: 13px 28px;
+      border-radius: 4px; font-weight: 700; text-decoration: none; letter-spacing: 0.05em;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--charcoal); border: 1px solid var(--border); border-radius: 8px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { font-size: 0.88rem; opacity: 0.88; margin-bottom: 16px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a {
+      font-size: 0.8rem; color: var(--gold); border: 1px solid var(--border); padding: 6px 11px;
+      border-radius: 4px; text-decoration: none;
+    }
+    .links a:hover { background: var(--gold); color: var(--espresso); font-weight: 600; }
+    footer { text-align: center; margin-top: 44px; font-size: 0.86rem; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <span class="wm-the">THE</span>
+      <h1><span class="wm-cap">G</span>OLDEN <span class="wm-cap">T</span>REE</h1>
+      <p class="sub">Antiques &amp; Resale Gallery &bull; Brand Suite (v1.0.0)</p>
+      <p style="font-size:0.82rem;letter-spacing:0.16em;text-transform:uppercase;color:#F4D272;margin-top:6px;">Prepared by ChillVibez Studios</p>
+      <p class="tag">Discover something worth keeping.</p>
+      <a class="pdf-btn" href="11-brand-book/The-Golden-Tree-Brand-Book.pdf" target="_blank">Open Complete Brand Book PDF</a>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <h2>1. Mobile App (PWA)</h2>
+          <p>Mobile-first gallery experience with Treasures catalog, saved favorites, Photo Service booking, Gift Pass, and one-tap Visit.</p>
+        </div>
+        <div class="links">
+          <a href="03-mobile-app/index.html" target="_blank">Launch Mobile App</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>2. TV Commercials Suite</h2>
+          <p>Three 16:9 animated HTML5 commercial spots (15s, 30s, 15s) plus voiceover scripts and storyboards.</p>
+        </div>
+        <div class="links">
+          <a href="04-tv-ads/tv-ads-showcase.html" target="_blank">Open TV Player</a>
+          <a href="04-tv-ads/tv-ad-scripts.md" target="_blank">Scripts</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>3. Digital &amp; Service Hours Flyers</h2>
+          <p>High-resolution 8.5"&times;11" digital flyer and dedicated Service Hours &amp; Appointments flyer.</p>
+        </div>
+        <div class="links">
+          <a href="05-print-and-digital-flyers/flyer-digital.html" target="_blank">Main Flyer</a>
+          <a href="05-print-and-digital-flyers/service-hours-flyer.html" target="_blank">Hours Flyer</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>4. Lawn Sign, Desk Banner &amp; Flag</h2>
+          <p>24"&times;18" directional Lawn Sign with arrow, 6'&times;2' Store Desk Banner, and vertical storefront Flag.</p>
+        </div>
+        <div class="links">
+          <a href="06-signage-and-banners/lawn-sign-arrow.html" target="_blank">Lawn Sign</a>
+          <a href="06-signage-and-banners/store-desk-banner.html" target="_blank">Desk Banner</a>
+          <a href="06-signage-and-banners/flag-design.html" target="_blank">Flag</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>5. Official Website</h2>
+          <p>Responsive gallery website with Three Pillars, filterable Featured Treasures, Consignment form, and Visit panel.</p>
+        </div>
+        <div class="links">
+          <a href="02-website/index.html" target="_blank">Open Website</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>6. Gift Certificates &amp; Gift Cards</h2>
+          <p>Embossed horizontal Gift Certificate plus front &amp; back 3.5"&times;2" metallic-gold Gift Card.</p>
+        </div>
+        <div class="links">
+          <a href="07-gift-certificates-and-cards/gift-certificate.html" target="_blank">Certificate</a>
+          <a href="07-gift-certificates-and-cards/gift-card.html" target="_blank">Gift Card</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>7. Photography Service Samples</h2>
+          <p>6 studio-lit antique &amp; estate photography samples with interactive lightbox and service packages.</p>
+        </div>
+        <div class="links">
+          <a href="09-photography-samples/photography-portfolio.html" target="_blank">View Portfolio</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>8. Facebook Banner &amp; Profile Cover</h2>
+          <p>1640&times;624 Facebook cover banner and 1080&times;1080 circular-safe profile picture.</p>
+        </div>
+        <div class="links">
+          <a href="08-social-media/facebook-kit.html" target="_blank">Social Media Kit</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>9. Branded QR Codes</h2>
+          <p>PNG, print-friendly PNG, and SVG QR codes for Website and Mobile App plus printable counter card.</p>
+        </div>
+        <div class="links">
+          <a href="10-qr-codes/qr-counter-card.html" target="_blank">Counter Card</a>
+          <a href="10-qr-codes/qr-website.png" target="_blank">Web QR</a>
+          <a href="10-qr-codes/qr-mobile-app.png" target="_blank">App QR</a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      127 E Maple St., Gladwin, MI 48624 &bull; Monday &ndash; Saturday: 11:00 AM &ndash; 5:00 PM &bull; Closed Sundays &bull; 989-256-3040<br />
+      <span style="color:#D4AF37;">Brand Suite &amp; Digital Experience by ChillVibez Studios</span>
+    </footer>
+  </div>
+</body>
+</html>

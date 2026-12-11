@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Identity &amp; Color/Typography Spec Sheet — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --espresso:#14100C; --charcoal:#1E1813; --forest:#1B241E; --gold:#D4AF37; --cream:#F8F2E4; --champagne:#F3E2B3; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--espresso); color:var(--champagne); font-family:'Inter',sans-serif; padding:36px 24px; line-height:1.55; }
+    .wrap { max-width:1060px; margin:0 auto; }
+    h1 { font-family:'Cinzel',serif; color:var(--gold); font-size:2rem; margin-bottom:6px; }
+    .sub { opacity:0.85; margin-bottom:28px; }
+    h2 { font-family:'Cinzel',serif; color:var(--gold); font-size:1.25rem; margin:28px 0 14px; border-bottom:1px solid rgba(212,175,55,0.3); padding-bottom:6px; }
+    .swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    .sw { background:var(--charcoal); border:1px solid rgba(212,175,55,0.3); border-radius:6px; overflow:hidden; }
+    .sw-color { height:82px; }
+    .sw-body { padding:12px 14px; font-size:0.84rem; }
+    .sw-body strong { display:block; color:var(--cream); font-family:'Cinzel',serif; margin-bottom:4px; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .box { background:var(--charcoal); border:1px solid rgba(212,175,55,0.3); border-radius:6px; padding:18px; }
+    .box h3 { font-family:'Cinzel',serif; color:var(--gold); font-size:1rem; margin-bottom:8px; }
+    ul { margin-left:18px; font-size:0.9rem; }
+    li { margin-bottom:6px; }
+    @media (max-width:760px) { .two-col { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Visual Identity &amp; Color/Typography Spec Sheet</h1>
+    <p class="sub">Brand Book Addendum I &bull; The Golden Tree — Antiques &amp; Resale Gallery</p>
+
+    <h2>1. Official Color Palette (Hex, RGB &amp; Print CMYK)</h2>
+    <div class="swatches">
+      <div class="sw">
+        <div class="sw-color" style="background:linear-gradient(135deg,#FFF7D6,#D4AF37,#7A4E0D,#F4D272);"></div>
+        <div class="sw-body"><strong>Metallic Warm Gold</strong>Hex: #D4AF37 (Highlight #FFF7D6 / #7A4E0D)<br />RGB: 212, 175, 55<br />CMYK: 15, 28, 86, 4</div>
+      </div>
+      <div class="sw">
+        <div class="sw-color" style="background:#14100C;"></div>
+        <div class="sw-body"><strong>Deep Espresso / Charcoal</strong>Hex: #14100C<br />RGB: 20, 16, 12<br />CMYK: 68, 66, 70, 86</div>
+      </div>
+      <div class="sw">
+        <div class="sw-color" style="background:#1B241E;"></div>
+        <div class="sw-body"><strong>Deep Gallery Forest</strong>Hex: #1B241E<br />RGB: 27, 36, 30<br />CMYK: 76, 56, 70, 72</div>
+      </div>
+      <div class="sw">
+        <div class="sw-color" style="background:#F8F2E4;"></div>
+        <div class="sw-body"><strong>Antique Cream / Parchment</strong>Hex: #F8F2E4<br />RGB: 248, 242, 228<br />CMYK: 2, 4, 11, 0</div>
+      </div>
+    </div>
+
+    <h2>2. Typography Pairings</h2>
+    <div class="two-col">
+      <div class="box">
+        <h3>Primary Display &amp; Editorial Serif</h3>
+        <p style="font-family:'Cinzel',serif;font-size:1.35rem;color:#D4AF37;margin-bottom:6px;">Cinzel / Palatino Linotype Bold</p>
+        <p style="font-size:0.88rem;">Used for the <strong>— THE — GOLDEN TREE</strong> wordmark (with enlarged initial capitals <strong>G</strong> and <strong>T</strong>), section headings, and signage.</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;color:#F8F2E4;margin-top:10px;">Cormorant Garamond / Garamond Italic</p>
+        <p style="font-size:0.86rem;">Used exclusively for taglines (<em>"Discover something worth keeping."</em>).</p>
+      </div>
+      <div class="box">
+        <h3>Body &amp; Operational Sans-Serif</h3>
+        <p style="font-size:1.25rem;font-weight:700;color:#F8F2E4;margin-bottom:6px;">Inter / Arial Clean Sans</p>
+        <p style="font-size:0.88rem;">Used for store hours, addresses, intake forms, booth pricing tables, inventory tags, and mobile UI controls for maximum legibility at small sizes.</p>
+      </div>
+    </div>
+
+    <h2>3. Logo Clear-Space &amp; Usage Dos / Don'ts</h2>
+    <div class="two-col">
+      <div class="box">
+        <h3>Clear-Space &amp; Dos</h3>
+        <ul>
+          <li>Maintain minimum clear space equal to the cap-height of the <strong>"G"</strong> around all sides of the wordmark.</li>
+          <li>Always place the metallic gold wordmark on Deep Espresso (<code>#14100C</code>) or Deep Forest (<code>#1B241E</code>).</li>
+          <li>Use solid Espresso or Burnished Gold (<code>#B8860B</code>) on Antique Cream print forms &amp; receipts.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Usage Don'ts</h3>
+        <ul>
+          <li>Do not stretch, skew, or separate <strong>— THE —</strong> from <strong>GOLDEN TREE</strong>.</li>
+          <li>Do not place gold text on bright white or low-contrast pastel backgrounds.</li>
+          <li>Do not substitute neon, cool-blue, or pure-gray tones into the warm palette.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

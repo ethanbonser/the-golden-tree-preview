@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Receipt Template — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { background:#ede6d6; font-family:'Inter',sans-serif; padding:28px; color:#14100C; }
+    .receipt {
+      width:360px; margin:0 auto; background:#fff; border:1px solid #14100C;
+      padding:24px 22px; box-shadow:0 12px 30px rgba(0,0,0,0.12); font-size:12px;
+    }
+    .hdr { text-align:center; border-bottom:2px solid #B8860B; padding-bottom:10px; margin-bottom:12px; }
+    .hdr h1 { font-family:'Cinzel',serif; font-size:1.25rem; letter-spacing:0.08em; }
+    .hdr .sub { font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; color:#B8860B; font-weight:700; }
+    .hdr .info { font-size:0.72rem; margin-top:4px; line-height:1.45; }
+    .meta { display:flex; justify-content:space-between; font-size:0.74rem; margin-bottom:10px; color:#444; }
+    table { width:100%; border-collapse:collapse; margin-bottom:10px; }
+    th, td { padding:5px 2px; border-bottom:1px dashed #ccc; text-align:left; }
+    th:last-child, td:last-child { text-align:right; }
+    .totals { border-top:1.5px solid #14100C; padding-top:8px; margin-bottom:14px; }
+    .t-row { display:flex; justify-content:space-between; margin-bottom:3px; }
+    .t-row.grand { font-weight:700; font-size:0.95rem; margin-top:4px; }
+    .policy {
+      background:#F8F2E4; border:1px solid #d4af37; padding:9px 10px; text-align:center;
+      font-size:0.72rem; line-height:1.45; margin-bottom:12px;
+    }
+    .tag { text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.05rem; color:#B8860B; }
+    .controls { text-align:center; margin-bottom:16px; }
+    .btn { background:#14100C; color:#F3E2B3; border:1px solid #D4AF37; padding:8px 18px; border-radius:4px; cursor:pointer; font-weight:600; }
+    @media print { body { background:#fff; padding:0; } .controls { display:none; } .receipt { box-shadow:none; border:none; } }
+  </style>
+</head>
+<body>
+  <div class="controls"><button class="btn" onclick="window.print()">Print Thermal / Counter Receipt</button></div>
+  <div class="receipt">
+    <div class="hdr">
+      <h1>THE GOLDEN TREE</h1>
+      <div class="sub">Antiques &amp; Resale Gallery</div>
+      <div class="info">
+        127 E. Maple St., Gladwin, MI 48624<br />
+        989-256-3040 &bull; Mon&ndash;Sat: 11:00 AM &ndash; 5:00 PM
+      </div>
+    </div>
+    <div class="meta">
+      <span>Receipt #: GT-1042</span>
+      <span>Date: ____/____/2026</span>
+    </div>
+    <table>
+      <thead><tr><th>Item / Code</th><th>Category</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>Vintage Gold Brooch (S1-04)</td><td>Style &amp; Sparkle</td><td>$68.00</td></tr>
+        <tr><td>Amber Glass Lamp (H2-11)</td><td>Home &amp; Heritage</td><td>$95.00</td></tr>
+        <tr><td>Porcelain Tea Trio (R3-02)</td><td>Rare Finds</td><td>$42.00</td></tr>
+      </tbody>
+    </table>
+    <div class="totals">
+      <div class="t-row"><span>Subtotal</span><span>$205.00</span></div>
+      <div class="t-row"><span>MI Sales Tax (6%)</span><span>$12.30</span></div>
+      <div class="t-row grand"><span>TOTAL PAID</span><span>$217.30</span></div>
+    </div>
+    <div class="policy">
+      <strong>GALLERY RETURN &amp; CONDITION POLICY</strong><br />
+      All antiques &amp; resale items are sold <strong>as-is</strong>.<br />
+      All sales are final. Thank you for supporting local Gladwin vendors &amp; consignors!
+    </div>
+    <p class="tag">Discover something worth keeping.</p>
+  </div>
+</body>
+</html>
