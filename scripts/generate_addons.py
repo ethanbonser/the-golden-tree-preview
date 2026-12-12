@@ -1,5 +1,6 @@
 """Render 8 high-craft print PNGs for The Golden Tree Store Addons Pack."""
 
+import math
 import os
 import sys
 from PIL import Image, ImageDraw
@@ -107,6 +108,15 @@ def render_loyalty_cards(assets: dict) -> list[str]:
     return [p_front, p_back]
 
 
+def draw_star(draw: ImageDraw.ImageDraw, cx: int, cy: int, outer_r: int = 30, inner_r: int = 12) -> None:
+    pts = []
+    for i in range(10):
+        angle = math.radians(-90 + i * 36)
+        r = outer_r if i % 2 == 0 else inner_r
+        pts.append((cx + r * math.cos(angle), cy + r * math.sin(angle)))
+    draw.polygon(pts, fill=GOLD_BRIGHT, outline=GOLD)
+
+
 def render_thank_you_review_card(assets: dict) -> str:
     W, H = 1200, 1800
     im = Image.new("RGB", (W, H), ESPRESSO)
@@ -120,8 +130,9 @@ def render_thank_you_review_card(assets: dict) -> str:
     draw.text((W // 2, 680), "for supporting local antiques & small business!", fill=PARCHMENT, font=font(36, "italic"), anchor="mm")
     draw.line([(200, 735), (W - 200, 735)], fill=GOLD_DARK, width=2)
 
-    # 5 Stars
-    draw.text((W // 2, 815), "★  ★  ★  ★  ★", fill=GOLD_BRIGHT, font=font(56, "sans_b"), anchor="mm")
+    # 5 crisp vector gold stars
+    for i in range(-2, 3):
+        draw_star(draw, W // 2 + i * 86, 815, outer_r=30, inner_r=13)
     draw.text((W // 2, 895), "Love your new find?", fill=GOLD, font=font(38, "serif_b"), anchor="mm")
     draw.multiline_text(
         (W // 2, 995),
