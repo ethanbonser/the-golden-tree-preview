@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Tree Festive Gallery — Visual Style Specification Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --slate:#1B2426; --gold:#C89D42; --lantern:#F2C464; --cream:#F8F4EB; --ink:#1E2022; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:#ede8dc; color:var(--ink); font-family:'Inter',sans-serif; padding:28px 20px; line-height:1.55; }
+    .doc { max-width:920px; margin:0 auto; background:#fff; border:2px solid var(--slate); outline:1px solid var(--gold); outline-offset:-8px; padding:40px 48px; }
+    .hdr { border-bottom:2px solid var(--gold); padding-bottom:14px; margin-bottom:22px; }
+    .hdr h1 { font-family:'Cinzel',serif; font-size:1.75rem; color:var(--slate); }
+    .hdr p { font-size:0.86rem; color:#555; margin-top:4px; }
+    h2 { font-family:'Cinzel',serif; font-size:1.05rem; color:var(--slate); border-left:3px solid var(--gold); padding-left:10px; margin:22px 0 10px; }
+    table { width:100%; border-collapse:collapse; margin:10px 0 18px; font-size:0.86rem; }
+    th, td { border:1px solid #d7cfc0; padding:9px 11px; text-align:left; vertical-align:top; }
+    th { background:var(--cream); font-family:'Cinzel',serif; color:var(--slate); font-size:0.78rem; }
+    .swatch { display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:middle; margin-right:6px; border:1px solid #888; }
+    ul { margin:0 0 12px 20px; font-size:0.9rem; }
+    li { margin-bottom:6px; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .box { background:var(--cream); border:1px solid #dfd6c3; padding:14px 16px; border-radius:4px; }
+    .box h3 { font-family:'Cinzel',serif; font-size:0.9rem; color:var(--gold); margin-bottom:6px; }
+    .foot { margin-top:24px; padding-top:14px; border-top:1px solid #d7cfc0; font-size:0.84rem; color:#444; text-align:center; }
+    .bar { text-align:center; margin-bottom:16px; }
+    .btn { background:var(--slate); color:#F2C464; border:1px solid var(--gold); padding:9px 20px; border-radius:4px; cursor:pointer; font-weight:600; }
+    @media (max-width:700px) { .two { grid-template-columns:1fr; } .doc { padding:24px 20px; } }
+    @media print { body { background:#fff; padding:0; } .bar { display:none; } .doc { border:1px solid #000; } }
+  </style>
+</head>
+<body>
+  <div class="bar"><button class="btn" onclick="window.print()">Print / Save Style Specification Guide</button></div>
+  <div class="doc">
+    <div class="hdr">
+      <h1>GOLDEN TREE FESTIVE GALLERY — VISUAL STYLE SPECIFICATION GUIDE</h1>
+      <p>Visual Brand Identity &amp; Production Guidelines &bull; Prepared by: <strong>ChillVibez Studios | Ethan Bonser</strong> &bull; Gladwin, MI 48624 &bull; <code>ethanbonser@proton.me</code></p>
+    </div>
+
+    <h2>1. Overview &amp; Aesthetic Direction</h2>
+    <ul>
+      <li><strong>Style Name:</strong> Golden Tree Festive Gallery (<code>@golden_tree_festive_gallery</code>)</li>
+      <li><strong>Visual Summary:</strong> Rich festive antique-gallery look combining golden-foliage woodland scenery, soft warm light rays and lantern glow, subtle winter snow accents, and refined metallic gold serif and script display lettering over dark atmospheric backgrounds.</li>
+      <li><strong>Design Rationale:</strong> Extracted from a festive antique gallery banner featuring a golden-leaved tree, warm lantern glow, snowy foliage, and metallic gold display typography.</li>
+    </ul>
+
+    <h2>2. Color Palette</h2>
+    <table>
+      <thead><tr><th>Role</th><th>Swatch Name</th><th>Hex Code</th><th>Usage Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Primary</td><td>Antique Gold</td><td><span class="swatch" style="background:#C89D42;"></span><code>#C89D42</code></td><td>Metallic gold display lettering, ornamental borders, frames, and primary visual accents.</td></tr>
+        <tr><td>Secondary</td><td>Deep Woodland Slate</td><td><span class="swatch" style="background:#1B2426;"></span><code>#1B2426</code></td><td>Dark atmospheric backgrounds, shadowed forest or interior depth, and high-contrast backdrop framing.</td></tr>
+        <tr><td>Accent</td><td>Warm Lantern Glow</td><td><span class="swatch" style="background:#F2C464;"></span><code>#F2C464</code></td><td>Sunlight rays, lantern highlights, warm rim lighting, and luminous focal glow.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Typography System</h2>
+    <table>
+      <thead><tr><th>Role</th><th>Font Family</th><th>Weight</th><th>Application</th></tr></thead>
+      <tbody>
+        <tr><td>Heading</td><td>Cinzel</td><td>700 (Bold)</td><td>Storefront titles, primary display headers, and vintage gallery signage.</td></tr>
+        <tr><td>Body</td><td>Cormorant Garamond</td><td>400 (Regular)</td><td>Subtitles, taglines, location/hours details, and supporting descriptive text.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Visual Guidelines (Do &amp; Don't)</h2>
+    <div class="two">
+      <div class="box">
+        <h3>Do</h3>
+        <ul>
+          <li>Pair warm golden-amber lighting and soft atmospheric depth with rich dark wood, forest, or interior tones.</li>
+          <li>Use metallic gold and antique brass accents with delicate flourishes or ornaments for seasonal or vintage gallery themes.</li>
+          <li>Keep composition balanced with clear focal contrast for centered titles or imagery.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Don't</h3>
+        <ul>
+          <li>Do not copy the specific tree, holiday ornaments, antiques, or exact text from the reference image verbatim into unrelated compositions unless intended as direct brand assets.</li>
+          <li>Avoid flat neon colors or harsh clinical lighting that clashes with the warm heritage mood.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>5. Service Packages &amp; Pricing Tiers</h2>
+    <table>
+      <thead><tr><th>Package Tier</th><th>Estimated Rate</th><th>Scope &amp; Deliverables</th></tr></thead>
+      <tbody>
+        <tr><td>Tier 1: Non-Exclusive Style &amp; Kit License</td><td><strong>$25 – $150</strong></td><td>Reusable look/style guide, color swatches, font pairings, and sample graphics licensed non-exclusively.</td></tr>
+        <tr><td>Tier 2: Local Business Seasonal Refresh Bundle</td><td><strong>$250 – $800</strong></td><td>Tailored visual direction + ready-to-use social covers, profile graphics, and 3–5 seasonal promotional graphics for a local shop, boutique, cafe, or gallery.</td></tr>
+        <tr><td>Tier 3: Custom Brand Identity &amp; Style Guide</td><td><strong>$1,000 – $3,500+</strong></td><td>Exclusive rights, bespoke visual direction, custom emblem/logo work, full color and typography system, and formal style guide.</td></tr>
+        <tr><td>Tier 4: Ongoing Monthly Seasonal &amp; Campaign Retainer</td><td><strong>$300 – $1,200 / mo</strong></td><td>Continuous creation of holiday/seasonal banners, flyers, product graphics, and social media posts in the agreed style.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Client Licensing Terms &amp; Usage Rights</h2>
+    <ul>
+      <li><strong>Non-Exclusive Style Kit License:</strong> Perpetual, non-exclusive, non-transferable commercial license for the client's own business marketing, social media, and print materials. Creator retains ownership of the style framework.</li>
+      <li><strong>Exclusive Brand Identity License (Custom Tier):</strong> Upon full payment, grants exclusive commercial rights to the customized brand identity, bespoke emblems/logos, and custom deliverables.</li>
+      <li><strong>Deliverables &amp; Revisions:</strong> High-resolution exports (JPEG/PNG/PDF) sized for agreed placements, with up to two rounds of minor layout or text revisions prior to final handoff.</li>
+      <li><strong>Creator Portfolio Rights:</strong> Creator retains the right to display completed designs in professional portfolios and promotional showcases unless agreed otherwise in writing.</li>
+    </ul>
+
+    <div class="foot">
+      <strong>Inquiries &amp; Custom Commissions:</strong> ChillVibez Studios &mdash; Contact Ethan Bonser at <strong>ethanbonser@proton.me</strong>
+    </div>
+  </div>
+</body>
+</html>
