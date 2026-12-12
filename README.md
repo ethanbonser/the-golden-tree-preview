@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="01-brand-assets/logo-circular-seal.png" alt="The Golden Tree Circular Seal" width="130" />
+  &nbsp;&nbsp;
+  <img src="01-brand-assets/logo-crest-badge.png" alt="The Golden Tree Heritage Crest" width="130" />
+</p>
+
 # The Golden Tree — Antiques & Resale Gallery (Brand & Digital Suite v1.0.0)
 
 **Prepared by:** ChillVibez Studios (Ethan Bonser)  
@@ -10,7 +16,7 @@
 ## Suite Overview
 
 - **`index.html`** — Master Brand Hub linking every digital, print, operational, and presentation asset.
-- **`01-brand-assets/`** — Hero Golden Tree artwork.
+- **`01-brand-assets/`** — Official Circular Seal (`logo-circular-seal.png`), Heritage Crest (`logo-crest-badge.png`), and Hero Golden Tree artwork (`golden-tree-hero.png`).
 - **`02-website/`** — Responsive gallery website with Three Pillars (*Style & Sparkle*, *Home & Heritage*, *Rare Finds*), filterable Featured Treasures, Formspree-ready Consignment inquiry form, and QR visit panel.
 - **`03-mobile-app/`** — 5-tab mobile-first PWA (Home, Treasures with search/favorites, Photo Service, Digital Gift Pass, Visit & Maps).
 - **`04-tv-ads/`** — 3 broadcast-ready 16:9 `.mp4` TV commercials (`15s`, `30s`, `15s`), HTML5 animated players, and voiceover scripts.

@@ -65,6 +65,8 @@ def page_1_cover(c: canvas.Canvas) -> None:
     c.setFillColor(ESPRESSO)
     c.rect(0, 0, PAGE_W, PAGE_H, stroke=0, fill=1)
     draw_fit_image(c, "01-brand-assets/golden-tree-hero.png", 40, 210, PAGE_W - 80, 360, border=True)
+    draw_fit_image(c, "01-brand-assets/logo-circular-seal.png", 60, 230, 140, 140, border=True)
+    draw_fit_image(c, "01-brand-assets/logo-crest-badge.png", PAGE_W - 200, 230, 140, 140, border=True)
 
     c.setStrokeColor(GOLD)
     c.setLineWidth(2)
@@ -384,21 +386,24 @@ def page_10_visual_spec(c: canvas.Canvas) -> None:
 
     c.setFillColor(GOLD)
     c.setFont("Times-Bold", 13)
-    c.drawString(422, 316, "USAGE DOS & DON'TS")
+    c.drawString(422, 316, "OFFICIAL LOGOS & USAGE DOS/DON'TS")
+    draw_fit_image(c, "01-brand-assets/logo-circular-seal.png", 422, 198, 105, 105, border=True)
+    draw_fit_image(c, "01-brand-assets/logo-crest-badge.png", 542, 198, 105, 105, border=True)
     c.setFillColor(CHAMPAGNE)
-    c.setFont("Helvetica", 9.2)
+    c.setFont("Helvetica", 8)
+    c.drawCentredString(474, 185, "Primary Seal")
+    c.drawCentredString(594, 185, "Heritage Crest")
+    c.setFont("Helvetica", 8.6)
     right_lines = [
         "DO keep '-- THE --' centered above 'GOLDEN TREE'.",
-        "DO use arched frames for featured pillar photos.",
-        "DO include address, hours & 989-256-3040 on local ads.",
-        "DON'T stretch, skew, or recolor the wordmark.",
-        "DON'T place gold text on bright white or pastels.",
-        "DON'T introduce neon or cool-blue tones.",
+        "DO use Primary Seal on headers, stamps & receipts.",
+        "DO use Heritage Crest on signs, flyers & covers.",
+        "DON'T stretch, skew, or recolor the logos.",
     ]
-    ry = 290
+    ry = 160
     for ln in right_lines:
         c.drawString(422, ry, ln)
-        ry -= 26
+        ry -= 19
     c.showPage()
 
 
