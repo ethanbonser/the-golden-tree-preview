@@ -28,11 +28,10 @@
 - **`10-qr-codes/`** — Branded PNG & SVG QR codes for Website and Mobile App + printable counter card.
 - **`11-brand-book/The-Golden-Tree-Brand-Book.pdf`** — Complete 12-page Brand Book PDF (Identity, Print, Photography, Digital & Operations Addenda).
 - **`01_Consignment_Vendor_Ops/`** — Editable Consignment Agreement & Intake Packet, Editable Vendor Booth Rules & Pricing Sheet, and Printable 10-Up Inventory Tags.
-- **`02_InStore_Checkout/`** — Storefront Window Cling / Door Decal, Customer Receipt ("Sold As-Is"), and Editable Payout Statement.
+- **`02_InStore_Checkout/`** — Storefront Window Cling / Door Decal, Customer Receipt ("Sold As-Is"), Editable Payout Statement, and `Customer_FAQ_and_Return_Policy.html`.
 - **`03_Local_Marketing/`** — 3 Social Post Templates (`1080 × 1350`), Editable Seasonal Sale / Open House Flyer, and Google Business Profile Copy Pack.
 - **`04_Brand_Book_Addendum/`** — Hex/CMYK Visual Identity Spec Sheet & Product Photography Lighting Standard.
-- **`05_Store_Addons_and_Pitch/`** — Business Cards, Collector's Loyalty Punch Card, Checkout Review Card, Category & Editable Booth Signs, and ChillVibez Studios Client Pitch Sheet.
-- **`Customer_FAQ_and_Return_Policy.html` & `Grand_Opening_Launch_Checklist.html`** — Customer FAQ/policy sheet and launch checklist.
+- **`05_Store_Addons_and_Pitch/`** — Business Cards, Collector's Loyalty Punch Card, Checkout Review Card, Category & Editable Booth Signs, ChillVibez Studios Client Pitch Sheet, and `Grand_Opening_Launch_Checklist.html`.
 
 ## Regeneration & Domain Scripts (`scripts/`)
 - `python scripts/generate_qr_codes.py` — Regenerate Website & Mobile App QR codes (PNG + SVG).
