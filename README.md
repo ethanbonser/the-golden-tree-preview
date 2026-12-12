@@ -1,15 +1,41 @@
-# The Golden Tree
+# The Golden Tree — Antiques & Resale Gallery (Brand & Digital Suite v1.0.0)
 
-Project overview and asset directory for The Golden Tree.
+**Prepared by:** ChillVibez Studios (Ethan Bonser)  
+**Client:** The Golden Tree — Antiques & Resale Gallery  
+**Location:** 127 E. Maple St., Gladwin, MI 48624 • **Phone:** 989-256-3040  
+**Hours:** Monday – Saturday: 11:00 AM – 5:00 PM • Closed Sundays • Private Showings by Appointment  
 
-## Folders
-- `01-brand-assets` / `11-brand-book` / `04_Brand_Book_Addendum` — Brand identity, logos, and guidelines
-- `01_Consignment_Vendor_Ops` — Consignment and vendor operations
-- `02-website` / `03-mobile-app` — Web and mobile storefronts
-- `02_InStore_Checkout` — In-store POS and checkout materials
-- `03_Local_Marketing` / `04-tv-ads` / `05-print-and-digital-flyers` / `08-social-media` — Marketing and advertising
-- `05_Store_Addons_and_Pitch` — Store add-ons and pitch materials
-- `06-signage-and-banners` / `07-gift-certificates-and-cards` / `10-qr-codes` — Physical & print collateral
-- `09-photography-samples` — Product and store photography
-- `12_Prompts` / `scripts` — AI prompts and automation scripts
-- `13_Staff_Training_and_Inventory` — Staff onboarding, training guides, and inventory/pricing templates
+---
+
+## Suite Overview
+
+- **`index.html`** — Master Brand Hub linking every digital, print, operational, and presentation asset.
+- **`01-brand-assets/`** — Hero Golden Tree artwork.
+- **`02-website/`** — Responsive gallery website with Three Pillars (*Style & Sparkle*, *Home & Heritage*, *Rare Finds*), filterable Featured Treasures, Formspree-ready Consignment inquiry form, and QR visit panel.
+- **`03-mobile-app/`** — 5-tab mobile-first PWA (Home, Treasures with search/favorites, Photo Service, Digital Gift Pass, Visit & Maps).
+- **`04-tv-ads/`** — 3 broadcast-ready 16:9 `.mp4` TV commercials (`15s`, `30s`, `15s`), HTML5 animated players, and voiceover scripts.
+- **`05-print-and-digital-flyers/`** — High-resolution `8.5" × 11"` Digital Flyer & Service Hours Flyer.
+- **`06-signage-and-banners/`** — `24" × 18"` Lawn Sign with Arrow, `6' × 2'` Store Desk Banner, and Vertical Storefront Flag.
+- **`07-gift-certificates-and-cards/`** — Embossed Gift Certificate & `3.5" × 2"` Metallic-Gold Gift Card (Front & Back).
+- **`08-social-media/`** — Facebook Cover Banner (`1640 × 624`) & Profile Cover (`1080 × 1080`).
+- **`09-photography-samples/`** — 14 studio & field photography samples with Mid-Michigan pricing (`$15` / `$65` / `$125+`).
+- **`10-qr-codes/`** — Branded PNG & SVG QR codes for Website and Mobile App + printable counter card.
+- **`11-brand-book/The-Golden-Tree-Brand-Book.pdf`** — Complete 12-page Brand Book PDF (Identity, Print, Photography, Digital & Operations Addenda).
+- **`01_Consignment_Vendor_Ops/`** — Editable Consignment Agreement & Intake Packet, Editable Vendor Booth Rules & Pricing Sheet, and Printable 10-Up Inventory Tags.
+- **`02_InStore_Checkout/`** — Storefront Window Cling / Door Decal, Customer Receipt ("Sold As-Is"), and Editable Payout Statement.
+- **`03_Local_Marketing/`** — 3 Social Post Templates (`1080 × 1350`), Editable Seasonal Sale / Open House Flyer, and Google Business Profile Copy Pack.
+- **`04_Brand_Book_Addendum/`** — Hex/CMYK Visual Identity Spec Sheet & Product Photography Lighting Standard.
+- **`05_Store_Addons_and_Pitch/`** — Business Cards, Collector's Loyalty Punch Card, Checkout Review Card, Category & Editable Booth Signs, and ChillVibez Studios Client Pitch Sheet.
+- **`Customer_FAQ_and_Return_Policy.html` & `Grand_Opening_Launch_Checklist.html`** — Customer FAQ/policy sheet and launch checklist.
+
+## Regeneration & Domain Scripts (`scripts/`)
+- `python scripts/generate_qr_codes.py` — Regenerate Website & Mobile App QR codes (PNG + SVG).
+- `python scripts/generate_print_assets.py` — Regenerate core flyers, signage, gift cards, and social graphics.
+- `python scripts/generate_new_additions.py` — Regenerate Window Cling and Social Post Templates.
+- `python scripts/generate_addons.py` — Regenerate Business Cards, Loyalty Cards, Review Card, and Category Signs.
+- `python scripts/render_tv_ads_mp4.py` — Render 16:9 H.264 `.mp4` TV commercials.
+- `python scripts/build_brand_book.py` — Compile the 12-page Brand Book PDF.
+- `python scripts/update_domain.py https://yourdomain.com` — One-command custom domain updater for all QR codes, print assets, GBP copy, and Brand Book PDF.
+
+---
+© 2026 **ChillVibez Studios** — **Ethan Bonser**. See [LICENSE](LICENSE) for full terms.
