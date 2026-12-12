@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editable Vendor Booth Sign (8.5" &times; 11") — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --espresso:#14100C; --charcoal:#1E1813; --gold:#D4AF37; --champagne:#F3E2B3; --cream:#F8F2E4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:#0d0a08; color:var(--champagne); font-family:'Inter',sans-serif; padding:24px; text-align:center; }
+    .bar { margin-bottom:14px; }
+    .btn { background:var(--gold); color:var(--espresso); border:0; padding:9px 20px; border-radius:4px; font-weight:700; cursor:pointer; }
+    .sign {
+      width:8.5in; height:10.5in; margin:0 auto; background:var(--espresso);
+      border:3px solid var(--gold); outline:1px solid #8C6D3F; outline-offset:-14px;
+      padding:54px 48px; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    .brand { font-family:'Cinzel',serif; color:var(--gold); font-size:2.2rem; letter-spacing:0.12em; }
+    .sub { font-size:0.78rem; letter-spacing:0.26em; text-transform:uppercase; margin-top:4px; }
+    .booth-num {
+      font-family:'Cinzel',serif; font-size:5.2rem; font-weight:700; margin:20px 0 8px;
+      background:linear-gradient(180deg,#FFF7D6 0%,#F4D272 25%,#D4A438 52%,#7A4E0D 74%,#F7DF94 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .vendor-name { font-family:'Cinzel',serif; font-size:2.1rem; color:var(--cream); margin-bottom:12px; }
+    .specialty { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.75rem; color:var(--gold); }
+    .foot { border-top:1px solid #8C6D3F; padding-top:18px; font-size:0.95rem; line-height:1.65; }
+    [contenteditable="true"]:focus { outline:none; }
+    @media print { body { background:#fff; padding:0; } .bar { display:none; } .sign { width:100%; height:100vh; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <button class="btn" onclick="window.print()">Print Editable Booth Sign</button>
+    <p style="font-size:0.8rem;opacity:0.8;margin-top:6px;">Click Booth #, Vendor Name, or Specialty below to edit before printing.</p>
+  </div>
+  <div class="sign" contenteditable="true">
+    <div>
+      <div class="brand">THE GOLDEN TREE</div>
+      <div class="sub">Antiques &amp; Resale Gallery</div>
+    </div>
+    <div>
+      <div class="booth-num">BOOTH #01</div>
+      <div class="vendor-name">Maple Street Treasures</div>
+      <div class="specialty">Vintage Jewelry, Fine China &amp; Mid-Century Decor</div>
+    </div>
+    <div class="foot">
+      Please bring tagged items to the front checkout counter.<br />
+      <strong>127 E. Maple St., Gladwin, MI 48624</strong> &bull; <strong>989-256-3040</strong>
+    </div>
+  </div>
+</body>
+</html>
