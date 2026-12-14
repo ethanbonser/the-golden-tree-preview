@@ -1,6 +1,8 @@
 """Compile the complete 9-page Brand Book PDF for The Golden Tree."""
 
+import io
 import os
+from PIL import Image as PILImage
 from reportlab.lib.pagesizes import letter, landscape
 from reportlab.lib import colors
 from reportlab.pdfgen import canvas
@@ -48,7 +50,12 @@ def bg_dark(c: canvas.Canvas, page_num: int, title: str) -> None:
 
 def draw_fit_image(c: canvas.Canvas, rel_path: str, x: float, y: float, w: float, h: float, border: bool = True) -> None:
     full = os.path.join(ROOT, rel_path)
-    img = ImageReader(full)
+    pil_im = PILImage.open(full).convert("RGB")
+    pil_im.thumbnail((1600, 1600), PILImage.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    pil_im.save(buf, format="JPEG", quality=88, optimize=True)
+    buf.seek(0)
+    img = ImageReader(buf)
     iw, ih = img.getSize()
     scale = min(w / iw, h / ih)
     dw, dh = iw * scale, ih * scale
