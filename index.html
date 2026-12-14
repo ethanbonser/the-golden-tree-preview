@@ -12,8 +12,9 @@
     .container { width: min(1220px, 92%); margin: 0 auto; padding: 48px 0; }
     .hero {
       position: relative; border: 1px solid var(--gold); border-radius: 10px; overflow: hidden;
-      margin-bottom: 24px; text-align: center; padding: 60px 24px;
-      background: linear-gradient(rgba(20,16,12,0.58), rgba(20,16,12,0.92)), url('01-brand-assets/golden-tree-hero.png') center/cover;
+      margin-bottom: 24px; text-align: center; padding: 72px 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(rgba(20,16,12,0.52), rgba(20,16,12,0.90)), url('01-brand-assets/golden-tree-hero.png') center/cover;
     }
     h1 {
       font-family: 'Cinzel', serif;
@@ -40,6 +41,23 @@
     }
     .about-suite h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.1rem; margin-bottom: 6px; }
     .about-suite p { font-size: 0.92rem; color: var(--parchment); opacity: 0.92; }
+    .logo-showcase { margin-bottom: 34px; }
+    .logo-showcase h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.3rem; margin-bottom: 6px; text-align: center; }
+    .logo-showcase > p { text-align: center; font-size: 0.9rem; opacity: 0.88; margin-bottom: 18px; }
+    .logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .logo-card {
+      background: var(--charcoal); border: 1px solid var(--border); border-radius: 8px; padding: 22px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    }
+    .logo-card img { width: 180px; height: 180px; object-fit: cover; border-radius: 8px; border: 2px solid var(--gold); margin-bottom: 14px; }
+    .logo-card.round img { border-radius: 50%; }
+    .logo-card h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.05rem; margin-bottom: 6px; }
+    .logo-card p { font-size: 0.84rem; opacity: 0.9; margin-bottom: 14px; }
+    .logo-card a {
+      font-size: 0.8rem; color: var(--gold); border: 1px solid var(--border); padding: 6px 14px;
+      border-radius: 4px; text-decoration: none; font-weight: 600;
+    }
+    .logo-card a:hover { background: var(--gold); color: var(--espresso); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(490px, 1fr)); gap: 22px; }
     .card {
       background: var(--charcoal); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px;
@@ -75,7 +93,6 @@
 <body>
   <div class="container">
     <section class="hero">
-      <img src="01-brand-assets/logo-circular-seal.png" alt="The Golden Tree Official Seal" style="width:116px;height:116px;border-radius:50%;border:2px solid #D4AF37;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,0.7);" />
       <span class="wm-the">THE</span>
       <h1><span class="wm-cap">G</span>OLDEN <span class="wm-cap">T</span>REE</h1>
       <p class="sub">Antiques &amp; Resale Gallery &bull; Brand Suite (v1.0.0)</p>
@@ -87,6 +104,31 @@
     <section class="about-suite">
       <h2>About This Brand &amp; Digital Suite</h2>
       <p>Created by <strong>ChillVibez Studios (Ethan Bonser)</strong> for <strong>The Golden Tree &mdash; Antiques &amp; Resale Gallery</strong> (127 E. Maple St., Gladwin, MI 48624 &bull; 989-256-3040). Every logo, website, mobile app, TV commercial, print flyer, store sign, editable consignor form, and social campaign below is cataloged with its size, format, and purpose so you can preview, print, or share any asset immediately.</p>
+    </section>
+
+    <section class="logo-showcase">
+      <h2>Official Logo Designs</h2>
+      <p>Three cohesive logo marks crafted for storefronts, digital headers, packaging, and seasonal campaigns.</p>
+      <div class="logo-grid">
+        <article class="logo-card round">
+          <img src="01-brand-assets/logo-circular-seal.png" alt="Primary Circular Seal Logo" />
+          <h3>Primary Circular Seal</h3>
+          <p>1024&times;1024 PNG &bull; Used on website/app navbars, receipts, stamps, gift certificates, lawn signs, and desk banners.</p>
+          <a href="01-brand-assets/logo-circular-seal.png" target="_blank">View Full PNG</a>
+        </article>
+        <article class="logo-card">
+          <img src="01-brand-assets/logo-crest-badge.png" alt="Secondary Heritage Crest Logo" />
+          <h3>Secondary Heritage Crest</h3>
+          <p>1024&times;1024 PNG &bull; Framed antique crest for booth signage, seasonal event flyers, mobile visit cards, and Brand Book spreads.</p>
+          <a href="01-brand-assets/logo-crest-badge.png" target="_blank">View Full PNG</a>
+        </article>
+        <article class="logo-card">
+          <img src="01-brand-assets/logo-crest-midnight-edition.png" alt="Midnight Crest Edition Logo" />
+          <h3>Midnight Crest Edition</h3>
+          <p>1024&times;1024 PNG &bull; High-contrast midnight-blue &amp; copper-gold crest variant for evening promos and social spotlights.</p>
+          <a href="01-brand-assets/logo-crest-midnight-edition.png" target="_blank">View Full PNG</a>
+        </article>
+      </div>
     </section>
 
     <section class="grid">
