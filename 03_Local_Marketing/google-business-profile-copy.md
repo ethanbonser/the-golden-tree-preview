@@ -17,7 +17,7 @@
 ## Business Description (Ready to Paste — 718 characters)
 > Welcome to **The Golden Tree — Antiques & Resale Gallery**, located at **127 E. Maple St. in downtown Gladwin, MI**. Discover something worth keeping across our three curated collections: **Style & Sparkle** (fine & vintage jewelry, watches, handbags, silver, and brooches), **Home & Heritage** (furniture, lamps, decor, collectibles, and vintage kitchenware), and **Rare Finds** (antiques, curiosities, porcelain, fine china, and one-of-a-kind pieces).
 >
-> Looking to sell or showcase? We offer **Consignment Opportunities**, **Vendor Booths**, **Private Showings by Appointment**, and affordable **In-House Antique & Estate Photography**. Open Monday–Saturday, 11:00 AM – 5:00 PM (Closed Sundays). Call **989-256-3040**.
+> Looking to sell or showcase? We offer **Consignment Opportunities**, **Vendor Booths**, and **Private Showings by Appointment**. Open Monday–Saturday, 11:00 AM – 5:00 PM (Closed Sundays). Call **989-256-3040**.
 
 ---
 
@@ -26,8 +26,7 @@
 2. **Fine & Vintage Jewelry (Style & Sparkle)** — Heirloom rings, brooches, wristwatches, pocket watches, sterling silver, and handbags.
 3. **Consignment Opportunities** — Transparent 90-day consignment intake with professional gallery staging.
 4. **Vendor Booth Rentals** — Curated showcase cases and gallery booths for Mid-Michigan antique dealers and collectors.
-5. **Product & Estate Photography** — Studio-lit detail photography for consignors, appraisals, insurance, and online listings (starting at $15/item).
-6. **Gift Certificates & Gift Cards** — Available in-store for any occasion.
+5. **Gift Certificates & Gift Cards** — Available in-store for any occasion.
 
 ---
 

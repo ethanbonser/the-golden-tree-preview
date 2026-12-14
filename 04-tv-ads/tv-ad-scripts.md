@@ -32,7 +32,7 @@
 ## Spot 3: "Consignment, Gifts & Visit" (15 Seconds)
 - **0:00 – 0:05 (Visual):** Victorian mahogany armchair and gilded mirror in sunlit gallery corner.
   - **VO:** *"Looking to consign heirlooms or reserve a vendor booth?"*
-- **0:05 – 0:10 (Visual):** Sterling silver tea service & crystal decanter, transitioning to Gift Certificate & Photography Service highlight.
-  - **VO:** *"We offer consignment, gift certificates, and in-house antique photography."*
+- **0:05 – 0:10 (Visual):** Sterling silver tea service & crystal decanter, transitioning to Gift Certificate & Gift Card highlight.
+  - **VO:** *"We offer consignment, vendor booths, embossed gift certificates, and keepsake gift cards."*
 - **0:10 – 0:15 (Visual):** Golden Tree hero lockup + `127 E Maple St., Gladwin, MI` + `989-256-3040`.
   - **VO:** *"Call 989-256-3040 or visit The Golden Tree today."*

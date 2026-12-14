@@ -102,7 +102,7 @@ def main() -> None:
         "ad-3-consignment-and-visit.mp4",
         [
             {"sec": 5, "img": "09-photography-samples/Sample (5).png", "title": "CONSIGNMENT & BOOTHS", "subtitle": "Turn cherished heirlooms into new stories in downtown Gladwin."},
-            {"sec": 5, "img": "09-photography-samples/Sample (6).png", "title": "GIFTS & PHOTOGRAPHY", "subtitle": "Embossed Gift Certificates & In-House Antique Photography."},
+            {"sec": 5, "img": "09-photography-samples/Sample (6).png", "title": "GIFT CARDS & CERTIFICATES", "subtitle": "Share timeless treasures with embossed gift certificates & gift cards."},
             {"sec": 5, "img": "01-brand-assets/golden-tree-hero.png", "lockup": True, "footer": "127 E. Maple St., Gladwin, MI  •  989-256-3040"},
         ],
     )

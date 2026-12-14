@@ -119,7 +119,7 @@ def page_2_story(c: canvas.Canvas) -> None:
         ("Hours", "Monday – Saturday: 11:00 AM – 5:00 PM"),
         ("Closed", "Sundays (Private Showings by Appt.)"),
         ("Phone", "989-256-3040"),
-        ("Services", "Consignment, Vendor Booths, Estate Photography"),
+        ("Services", "Consignment, Vendor Booths, Gift Certificates"),
     ]
     y = 395
     for k, v in details:
@@ -275,7 +275,7 @@ def page_8_photography(c: canvas.Canvas) -> None:
     bg_dark(c, 8, "Photography Service Portfolio")
     c.setFillColor(GOLD)
     c.setFont("Times-Bold", 22)
-    c.drawString(48, PAGE_H - 94, "In-House Antique & Estate Photography Samples")
+    c.drawString(48, PAGE_H - 94, "ChillVibez Studios Photography Samples")
     samples = [
         ("09-photography-samples/Sample (1).png", "01. Jewelry & Watches Macro"),
         ("09-photography-samples/Sample (2).png", "02. Lighting & Interiors"),

@@ -429,7 +429,7 @@ def render_service_hours_flyer(assets: dict) -> str:
 
     draw.line([(280, 1330), (W - 280, 1330)], fill=GOLD_DARK, width=2)
     draw.text((W // 2, 1400), "SERVICES AVAILABLE", fill=GOLD, font=font(32, "serif_b"), anchor="mm")
-    svc = "Consignment Intake  •  Vendor Booths  •  Estate Photography"
+    svc = "Consignment Intake  •  Vendor Booths  •  Gift Certificates"
     draw.text((W // 2, 1465), svc, fill=CHAMPAGNE, font=fit_font(draw, svc, "sans", W - 400, 28), anchor="mm")
     appt = "Call Ahead for Appraisals & Private Appointments"
     draw.text((W // 2, 1535), appt, fill=PARCHMENT, font=fit_font(draw, appt, "italic", W - 400, 30), anchor="mm")
@@ -518,7 +518,7 @@ def render_store_desk_banner(assets: dict) -> str:
     pillars = "STYLE & SPARKLE   •   HOME & HERITAGE   •   RARE FINDS"
     draw.text((cx, 595), pillars, fill=GOLD_BRIGHT, font=fit_font(draw, pillars, "sans_b", col_max_w, 34), anchor="mm")
 
-    svcs = "Consignment Opportunities   |   Vendor Booths   |   Estate Photography"
+    svcs = "Consignment Opportunities   |   Vendor Booths   |   Gift Certificates"
     draw.text((cx, 710), svcs, fill=CHAMPAGNE, font=fit_font(draw, svcs, "serif", col_max_w, 32), anchor="mm")
 
     contact = "127 E. Maple St., Gladwin, MI 48624   •   Mon–Sat 11 AM–5 PM   •   989-256-3040"

@@ -2,543 +2,199 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Golden Tree — Complete Brand Suite Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#14100C" />
+  <title>The Golden Tree — Mobile App</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root { --espresso: #14100C; --charcoal: #1E1813; --gold: #D4AF37; --champagne: #F3E2B3; --parchment: #F8F2E4; --border: rgba(212,175,55,0.32); }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--espresso); color: var(--champagne); font-family: 'Inter', sans-serif; line-height: 1.6; }
-    .container { width: min(1220px, 92%); margin: 0 auto; padding: 48px 0; }
-    .hero {
-      position: relative; border: 1px solid var(--gold); border-radius: 10px; overflow: hidden;
-      margin-bottom: 24px; text-align: center; padding: 72px 24px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: linear-gradient(rgba(20,16,12,0.52), rgba(20,16,12,0.90)), url('01-brand-assets/golden-tree-hero.png') center/cover;
-    }
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
-      letter-spacing: 0.1em;
-      background: linear-gradient(180deg, #FFF7D6 0%, #F4D272 22%, #D4A438 48%, #7A4E0D 68%, #C9962C 86%, #F7DF94 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.92));
-    }
-    .wm-the { display: inline-flex; align-items: center; gap: 12px; font-family: 'Cinzel', serif; font-size: 0.95rem; letter-spacing: 0.25em; color: #F4D272; margin-bottom: 4px; }
-    .wm-the::before, .wm-the::after { content: ""; width: 48px; height: 1px; background: linear-gradient(90deg, transparent, #F4D272, transparent); }
-    .wm-cap { font-size: 1.18em; }
-    .sub { font-size: 0.9rem; letter-spacing: 0.28em; text-transform: uppercase; margin-top: 6px; }
-    .tag { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.6rem; color: var(--parchment); margin: 14px 0 24px; }
-    .pdf-btn {
-      display: inline-block; background: var(--gold); color: var(--espresso); padding: 13px 28px;
-      border-radius: 4px; font-weight: 700; text-decoration: none; letter-spacing: 0.05em;
-    }
-    .about-suite {
-      background: var(--charcoal); border: 1px solid var(--border); border-left: 4px solid var(--gold);
-      border-radius: 8px; padding: 20px 24px; margin-bottom: 32px;
-    }
-    .about-suite h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.1rem; margin-bottom: 6px; }
-    .about-suite p { font-size: 0.92rem; color: var(--parchment); opacity: 0.92; }
-    .logo-showcase { margin-bottom: 34px; }
-    .logo-showcase h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.3rem; margin-bottom: 6px; text-align: center; }
-    .logo-showcase > p { text-align: center; font-size: 0.9rem; opacity: 0.88; margin-bottom: 18px; }
-    .logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .logo-card {
-      background: var(--charcoal); border: 1px solid var(--border); border-radius: 8px; padding: 22px;
-      text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    }
-    .logo-card img { width: 180px; height: 180px; object-fit: cover; border-radius: 8px; border: 2px solid var(--gold); margin-bottom: 14px; }
-    .logo-card.round img { border-radius: 50%; }
-    .logo-card h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.05rem; margin-bottom: 6px; }
-    .logo-card p { font-size: 0.84rem; opacity: 0.9; margin-bottom: 14px; }
-    .logo-card a {
-      font-size: 0.8rem; color: var(--gold); border: 1px solid var(--border); padding: 6px 14px;
-      border-radius: 4px; text-decoration: none; font-weight: 600;
-    }
-    .logo-card a:hover { background: var(--gold); color: var(--espresso); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(490px, 1fr)); gap: 22px; }
-    .card {
-      background: var(--charcoal); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px;
-      display: flex; flex-direction: column;
-    }
-    .card h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.18rem; margin-bottom: 6px; }
-    .card > p { font-size: 0.88rem; opacity: 0.88; margin-bottom: 12px; }
-    .item-list { list-style: none; border-top: 1px solid rgba(212,175,55,0.2); }
-    .item-list li {
-      display: flex; align-items: flex-start; gap: 14px;
-      padding: 12px 0; border-bottom: 1px solid rgba(212,175,55,0.16);
-    }
-    .item-list li:last-child { border-bottom: none; padding-bottom: 2px; }
-    .thumb {
-      width: 64px; height: 64px; flex-shrink: 0; object-fit: cover;
-      border-radius: 5px; border: 1px solid var(--gold); background: #0d0a08;
-    }
-    .item-info { flex: 1; font-size: 0.84rem; line-height: 1.5; }
-    .item-info a {
-      display: inline-block; color: var(--gold); font-weight: 600; font-size: 0.92rem;
-      text-decoration: none; margin-bottom: 3px;
-    }
-    .item-info a:hover { text-decoration: underline; color: #FFF7D6; }
-    .item-info span { display: block; color: var(--champagne); opacity: 0.9; }
-    footer { text-align: center; margin-top: 44px; font-size: 0.86rem; opacity: 0.8; }
-    @media (max-width: 600px) {
-      .grid { grid-template-columns: 1fr; }
-      .item-list li { gap: 10px; }
-      .thumb { width: 52px; height: 52px; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="container">
-    <section class="hero">
-      <span class="wm-the">THE</span>
-      <h1><span class="wm-cap">G</span>OLDEN <span class="wm-cap">T</span>REE</h1>
-      <p class="sub">Antiques &amp; Resale Gallery &bull; Brand Suite (v1.0.0)</p>
-      <p style="font-size:0.82rem;letter-spacing:0.16em;text-transform:uppercase;color:#F4D272;margin-top:6px;">Prepared by ChillVibez Studios</p>
-      <p class="tag">Discover something worth keeping.</p>
-      <a class="pdf-btn" href="11-brand-book/The-Golden-Tree-Brand-Book.pdf" target="_blank">Open Complete 12-Page Brand Book PDF</a>
-    </section>
-
-    <section class="about-suite">
-      <h2>About This Brand &amp; Digital Suite</h2>
-      <p>Created by <strong>ChillVibez Studios (Ethan Bonser)</strong> for <strong>The Golden Tree &mdash; Antiques &amp; Resale Gallery</strong> (127 E. Maple St., Gladwin, MI 48624 &bull; 989-256-3040). Every logo, website, mobile app, TV commercial, print flyer, store sign, editable consignor form, and social campaign below is cataloged with its size, format, and purpose so you can preview, print, or share any asset immediately.</p>
-    </section>
-
-    <section class="logo-showcase">
-      <h2>Official Logo Designs</h2>
-      <p>Three cohesive logo marks crafted for storefronts, digital headers, packaging, and seasonal campaigns.</p>
-      <div class="logo-grid">
-        <article class="logo-card round">
-          <img src="01-brand-assets/logo-circular-seal.png" alt="Primary Circular Seal Logo" />
-          <h3>Primary Circular Seal</h3>
-          <p>1024&times;1024 PNG &bull; Used on website/app navbars, receipts, stamps, gift certificates, lawn signs, and desk banners.</p>
-          <a href="01-brand-assets/logo-circular-seal.png" target="_blank">View Full PNG</a>
-        </article>
-        <article class="logo-card">
-          <img src="01-brand-assets/logo-crest-badge.png" alt="Secondary Heritage Crest Logo" />
-          <h3>Secondary Heritage Crest</h3>
-          <p>1024&times;1024 PNG &bull; Framed antique crest for booth signage, seasonal event flyers, mobile visit cards, and Brand Book spreads.</p>
-          <a href="01-brand-assets/logo-crest-badge.png" target="_blank">View Full PNG</a>
-        </article>
-        <article class="logo-card">
-          <img src="01-brand-assets/logo-crest-midnight-edition.png" alt="Midnight Crest Edition Logo" />
-          <h3>Midnight Crest Edition</h3>
-          <p>1024&times;1024 PNG &bull; High-contrast midnight-blue &amp; copper-gold crest variant for evening promos and social spotlights.</p>
-          <a href="01-brand-assets/logo-crest-midnight-edition.png" target="_blank">View Full PNG</a>
-        </article>
+  <div class="app-shell">
+    <header class="app-bar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="../01-brand-assets/logo-circular-seal.png" alt="The Golden Tree Logo" style="width:34px;height:34px;border-radius:50%;border:1px solid #D4AF37;" />
+        <div>
+          <span class="app-title">THE GOLDEN TREE</span>
+          <span class="app-sub">Antiques &amp; Resale Gallery</span>
+        </div>
       </div>
-    </section>
+      <span class="open-pill" id="openPill">Gladwin, MI</span>
+    </header>
 
-    <section class="grid">
-      <article class="card">
-        <h2>0. Official Logos &amp; Brand Artwork</h2>
-        <p>Core visual marks and atmospheric tree artwork used across every print, web, and in-store asset.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="01-brand-assets/logo-circular-seal.png" alt="Primary Circular Seal" />
-            <div class="item-info">
-              <a href="01-brand-assets/logo-circular-seal.png" target="_blank">Primary Circular Seal Logo (1024&times;1024 PNG)</a>
-              <span>Ornate round gold-and-espresso emblem used on website/app headers, receipts, stamps, gift certificates, and QR counter cards.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="01-brand-assets/logo-crest-badge.png" alt="Heritage Crest Logo" />
-            <div class="item-info">
-              <a href="01-brand-assets/logo-crest-badge.png" target="_blank">Secondary Heritage Crest Logo (1024&times;1024 PNG)</a>
-              <span>Framed antique crest badge designed for booth signage, seasonal event flyers, mobile visit cards, and Brand Book title spreads.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="01-brand-assets/logo-crest-midnight-edition.png" alt="Midnight Crest Logo" />
-            <div class="item-info">
-              <a href="01-brand-assets/logo-crest-midnight-edition.png" target="_blank">Midnight Crest Edition Logo (1024&times;1024 PNG)</a>
-              <span>High-contrast midnight-blue and copper-gold crest variant for special campaigns, social spotlights, and evening promos.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="01-brand-assets/golden-tree-hero.png" alt="Golden Tree Hero Art" />
-            <div class="item-info">
-              <a href="01-brand-assets/golden-tree-hero.png" target="_blank">Golden Tree Hero Backdrop (1344&times;756 PNG)</a>
-              <span>Full-bleed twilight golden oak artwork used as the signature background across flyers, banners, signs, gift cards, and TV spots.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
+    <main class="app-content">
+      <!-- HOME TAB -->
+      <section class="tab-panel active" id="tab-home">
+        <div class="hero-card">
+          <img src="../01-brand-assets/golden-tree-hero.png" alt="The Golden Tree" />
+          <div class="hero-overlay">
+            <p class="italic-tag">Discover something worth keeping.</p>
+            <h2>Timeless Treasures</h2>
+            <p class="small-copy">127 E Maple St. &bull; Mon&ndash;Sat 11 AM &ndash; 5 PM</p>
+          </div>
+        </div>
 
-      <article class="card">
-        <h2>1. Mobile App (PWA)</h2>
-        <p>Installable mobile-first web app formatted for shoppers on phones and tablets in Gladwin.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="10-qr-codes/qr-mobile-app.png" alt="Mobile App QR" />
-            <div class="item-info">
-              <a href="03-mobile-app/index.html" target="_blank">The Golden Tree Mobile App (5-Tab PWA)</a>
-              <span>Features 5 bottom tabs: <strong>Home</strong> (store overview &amp; 3 pillars), <strong>Treasures</strong> (searchable 10-item catalog with saved favorites), <strong>Gallery</strong> (14 photo samples &amp; Mid-Michigan rates), <strong>Gifts</strong> (digital Gift &amp; Loyalty passes + QR), and <strong>Visit</strong> (one-tap call, Maps &amp; FAQ).</span>
-            </div>
-          </li>
-        </ul>
-      </article>
+        <div class="quick-actions">
+          <button class="qa-btn" data-go="treasures">Browse Finds</button>
+          <button class="qa-btn" data-go="photo">Photo Service</button>
+          <button class="qa-btn" data-go="gifts">Gift Pass</button>
+          <a class="qa-btn" href="tel:9892563040">Call Gallery</a>
+        </div>
 
-      <article class="card">
-        <h2>2. TV Commercials Suite</h2>
-        <p>Broadcast-ready 16:9 commercials in both animated HTML5 and H.264 MP4 video formats.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="01-brand-assets/golden-tree-hero.png" alt="TV Player" />
-            <div class="item-info">
-              <a href="04-tv-ads/tv-ads-showcase.html" target="_blank">Interactive 16:9 TV Commercial Player</a>
-              <span>Unified broadcast player with spot selector, replay controls, and direct MP4 download links for in-store TVs or presentations.</span>
+        <h3 class="sec-title">Three Gallery Pillars</h3>
+        <div class="pillar-list">
+          <div class="pillar-row">
+            <img src="../09-photography-samples/Sample (1).png" alt="Style & Sparkle" />
+            <div>
+              <strong>Style &amp; Sparkle</strong>
+              <span>Fine &amp; Vintage Jewelry, Watches, Handbags, Silver &amp; Brooches</span>
             </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="04-tv-ads/ad-1-grand-discovery.mp4" target="_blank">Spot 1: Grand Discovery (15s &bull; 1280&times;720 MP4)</a>
-              <span>Brand awareness commercial introducing the glowing Golden Tree, tagline, Maple Street address, hours, and phone number.</span>
+          </div>
+          <div class="pillar-row">
+            <img src="../09-photography-samples/Sample (2).png" alt="Home & Heritage" />
+            <div>
+              <strong>Home &amp; Heritage</strong>
+              <span>Furniture, Lamps, Decor, Collectibles &amp; Vintage Kitchenware</span>
             </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="04-tv-ads/ad-2-three-pillars.mp4" target="_blank">Spot 2: Three Pillars Showcase (30s &bull; 1280&times;720 MP4)</a>
-              <span>Full 30-second tour cycling through Style &amp; Sparkle, Home &amp; Heritage, and Rare Finds with Ken Burns motion.</span>
+          </div>
+          <div class="pillar-row">
+            <img src="../09-photography-samples/Sample (3).png" alt="Rare Finds" />
+            <div>
+              <strong>Rare Finds</strong>
+              <span>Antiques, Curiosities, Porcelain, Fine China &amp; One-of-a-Kind Pieces</span>
             </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="04-tv-ads/ad-3-consignment-and-visit.mp4" target="_blank">Spot 3: Consignment, Gifts &amp; Visit (15s &bull; 1280&times;720 MP4)</a>
-              <span>Targeted call-to-action spot promoting consignment intake, vendor booths, gift certificates, and estate photography.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="04-tv-ads/tv-ad-scripts.md" target="_blank">Voiceover Scripts &amp; Storyboards (Markdown)</a>
-              <span>Shot-by-shot timing, voiceover copy, and warm acoustic music cues for all three commercial spots.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
+          </div>
+        </div>
+      </section>
 
-      <article class="card">
-        <h2>3. Digital &amp; Service Hours Flyers</h2>
-        <p>Full-bleed 8.5"&times;11" (1700&times;2200 PNG @ 200 DPI) print and digital flyers with ornate gold framing.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="05-print-and-digital-flyers/flyer-digital.png" alt="Digital Flyer" />
-            <div class="item-info">
-              <a href="05-print-and-digital-flyers/flyer-digital.html" target="_blank">Main Gallery Digital Flyer (8.5"&times;11" PNG &amp; Print View)</a>
-              <span>Recreates your original flyer with 3D metallic gold typography, three arched pillar photo cards, consignment callout, and live Website QR code.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="05-print-and-digital-flyers/service-hours-flyer.png" alt="Service Hours Flyer" />
-            <div class="item-info">
-              <a href="05-print-and-digital-flyers/service-hours-flyer.html" target="_blank">Service Hours &amp; Appointments Flyer (8.5"&times;11" PNG &amp; Print View)</a>
-              <span>Dedicated storefront hours sign highlighting Mon&ndash;Sat 11 AM&ndash;5 PM, Closed Sundays, Private Showings, services, and both live QR codes.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
+      <!-- TREASURES TAB -->
+      <section class="tab-panel" id="tab-treasures">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" placeholder="Search jewelry, lamps, porcelain..." />
+        </div>
+        <div class="chip-row">
+          <button class="chip active" data-cat="all">All</button>
+          <button class="chip" data-cat="style">Style &amp; Sparkle</button>
+          <button class="chip" data-cat="home">Home &amp; Heritage</button>
+          <button class="chip" data-cat="rare">Rare Finds</button>
+          <button class="chip" data-cat="saved">Saved (<span id="savedCount">0</span>)</button>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </section>
 
-      <article class="card">
-        <h2>4. Lawn Sign, Desk Banner &amp; Flag</h2>
-        <p>High-visibility outdoor and counter signage with full-bleed Golden Tree artwork and ornate borders.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="06-signage-and-banners/lawn-sign-arrow.png" alt="Lawn Sign" />
-            <div class="item-info">
-              <a href="06-signage-and-banners/lawn-sign-arrow.html" target="_blank">Lawn Sign with Directional Arrow (24"&times;18" &bull; 2400&times;1800 PNG)</a>
-              <span>Roadside yard sign featuring a beveled gold directional arrow, Circular Seal badge, Maple Street address, hours, and phone number.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="06-signage-and-banners/store-desk-banner.png" alt="Store Desk Banner" />
-            <div class="item-info">
-              <a href="06-signage-and-banners/store-desk-banner.html" target="_blank">Store Desk / Counter Banner (6'&times;2' &bull; 3000&times;1000 PNG)</a>
-              <span>Wide checkout counter banner pairing the Circular Seal medallion on the left with full-bleed artwork, tagline, and three pillars.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="06-signage-and-banners/flag-design.png" alt="Flag Design" />
-            <div class="item-info">
-              <a href="06-signage-and-banners/flag-design.html" target="_blank">Vertical Storefront Flag (1000&times;2800 PNG)</a>
-              <span>Tall feather/storefront flag with stacked metallic gold lettering, high-contrast "OPEN" badge, categories, and store hours.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
+      <!-- PHOTO SERVICE TAB -->
+      <section class="tab-panel" id="tab-photo">
+        <div class="info-banner">
+          <h3>Antique &amp; Estate Photography</h3>
+          <p>Museum-grade lighting for appraisals, insurance, consignment, and collector archives.</p>
+          <p style="margin-top:8px;font-size:0.8rem;color:#D4AF37;font-weight:600;">Mid-Michigan Rates: $15/item &bull; $65/10-pack &bull; Estates from $125</p>
+        </div>
+        <div class="sample-stack">
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (1).png" alt="Jewelry Macro" loading="lazy" />
+            <figcaption><strong>01. Macro Jewelry &amp; Watches</strong><span>Chiaroscuro velvet studio lighting</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (2).png" alt="Home and Heritage" loading="lazy" />
+            <figcaption><strong>02. Lighting &amp; Interior Vignettes</strong><span>Warm Tiffany-style lamp &amp; mahogany</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (3).png" alt="Rare Porcelain" loading="lazy" />
+            <figcaption><strong>03. Porcelain &amp; Fine China</strong><span>Soft diffused museum spotlighting</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (4).png" alt="Pocket Watch" loading="lazy" />
+            <figcaption><strong>04. Heirloom Timepieces</strong><span>Crisp brass &amp; dial detail</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (5).png" alt="Furniture Craft" loading="lazy" />
+            <figcaption><strong>05. Heirloom Furniture &amp; Mirrors</strong><span>Architectural gallery framing</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (6).png" alt="Silver Heirlooms" loading="lazy" />
+            <figcaption><strong>06. Silver &amp; Crystal</strong><span>Editorial tabletop composition</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (6).jpg" alt="Natural Light Capture" loading="lazy" />
+            <figcaption><strong>07. Natural Light Capture</strong><span>Field &amp; gallery product detail</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (2).JPG" alt="Gallery Detail Study" loading="lazy" />
+            <figcaption><strong>08. Gallery Detail Study</strong><span>High-res appraisal &amp; catalog framing</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (4).JPG" alt="Ambient Composition" loading="lazy" />
+            <figcaption><strong>09. Ambient Composition</strong><span>Warm depth-of-field styling</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (3).JPG" alt="Showcase Perspective" loading="lazy" />
+            <figcaption><strong>10. Showcase Perspective</strong><span>Marketplace &amp; web ready</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (5).JPG" alt="Classic Framing" loading="lazy" />
+            <figcaption><strong>11. Classic Framing</strong><span>Balanced color &amp; contrast</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (1).jpeg" alt="Editorial Styling" loading="lazy" />
+            <figcaption><strong>12. Editorial Styling</strong><span>Rich mood &amp; vintage lighting</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (1).webp" alt="Curated Feature Shot" loading="lazy" />
+            <figcaption><strong>13. Curated Feature Shot</strong><span>Flyer &amp; social ready capture</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="../09-photography-samples/Sample (1).jpg" alt="Studio Archive Shot" loading="lazy" />
+            <figcaption><strong>14. Studio Archive Shot</strong><span>Fast-loading archival preview</span></figcaption>
+          </figure>
+        </div>
+        <a href="tel:9892563040" class="primary-cta">Book Photo Session: 989-256-3040</a>
+      </section>
 
-      <article class="card">
-        <h2>5. Official Website</h2>
-        <p>Full responsive desktop and mobile website built for The Golden Tree in Gladwin, MI.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="10-qr-codes/qr-website.png" alt="Website QR" />
-            <div class="item-info">
-              <a href="02-website/index.html" target="_blank">The Golden Tree Official Website (Responsive HTML/CSS/JS)</a>
-              <span>Includes the glowing Golden Tree hero, Three Pillars arched cards, filterable Featured Treasures grid, <strong>Gallery</strong> showcase (with in-house photography note), Formspree-ready Consignment &amp; Booth inquiry form, Gift showcase, and Visit + QR panel.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
+      <!-- GIFTS TAB -->
+      <section class="tab-panel" id="tab-gifts">
+        <div class="gift-card-preview">
+          <img src="../07-gift-certificates-and-cards/gift-card-front.png" alt="Digital Gift Card" />
+        </div>
+        <div class="gift-card-preview">
+          <img src="../05_Store_Addons_and_Pitch/loyalty-card-front.png" alt="Collector's Loyalty Punch Card" />
+        </div>
+        <div class="pass-card">
+          <h3>Gallery Gift &amp; App Pass</h3>
+          <p>Show this QR code at checkout in Gladwin to share the app or redeem in-store gift &amp; loyalty perks.</p>
+          <img class="mini-qr" src="../10-qr-codes/qr-mobile-app.png" alt="Mobile App QR" />
+        </div>
+      </section>
 
-      <article class="card">
-        <h2>6. Gift Certificates &amp; Gift Cards</h2>
-        <p>Print-ready gift pieces for birthdays, holidays, and special occasions in-store.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="07-gift-certificates-and-cards/gift-certificate.png" alt="Gift Certificate" />
-            <div class="item-info">
-              <a href="07-gift-certificates-and-cards/gift-certificate.html" target="_blank">Embossed Gift Certificate (2200&times;1100 PNG @ 200 DPI)</a>
-              <span>Warm parchment horizontal certificate with ornate dark/gold frame, Circular Seal medallion, To/From/Amount/Date/Authorized lines, and serial number.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="07-gift-certificates-and-cards/gift-card-front.png" alt="Gift Card" />
-            <div class="item-info">
-              <a href="07-gift-certificates-and-cards/gift-card.html" target="_blank">Keepsake Gift Card Front &amp; Back (3.5"&times;2" &bull; 1050&times;600 @ 300 DPI)</a>
-              <span>Full-bleed metallic gold front paired with a redemption-terms back featuring store hours, card number line, and live Website QR code.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
+      <!-- VISIT TAB -->
+      <section class="tab-panel" id="tab-visit">
+        <div class="visit-card">
+          <div style="text-align:center;margin-bottom:12px;">
+            <img src="../01-brand-assets/logo-crest-badge.png" alt="The Golden Tree Crest" style="width:96px;height:96px;border-radius:8px;border:1.5px solid #D4AF37;" />
+          </div>
+          <h3>Visit The Gallery</h3>
+          <div class="v-row"><strong>Address</strong><span>127 E Maple St., Gladwin, MI 48624</span></div>
+          <div class="v-row"><strong>Hours</strong><span>Mon &ndash; Sat: 11:00 AM &ndash; 5:00 PM<br />Closed Sundays</span></div>
+          <div class="v-row"><strong>Private Showings</strong><span>Available by Appointment</span></div>
+          <div class="v-row"><strong>Phone</strong><span>989-256-3040</span></div>
+          <a href="tel:9892563040" class="primary-cta">Call 989-256-3040</a>
+          <a href="https://maps.google.com/?q=127+E+Maple+St+Gladwin+MI+48624" target="_blank" rel="noopener" class="secondary-cta">Open in Maps</a>
+          <a href="../02_InStore_Checkout/Customer_FAQ_and_Return_Policy.html" target="_blank" class="secondary-cta">FAQ &amp; Return Policy</a>
+          <p style="text-align:center;font-size:0.74rem;opacity:0.75;margin-top:14px;color:#D4AF37;">Mobile Experience by ChillVibez Studios</p>
+        </div>
+      </section>
+    </main>
 
-      <article class="card">
-        <h2>7. Photography Service Portfolio</h2>
-        <p>Curated gallery page with interactive lightbox and affordable Mid-Michigan pricing packages.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="09-photography-samples/Sample (1).png" alt="Photography Portfolio" />
-            <div class="item-info">
-              <a href="09-photography-samples/photography-portfolio.html" target="_blank">Gallery &amp; Photography Portfolio (14 Samples + Lightbox)</a>
-              <span>Showcases 6 chiaroscuro studio samples and 8 real-world field captures, plus Gladwin/Mid-Michigan rates: <strong>$15/piece</strong>, <strong>$65/10-piece booth pack</strong>, and <strong>$125+ estate archives</strong>.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h2>8. Social Media &amp; USA Holiday Kits</h2>
-        <p>Facebook cover banners, profile pictures, and 10 seasonal USA holiday editions.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="08-social-media/facebook-banner-gallery-edition.png" alt="Facebook Kit" />
-            <div class="item-info">
-              <a href="08-social-media/facebook-kit.html" target="_blank">Facebook Banner &amp; Profile Cover Kit (6 Graphics)</a>
-              <span>Includes the standard 1640&times;624 cover banner, Gallery Edition, Woodland Edition, Christmas Edition, and two 1080&times;1080 circular-safe profile covers.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="08-social-media/holidays/holiday-09-thanksgiving.png" alt="USA Holiday Kit" />
-            <div class="item-info">
-              <a href="08-social-media/holidays/holiday-social-kit.html" target="_blank">USA Major Holidays Social Kit (10 Banners &bull; 1344&times;756 PNG)</a>
-              <span>Festive Gallery banners with ready-to-paste captions for New Year's, Valentine's, St. Patrick's, Easter, Mother's Day, Memorial Day, 4th of July, Halloween, Thanksgiving, and Christmas.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h2>9. Branded QR Codes</h2>
-        <p>High-error-correction (<code>ERROR_CORRECT_H</code>) QR codes linked to your live public URLs.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="10-qr-codes/qr-website.png" alt="QR Counter Card" />
-            <div class="item-info">
-              <a href="10-qr-codes/qr-counter-card.html" target="_blank">Printable Counter QR Display Card</a>
-              <span>Checkout counter sign displaying both Website and Mobile App QR codes side by side with store hours and address.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="10-qr-codes/qr-website.png" alt="Website QR" />
-            <div class="item-info">
-              <a href="10-qr-codes/qr-website.png" target="_blank">Website QR Code (Dark &amp; Print PNG + Vector SVG)</a>
-              <span>Points directly to the live Official Website; includes a centered "GT" emblem badge for clean scanning on print or digital media.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="10-qr-codes/qr-mobile-app.png" alt="Mobile App QR" />
-            <div class="item-info">
-              <a href="10-qr-codes/qr-mobile-app.png" target="_blank">Mobile App QR Code (Dark &amp; Print PNG + Vector SVG)</a>
-              <span>Points directly to the live 5-tab Mobile App (PWA) so shoppers can browse treasures and save favorites from their phone.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h2>10. Consignment &amp; Vendor Booth Operations</h2>
-        <p>Editable browser-ready forms and printable tags for daily consignor and booth management.</p>
-        <ul class="item-list">
-          <li>
-            <div class="item-info">
-              <a href="01_Consignment_Vendor_Ops/consignment-agreement-intake.html" target="_blank">Editable Consignment Agreement &amp; Intake Packet (2 Pages)</a>
-              <span>Covers 60/40 (and 70/30 heirloom) commission splits, 90-day markdown/pickup schedule, as-is &amp; liability disclaimers, signatures, and Item Intake Log.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="01_Consignment_Vendor_Ops/vendor-booth-rules-pricing.html" target="_blank">Editable Vendor Booth Rules &amp; Pricing Sheet (1 Page)</a>
-              <span>Details Showcase/Shelf ($55/mo), Standard Booth ($125/mo), and Corner Gallery ($185/mo) tiers, staging rules, restocking hours, and payout schedule.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="01_Consignment_Vendor_Ops/printable-inventory-tags.html" target="_blank">Editable 10-Up Printable Inventory &amp; Booth Tags (Letter)</a>
-              <span>Standardized 10-up Avery-style label / cardstock hang-tag grid with Booth/Code, Item ID, category checkboxes, and Price fields.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h2>11. In-Store &amp; Checkout Assets</h2>
-        <p>Front-door signage, counter checkout templates, and store policy sheets.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="02_InStore_Checkout/window-cling-door-decal.png" alt="Window Cling" />
-            <div class="item-info">
-              <a href="02_InStore_Checkout/window-cling-door-decal.html" target="_blank">Storefront Window Cling / Door Decal (18"&times;24" &bull; 1800&times;2400 PNG)</a>
-              <span>High-contrast door graphic displaying Mon&ndash;Sat 11 AM&ndash;5 PM hours, Closed Sundays, phone number, and "Consignment &amp; Vendor Booths Welcome".</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="02_InStore_Checkout/customer-receipt-template.html" target="_blank">Branded Customer Receipt Template</a>
-              <span>Thermal/counter receipt layout with Circular Seal header, itemized category table, 6% MI sales tax, and "All antiques &amp; resale items sold as-is" policy notice.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="02_InStore_Checkout/consignor-payout-statement.html" target="_blank">Editable Consignor &amp; Vendor Payout Statement</a>
-              <span>Monthly/periodic payout summary calculating gross settled sales, gallery commission, booth rent deductions, and net check total.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="02_InStore_Checkout/Customer_FAQ_and_Return_Policy.html" target="_blank">Customer FAQ &amp; Return Policy Sheet</a>
-              <span>Clear printable counter reference answering shopper questions about hours, as-is final sales, consignment, and booth rentals.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h2>12. Local Marketing &amp; Directory Pack</h2>
-        <p>Reusable social post frames, editable event flyers, and Google Business Profile copy.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="03_Local_Marketing/social-template-style-sparkle.png" alt="Social Post Templates" />
-            <div class="item-info">
-              <a href="03_Local_Marketing/social-post-templates.html" target="_blank">New Arrivals &amp; Booth Spotlight Templates (3 PNGs &bull; 1080&times;1350)</a>
-              <span>Three 4:5 vertical templates for Style &amp; Sparkle, Home &amp; Heritage, and Rare Finds / Vendor Booth Spotlights with arched photo frames.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="03_Local_Marketing/seasonal-event-flyer-template.html" target="_blank">Editable Seasonal Sale / Open House Flyer (8.5"&times;11")</a>
-              <span>Click-to-edit promotional flyer for weekend sales, estate drops, or appraisal events—ready to print or save as PDF.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="03_Local_Marketing/google-business-profile-copy.md" target="_blank">Google Business Profile &amp; Local Directory Copy Pack</a>
-              <span>Ready-to-paste business description, primary/secondary categories, 6 service listings, and Q&amp;A entries optimized for Gladwin, MI.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h2>13. Brand Book PDF &amp; Spec Addenda</h2>
-        <p>The complete 12-page Brand Book PDF plus standalone HTML visual, lighting, and festive style guides.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="01-brand-assets/logo-circular-seal.png" alt="Brand Book PDF" />
-            <div class="item-info">
-              <a href="11-brand-book/The-Golden-Tree-Brand-Book.pdf" target="_blank">Complete 12-Page Brand Book PDF (8.08 MB)</a>
-              <span>Master reference covering Brand Story, Color/Typography, Flyers, Signage, Gift Cards, Social &amp; QR Kits, Photography Samples, Digital Ecosystem, and Addenda I&ndash;III.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="04_Brand_Book_Addendum/visual-identity-spec-sheet.html" target="_blank">Visual Identity &amp; Color/Typography Spec Sheet</a>
-              <span>Exact Hex, RGB, and print CMYK swatches, Cinzel/Cormorant/Inter pairings, logo clear-space rules, and usage dos &amp; don'ts.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="04_Brand_Book_Addendum/photography-lighting-standard.html" target="_blank">Product Photography &amp; Lighting Standard</a>
-              <span>Guidelines for 3200K&ndash;4000K key lighting, backdrops, 3-angle shot checklists, file naming, and 2400px archival resolution.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="04_Brand_Book_Addendum/festive-gallery-style-guide.html" target="_blank">Golden Tree Festive Gallery Style Guide</a>
-              <span>Seasonal style specification (<code>#C89D42</code>, <code>#1B2426</code>, <code>#F2C464</code>), package pricing tiers, and ChillVibez Studios licensing terms.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h2>14. Store Addons, Launch Checklist &amp; Client Pitch</h2>
-        <p>Print-ready loyalty &amp; review cards, in-store aisle signs, launch checklist, and ChillVibez Studios pitch sheet.</p>
-        <ul class="item-list">
-          <li>
-            <img class="thumb" src="05_Store_Addons_and_Pitch/business-card-front.png" alt="Business Cards" />
-            <div class="item-info">
-              <a href="05_Store_Addons_and_Pitch/business-card.html" target="_blank">Owner &amp; Staff Business Cards (3.5"&times;2" Front &amp; Back @ 300 DPI)</a>
-              <span>Full-bleed metallic gold front paired with a store-hours and live Website QR code back for counter handouts and networking.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="05_Store_Addons_and_Pitch/loyalty-card-back.png" alt="Loyalty Card" />
-            <div class="item-info">
-              <a href="05_Store_Addons_and_Pitch/loyalty-card.html" target="_blank">Collector's Loyalty Punch Card (3.5"&times;2" Front &amp; Back @ 300 DPI)</a>
-              <span>10-stamp reward card ("Collect 9 stamps &mdash; enjoy 15% OFF your 10th treasure!") designed to drive repeat Gladwin visits.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="05_Store_Addons_and_Pitch/thank-you-review-card.png" alt="Review Card" />
-            <div class="item-info">
-              <a href="05_Store_Addons_and_Pitch/thank-you-review-card.html" target="_blank">Checkout Bag Stuffer &amp; Review Card (4"&times;6" @ 300 DPI)</a>
-              <span>5-star vector gold thank-you insert dropped into shopping bags with both live Website and Mobile App QR codes.</span>
-            </div>
-          </li>
-          <li>
-            <img class="thumb" src="05_Store_Addons_and_Pitch/sign-style-sparkle.png" alt="Category Signs" />
-            <div class="item-info">
-              <a href="05_Store_Addons_and_Pitch/category-signs.html" target="_blank">In-Store Category Signs (3 Signs &bull; 8.5"&times;11" @ 200 DPI)</a>
-              <span>Matching arched-photo gallery signs for <em>Style &amp; Sparkle</em>, <em>Home &amp; Heritage</em>, and <em>Rare Finds</em> sections.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="05_Store_Addons_and_Pitch/editable-booth-sign.html" target="_blank">Editable Vendor Booth Sign (8.5"&times;11")</a>
-              <span>Click-to-edit display sign with Heritage Crest logo where vendors can type their Booth #, Vendor Name, and Specialty before printing.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="05_Store_Addons_and_Pitch/Grand_Opening_Launch_Checklist.html" target="_blank">Grand Opening Launch Checklist</a>
-              <span>Printable pre-launch and opening-day checklist covering signage, POS/receipts, booth prep, and social rollout.</span>
-            </div>
-          </li>
-          <li>
-            <div class="item-info">
-              <a href="05_Store_Addons_and_Pitch/chillvibez-client-pitch-sheet.html" target="_blank">ChillVibez Studios Client Pitch &amp; Handoff Sheet (1 Page)</a>
-              <span>Executive presentation summary of the entire brand &amp; digital suite prepared by ChillVibez Studios for The Golden Tree owner.</span>
-            </div>
-          </li>
-        </ul>
-      </article>
-    </section>
-
-    <footer>
-      127 E. Maple St., Gladwin, MI 48624 &bull; Monday &ndash; Saturday: 11:00 AM &ndash; 5:00 PM &bull; Closed Sundays &bull; 989-256-3040<br />
-      <span style="color:#D4AF37;">Brand Suite &amp; Digital Experience by ChillVibez Studios (Ethan Bonser)</span>
-    </footer>
+    <nav class="bottom-nav" aria-label="App Navigation">
+      <button class="nav-btn active" data-tab="home"><span>&#127968;</span><small>Home</small></button>
+      <button class="nav-btn" data-tab="treasures"><span>&#128142;</span><small>Treasures</small></button>
+      <button class="nav-btn" data-tab="photo"><span>&#128247;</span><small>Gallery</small></button>
+      <button class="nav-btn" data-tab="gifts"><span>&#127873;</span><small>Gifts</small></button>
+      <button class="nav-btn" data-tab="visit"><span>&#128205;</span><small>Visit</small></button>
+    </nav>
   </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
