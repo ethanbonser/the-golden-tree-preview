@@ -14,18 +14,40 @@ GOLD = "#D4AF37"
 CHAMPAGNE = "#F3E2B3"
 PARCHMENT = "#F8F2E4"
 
+VCARD_DATA = (
+    "BEGIN:VCARD\n"
+    "VERSION:3.0\n"
+    "N:;The Golden Tree;;;\n"
+    "FN:The Golden Tree\n"
+    "ORG:The Golden Tree - Antiques & Resale Gallery\n"
+    "TEL;TYPE=WORK,VOICE:+1-989-256-3040\n"
+    "ADR;TYPE=WORK:;;127 E. Maple St.;Gladwin;MI;48624;USA\n"
+    "URL:https://ethanbonser.github.io/the-golden-tree-preview/02-website/\n"
+    "NOTE:Mon-Sat 11AM-5PM | Closed Sun | Discover something worth keeping.\n"
+    "END:VCARD"
+)
+
 ITEMS = [
     {
         "slug": "qr-website",
         "url": "https://ethanbonser.github.io/the-golden-tree-preview/02-website/",
         "title": "OFFICIAL WEBSITE",
+        "action": "SCAN TO EXPLORE",
         "subtitle": "ethanbonser.github.io/the-golden-tree-preview",
     },
     {
         "slug": "qr-mobile-app",
         "url": "https://ethanbonser.github.io/the-golden-tree-preview/03-mobile-app/",
         "title": "MOBILE APP",
+        "action": "SCAN TO EXPLORE",
         "subtitle": "Scan to Open Mobile App",
+    },
+    {
+        "slug": "qr-vcard",
+        "url": VCARD_DATA,
+        "title": "DIGITAL vCARD",
+        "action": "SCAN TO SAVE CONTACT",
+        "subtitle": "989-256-3040  •  127 E. Maple St.",
     },
 ]
 
@@ -56,7 +78,7 @@ def make_qr_svg(url: str, path: str) -> None:
     img.save(path)
 
 
-def make_qr_png(url: str, title: str, subtitle: str, out_path: str, dark_mode: bool = True) -> None:
+def make_qr_png(url: str, title: str, subtitle: str, out_path: str, dark_mode: bool = True, action: str = "SCAN TO EXPLORE") -> None:
     fg = GOLD if dark_mode else ESPRESSO
     bg = ESPRESSO if dark_mode else PARCHMENT
     border_col = GOLD if dark_mode else "#B8860B"
@@ -103,7 +125,7 @@ def make_qr_png(url: str, title: str, subtitle: str, out_path: str, dark_mode: b
     draw.text((cx, cy), "GT", fill=border_col, font=load_font(30, bold=True), anchor="mm")
 
     # Bottom caption
-    draw.text((card_w // 2, 780), "SCAN TO EXPLORE", fill=border_col, font=load_font(24, bold=True), anchor="mm")
+    draw.text((card_w // 2, 780), action, fill=border_col, font=load_font(24, bold=True), anchor="mm")
     draw.text((card_w // 2, 822), subtitle, fill=text_col, font=font_sub, anchor="mm")
 
     card.save(out_path, "PNG", dpi=(300, 300))
@@ -115,8 +137,8 @@ def main() -> None:
         print_png_path = os.path.join(OUT_DIR, f"{item['slug']}-print.png")
         svg_path = os.path.join(OUT_DIR, f"{item['slug']}.svg")
 
-        make_qr_png(item["url"], item["title"], item["subtitle"], png_path, dark_mode=True)
-        make_qr_png(item["url"], item["title"], item["subtitle"], print_png_path, dark_mode=False)
+        make_qr_png(item["url"], item["title"], item["subtitle"], png_path, dark_mode=True, action=item.get("action", "SCAN TO EXPLORE"))
+        make_qr_png(item["url"], item["title"], item["subtitle"], print_png_path, dark_mode=False, action=item.get("action", "SCAN TO EXPLORE"))
         make_qr_svg(item["url"], svg_path)
         print(f"Generated {png_path}, {print_png_path}, {svg_path}")
 

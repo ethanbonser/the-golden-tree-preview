@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital vCard — The Golden Tree | Antiques &amp; Resale Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --espresso:#14100C; --charcoal:#1E1813; --gold:#D4AF37; --champagne:#F3E2B3; --parchment:#F8F2E4; --border:rgba(212,175,55,0.34); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      background: #0b0907; color: var(--champagne); font-family: 'Inter', sans-serif;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+    }
+    .vcard-box {
+      width: min(460px, 100%); background: linear-gradient(165deg, var(--charcoal), var(--espresso));
+      border: 2px solid var(--gold); outline: 1px solid rgba(212,175,55,0.3); outline-offset: -10px;
+      border-radius: 12px; padding: 34px 26px 28px; text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    }
+    .seal { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--gold); margin-bottom: 12px; }
+    h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.55rem; letter-spacing: 0.1em; }
+    .sub { font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.85; margin-top: 3px; }
+    .tag { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: var(--parchment); margin: 10px 0 20px; }
+    .btn-primary {
+      display: block; width: 100%; background: linear-gradient(135deg, #F4D272, #B8860B);
+      color: var(--espresso); font-weight: 700; text-decoration: none; padding: 13px 18px;
+      border-radius: 6px; margin-bottom: 12px; font-size: 0.95rem; letter-spacing: 0.04em;
+    }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .btn-sec {
+      display: block; background: rgba(20,16,12,0.7); border: 1px solid var(--border);
+      color: var(--gold); text-decoration: none; padding: 10px 12px; border-radius: 6px;
+      font-size: 0.84rem; font-weight: 600;
+    }
+    .btn-sec:hover { background: var(--gold); color: var(--espresso); }
+    .details {
+      text-align: left; background: rgba(20,16,12,0.6); border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 8px; padding: 14px 16px; font-size: 0.85rem; line-height: 1.6; margin-bottom: 20px;
+    }
+    .details strong { color: var(--gold); display: block; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 6px; }
+    .details strong:first-child { margin-top: 0; }
+    .qr-wrap img { width: 200px; height: auto; border-radius: 6px; border: 1px solid var(--border); }
+    .qr-wrap p { font-size: 0.78rem; opacity: 0.8; margin-top: 6px; }
+    .credit { margin-top: 16px; font-size: 0.72rem; color: var(--gold); opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <main class="vcard-box">
+    <img class="seal" src="../01-brand-assets/logo-circular-seal.png" alt="The Golden Tree Seal" />
+    <h1>THE GOLDEN TREE</h1>
+    <p class="sub">Antiques &amp; Resale Gallery</p>
+    <p class="tag">Discover something worth keeping.</p>
+
+    <a class="btn-primary" href="the-golden-tree.vcf" download="The-Golden-Tree.vcf">&#128100; Save Contact to Phone (vCard)</a>
+
+    <div class="btn-grid">
+      <a class="btn-sec" href="tel:9892563040">&#128222; Call 989-256-3040</a>
+      <a class="btn-sec" href="https://maps.google.com/?q=127+E+Maple+St+Gladwin+MI+48624" target="_blank" rel="noopener">&#128205; Directions</a>
+      <a class="btn-sec" href="../02-website/index.html" target="_blank">&#127760; Website</a>
+      <a class="btn-sec" href="../03-mobile-app/index.html" target="_blank">&#128241; Mobile App</a>
+    </div>
+
+    <div class="details">
+      <strong>Address</strong>
+      127 E. Maple St., Gladwin, MI 48624
+      <strong>Gallery Hours</strong>
+      Monday &ndash; Saturday: 11:00 AM &ndash; 5:00 PM<br />Closed Sundays &bull; Private Showings by Appointment
+      <strong>Collections</strong>
+      Style &amp; Sparkle &bull; Home &amp; Heritage &bull; Rare Finds<br />Consignment Opportunities &bull; Vendor Booths
+    </div>
+
+    <div class="qr-wrap">
+      <img src="qr-vcard.png" alt="Scan to Save Contact vCard QR" />
+      <p>Point any phone camera at this QR code to add The Golden Tree directly to Contacts.</p>
+    </div>
+
+    <p class="credit">Digital vCard by ChillVibez Studios</p>
+  </main>
+</body>
+</html>
