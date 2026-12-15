@@ -1,14 +1,14 @@
 const CATALOG = [
-  { id: 1, cat: "style", title: "Victorian Gold Brooch", price: "$245", img: "../09-photography-samples/Sample (1).png" },
-  { id: 2, cat: "home", title: "Tiffany-Style Lamp", price: "$390", img: "../09-photography-samples/Sample (2).png" },
-  { id: 3, cat: "rare", title: "Gilded Bone China Trio", price: "$165", img: "../09-photography-samples/Sample (3).png" },
-  { id: 4, cat: "style", title: "Brass Pocket Watch", price: "$210", img: "../09-photography-samples/Sample (4).png" },
-  { id: 5, cat: "home", title: "Mahogany Armchair", price: "$580", img: "../09-photography-samples/Sample (5).png" },
-  { id: 6, cat: "rare", title: "Sterling Tea Service", price: "$640", img: "../09-photography-samples/Sample (6).png" },
-  { id: 7, cat: "home", title: "Natural Light Heirloom", price: "$145", img: "../09-photography-samples/Sample (6).jpg" },
-  { id: 8, cat: "rare", title: "Gallery Collector Piece", price: "$195", img: "../09-photography-samples/Sample (2).JPG" },
-  { id: 9, cat: "style", title: "Vintage Showcase Find", price: "$120", img: "../09-photography-samples/Sample (4).JPG" },
-  { id: 10, cat: "rare", title: "Curated Estate Treasure", price: "$275", img: "../09-photography-samples/Sample (3).JPG" }
+  { id: 1, cat: "style", title: "Victorian Gold Brooch", price: "$245", img: "../web-thumbs/sample-1-png.webp" },
+  { id: 2, cat: "home", title: "Tiffany-Style Lamp", price: "$390", img: "../web-thumbs/sample-2-png.webp" },
+  { id: 3, cat: "rare", title: "Gilded Bone China Trio", price: "$165", img: "../web-thumbs/sample-3-png.webp" },
+  { id: 4, cat: "style", title: "Brass Pocket Watch", price: "$210", img: "../web-thumbs/sample-4-png.webp" },
+  { id: 5, cat: "home", title: "Mahogany Armchair", price: "$580", img: "../web-thumbs/sample-5-png.webp" },
+  { id: 6, cat: "rare", title: "Sterling Tea Service", price: "$640", img: "../web-thumbs/sample-6-png.webp" },
+  { id: 7, cat: "home", title: "Natural Light Heirloom", price: "$145", img: "../web-thumbs/sample-6-jpg.webp" },
+  { id: 8, cat: "rare", title: "Gallery Collector Piece", price: "$195", img: "../web-thumbs/sample-2-JPG.webp" },
+  { id: 9, cat: "style", title: "Vintage Showcase Find", price: "$120", img: "../web-thumbs/sample-4-JPG.webp" },
+  { id: 10, cat: "rare", title: "Curated Estate Treasure", price: "$275", img: "../web-thumbs/sample-3-JPG.webp" }
 ];
 
 const savedIds = new Set(JSON.parse(localStorage.getItem("gt_saved") || "[]"));
@@ -82,3 +82,7 @@ document.querySelectorAll(".chip").forEach((chip) => {
 
 document.getElementById("searchInput")?.addEventListener("input", renderCatalog);
 renderCatalog();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}

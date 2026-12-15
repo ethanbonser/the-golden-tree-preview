@@ -6,7 +6,7 @@ const TREASURES = [
     title: "Victorian Gold Filigree Brooch",
     desc: "Handcrafted 14k gold filigree with seed pearl accents, circa 1895.",
     price: "$245",
-    image: "../09-photography-samples/Sample (1).png"
+    image: "../web-thumbs/sample-1-png.webp"
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ const TREASURES = [
     title: "Tiffany-Style Stained Glass Lamp",
     desc: "Warm amber & emerald leaded glass shade on cast bronze base.",
     price: "$390",
-    image: "../09-photography-samples/Sample (2).png"
+    image: "../web-thumbs/sample-2-png.webp"
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ const TREASURES = [
     title: "Gilded Bone China Tea Trio",
     desc: "Fine English porcelain with hand-painted gold trim & floral motif.",
     price: "$165",
-    image: "../09-photography-samples/Sample (3).png"
+    image: "../web-thumbs/sample-3-png.webp"
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ const TREASURES = [
     title: "Engraved Brass Pocket Watch",
     desc: "Mechanical wind timepiece with fob chain, inspected & running.",
     price: "$210",
-    image: "../09-photography-samples/Sample (4).png"
+    image: "../web-thumbs/sample-4-png.webp"
   },
   {
     id: 5,
@@ -42,7 +42,7 @@ const TREASURES = [
     title: "Carved Victorian Mahogany Armchair",
     desc: "Restored parlor chair with deep espresso velvet upholstery.",
     price: "$580",
-    image: "../09-photography-samples/Sample (5).png"
+    image: "../web-thumbs/sample-5-png.webp"
   },
   {
     id: 6,
@@ -51,7 +51,7 @@ const TREASURES = [
     title: "Sterling Silver Tea & Crystal Set",
     desc: "Four-piece heirloom silver service paired with cut-crystal decanter.",
     price: "$640",
-    image: "../09-photography-samples/Sample (6).png"
+    image: "../web-thumbs/sample-6-png.webp"
   }
 ];
 
