@@ -27,7 +27,15 @@
       color: var(--espresso); font-weight: 700; text-decoration: none; padding: 13px 18px;
       border-radius: 6px; margin-bottom: 12px; font-size: 0.95rem; letter-spacing: 0.04em;
     }
-    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .action-pill {
+      background: rgba(30,24,19,0.9); border: 1px solid var(--border); color: var(--champagne);
+      padding: 9px 6px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-block;
+    }
+    .action-pill:hover { border-color: var(--gold); color: var(--gold); }
+    .toast { font-size: 0.76rem; color: #7EE081; min-height: 18px; margin-bottom: 10px; }
     .btn-sec {
       display: block; background: rgba(20,16,12,0.7); border: 1px solid var(--border);
       color: var(--gold); text-decoration: none; padding: 10px 12px; border-radius: 6px;
@@ -61,6 +69,13 @@
       <a class="btn-sec" href="../03-mobile-app/index.html" target="_blank">&#128241; Mobile App</a>
     </div>
 
+    <div class="action-row">
+      <button type="button" class="action-pill" id="shareBtn">&#8599; Share</button>
+      <button type="button" class="action-pill" id="copyBtn">&#128279; Copy Link</button>
+      <a class="action-pill" href="qr-vcard.png" download="The-Golden-Tree-vCard-QR.png">&#11015; Save QR</a>
+    </div>
+    <p class="toast" id="toastMsg" aria-live="polite"></p>
+
     <div class="details">
       <strong>Address</strong>
       127 E. Maple St., Gladwin, MI 48624
@@ -77,5 +92,30 @@
 
     <p class="credit">Digital vCard by ChillVibez Studios</p>
   </main>
+  <script>
+    const toast = document.getElementById("toastMsg");
+    const pageUrl = window.location.href;
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(pageUrl);
+        toast.textContent = "vCard link copied to clipboard!";
+      } catch (_) {
+        toast.textContent = "Copy the link from your browser address bar.";
+      }
+    });
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "The Golden Tree — Antiques & Resale Gallery",
+            text: "Save The Golden Tree contact & visit us at 127 E. Maple St., Gladwin, MI!",
+            url: pageUrl
+          });
+        } catch (_) {}
+      } else {
+        document.getElementById("copyBtn").click();
+      }
+    });
+  </script>
 </body>
 </html>
