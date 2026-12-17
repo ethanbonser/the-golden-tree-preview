@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editable Master Inventory List Template — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --espresso:#14100C; --forest:#1B241E; --gold:#B8860B; --cream:#F8F2E4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:#ede6d6; color:var(--espresso); font-family:'Inter',sans-serif; font-size:12.5px; padding:22px; }
+    .sheet { max-width:1040px; margin:0 auto; background:#fff; border:2px solid var(--espresso); outline:1px solid var(--gold); outline-offset:-8px; padding:30px 34px; }
+    .hdr { text-align:center; border-bottom:2px solid var(--gold); padding-bottom:12px; margin-bottom:14px; }
+    .hdr img { width:54px; height:54px; border-radius:50%; border:1px solid var(--gold); margin-bottom:4px; }
+    .hdr h1 { font-family:'Cinzel',serif; font-size:1.5rem; letter-spacing:0.08em; }
+    .hdr p { font-size:0.75rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-top:2px; }
+    .hdr h2 { font-family:'Cinzel',serif; font-size:1.05rem; color:var(--forest); margin-top:6px; }
+    .meta { display:flex; justify-content:space-between; gap:16px; background:var(--cream); border:1px solid #d9cbb0; padding:9px 14px; margin-bottom:14px; font-size:0.84rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.81rem; }
+    th, td { border:1px solid #bbb; padding:7.5px 8px; text-align:left; }
+    th { background:var(--espresso); color:#F3E2B3; font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:0.04em; }
+    tr:nth-child(even) td { background:#faf6ed; }
+    .bar { text-align:center; margin-bottom:14px; }
+    .btn { background:var(--espresso); color:#F3E2B3; border:1px solid var(--gold); padding:8px 18px; border-radius:4px; cursor:pointer; font-weight:600; }
+    [contenteditable="true"]:focus { outline:none; }
+    @media print { body { background:#fff; padding:0; } .bar { display:none; } .sheet { border:1px solid #000; } }
+  </style>
+</head>
+<body>
+  <div class="bar"><button class="btn" onclick="window.print()">Print / Save Inventory List (PDF)</button></div>
+  <div class="sheet" contenteditable="true">
+    <div class="hdr">
+      <img src="../01-brand-assets/logo-circular-seal.png" alt="The Golden Tree Seal" />
+      <h1>THE GOLDEN TREE</h1>
+      <p>Antiques &amp; Resale Gallery &bull; 127 E. Maple St., Gladwin, MI 48624 &bull; 989-256-3040</p>
+      <h2>Master Inventory Log</h2>
+    </div>
+    <div class="meta">
+      <span><strong>Vendor / Consignor Code:</strong> ______________</span>
+      <span><strong>Page:</strong> ___ of ___</span>
+      <span><strong>Log Date:</strong> ____/____/2026</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:9%;">Item ID</th>
+          <th style="width:11%;">Booth/Code</th>
+          <th style="width:28%;">Item Description</th>
+          <th style="width:15%;">Category</th>
+          <th style="width:11%;">Condition</th>
+          <th style="width:9%;">Price</th>
+          <th style="width:9%;">Date In</th>
+          <th style="width:8%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>GT-001</td><td>B-01</td><td>Victorian Gold Filigree Brooch</td><td>Style &amp; Sparkle</td><td>Excellent</td><td>$245.00</td><td>12/16/26</td><td>In Stock</td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td>$</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px;font-size:0.76rem;color:#555;">Categories: Style &amp; Sparkle &bull; Home &amp; Heritage &bull; Rare Finds. All antiques &amp; resale items sold as-is.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editable Greeting Card Template (5" &times; 7") — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --espresso:#14100C; --gold:#B8860B; --cream:#F8F2E4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:#14100C; color:#F3E2B3; font-family:'Inter',sans-serif; padding:28px 20px; text-align:center; }
+    .bar { margin-bottom:20px; }
+    .btn { background:#D4AF37; color:var(--espresso); border:0; padding:10px 22px; border-radius:4px; font-weight:700; cursor:pointer; }
+    h1 { font-family:'Cinzel',serif; color:#D4AF37; font-size:1.5rem; margin-bottom:6px; }
+    .spread { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; margin-top:16px; }
+    .panel { width:5in; height:7in; border:2px solid #D4AF37; border-radius:6px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.65); }
+    .panel img { width:100%; height:100%; object-fit:cover; display:block; }
+    .inside {
+      background:var(--cream); color:var(--espresso); padding:44px 38px;
+      display:flex; flex-direction:column; justify-content:space-between;
+      border:2px solid var(--espresso); outline:1px solid var(--gold); outline-offset:-12px;
+    }
+    .inside-msg { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.55rem; line-height:1.7; margin:auto 0; }
+    .inside-foot { font-size:0.78rem; color:var(--gold); border-top:1px solid #d6c5a3; padding-top:12px; }
+    [contenteditable="true"]:focus { outline:none; }
+    @media print { body { background:#fff; padding:0; } h1, .bar { display:none; } .spread { gap:0; } .panel { box-shadow:none; page-break-after:always; } }
+  </style>
+</head>
+<body>
+  <h1>5" &times; 7" Greeting Card Template (Front &amp; Editable Inside)</h1>
+  <div class="bar">
+    <button class="btn" onclick="window.print()">Print / Save Greeting Card (PDF)</button>
+    <p style="font-size:0.8rem;opacity:0.8;margin-top:6px;">Click the inside message below to personalize for Thank-You notes, Holidays, or Birthdays.</p>
+  </div>
+  <div class="spread">
+    <div class="panel">
+      <img src="greeting-card-front.png" alt="Greeting Card Front Cover" />
+    </div>
+    <div class="panel inside" contenteditable="true">
+      <div>
+        <img src="../01-brand-assets/logo-circular-seal.png" alt="The Golden Tree Seal" style="width:68px;height:68px;border-radius:50%;border:1px solid #B8860B;" />
+      </div>
+      <div class="inside-msg">
+        Dear Friend,<br /><br />
+        Thank you for visiting The Golden Tree.<br />
+        May this timeless treasure bring warmth, beauty, and a new story to your home.<br /><br />
+        With warmest wishes,<br />
+        <em>The Golden Tree Family</em>
+      </div>
+      <div class="inside-foot">
+        <strong>The Golden Tree &mdash; Antiques &amp; Resale Gallery</strong><br />
+        127 E. Maple St., Gladwin, MI 48624 &bull; 989-256-3040
+      </div>
+    </div>
+  </div>
+</body>
+</html>
