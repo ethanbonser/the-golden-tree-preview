@@ -144,33 +144,61 @@
       margin-left: 3px;
     }
 
-    /* Bundle Callout */
+    /* Bundle Callout — Per-Tier Savings Comparison */
     .bundle-banner {
       background: linear-gradient(135deg, #141124 0%, #241942 52%, #132245 100%);
       color: #ffffff;
       border: 1.5px solid var(--purple);
       border-radius: 5px;
-      padding: 8px 14px;
-      margin-bottom: 9px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.7rem;
+      padding: 8px 12px;
+      margin-bottom: 8px;
     }
-    .bundle-banner strong { color: #F472B6; font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.04em; }
-    .bundle-pills { display: flex; gap: 6px; flex-shrink: 0; }
-    .b-pill {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(139,92,246,0.55);
-      border-radius: 3px;
-      padding: 3px 8px;
-      font-size: 0.65rem;
+    .bundle-title {
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
       font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #F472B6;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(139,92,246,0.38);
+      padding-bottom: 4px;
     }
-    .b-pill span { color: #93C5FD; }
+    .savings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .sav-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(139,92,246,0.48);
+      border-radius: 4px;
+      padding: 6px 8px;
+      text-align: center;
+      font-size: 0.65rem;
+      line-height: 1.32;
+    }
+    .sav-card strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.71rem;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+    .sav-val { color: #CBD5E1; }
+    .sav-sub { color: #93C5FD; font-weight: 700; }
+    .sav-badge {
+      display: inline-block;
+      margin-top: 3px;
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.62rem;
+      padding: 1.5px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.03em;
+    }
 
     .footer {
       border-top: 1.5px solid transparent;
@@ -362,14 +390,26 @@
     </div>
 
     <div class="bundle-banner">
-      <div>
-        <strong>Save Significantly With a $0 Down Subscription</strong><br />
-        Every monthly plan bundles your website, mobile app, hosting, QR codes, <strong>Unlimited Updates</strong>, <strong>Unlimited Printing</strong>, and <strong>Unlimited Lamination</strong>.
-      </div>
-      <div class="bundle-pills">
-        <div class="b-pill">Digital Care <span>$25/mo</span></div>
-        <div class="b-pill">Gallery Std <span>$45/mo</span></div>
-        <div class="b-pill">Full Partner <span>$75/mo</span></div>
+      <div class="bundle-title">Individual Value vs. $0 Down Subscription Savings (By Tier)</div>
+      <div class="savings-grid">
+        <div class="sav-card">
+          <strong>1. Digital Care</strong>
+          <div class="sav-val">Individual Value: <strong>$650+</strong></div>
+          <div class="sav-sub">Sub: $25/mo ($275/yr)</div>
+          <span class="sav-badge">Save $375+ (1st Yr)</span>
+        </div>
+        <div class="sav-card" style="border-color:#EC4899;">
+          <strong>2. Gallery Standard</strong>
+          <div class="sav-val">Individual Value: <strong>$970+</strong></div>
+          <div class="sav-sub">Sub: $45/mo ($495/yr)</div>
+          <span class="sav-badge">Save $475+ (1st Yr)</span>
+        </div>
+        <div class="sav-card">
+          <strong>3. Full Studio Partner</strong>
+          <div class="sav-val">Individual Value: <strong>$1,535+</strong></div>
+          <div class="sav-sub">Sub: $75/mo ($825/yr)</div>
+          <span class="sav-badge">Save $710+ (1st Yr)</span>
+        </div>
       </div>
     </div>
 
