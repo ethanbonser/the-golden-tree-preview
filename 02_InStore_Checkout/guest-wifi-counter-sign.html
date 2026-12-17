@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Guest Wi-Fi Counter Sign — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root { --espresso:#14100C; --charcoal:#1E1813; --gold:#D4AF37; --champagne:#F3E2B3; --cream:#FBF7EE; }
+    @page { size: 5in 7in; margin: 0.25in; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #14100C; font-family: 'Inter', sans-serif; color: var(--champagne); padding: 24px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .controls { max-width: 480px; margin: 0 auto 18px; background: #1E1813; border: 1px solid rgba(212,175,55,0.35); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; }
+    .controls label { font-size: 0.75rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 3px; }
+    .controls input { width: 100%; padding: 7px 10px; border-radius: 4px; border: 1px solid rgba(212,175,55,0.4); background: #14100C; color: #fff; font-size: 0.9rem; }
+    .btn { background: var(--gold); color: var(--espresso); border: none; padding: 10px 18px; border-radius: 5px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+
+    .sign {
+      width: 4.5in; min-height: 6.5in; margin: 0 auto;
+      background: linear-gradient(180deg, #16110D 0%, #1E1813 100%);
+      border: 2px solid var(--gold); outline: 1px solid rgba(243,226,179,0.4); outline-offset: -8px;
+      border-radius: 8px; padding: 26px 24px; text-align: center;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    }
+    .seal { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); margin-bottom: 8px; }
+    .brand { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 800; color: var(--gold); letter-spacing: 0.06em; }
+    .sub { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--champagne); opacity: 0.9; margin-bottom: 12px; }
+    .wifi-title { font-family: 'Cinzel', serif; font-size: 1.55rem; color: #ffffff; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .wifi-lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.08rem; color: var(--champagne); margin-bottom: 14px; }
+    .qr-box {
+      background: #ffffff; padding: 12px; border-radius: 8px; border: 2px solid var(--gold);
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .creds {
+      width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.35);
+      border-radius: 6px; padding: 10px 14px; font-size: 0.82rem; text-align: left;
+    }
+    .creds div { display: flex; justify-content: space-between; padding: 3px 0; }
+    .creds strong { color: var(--gold); }
+    .creds span { color: #ffffff; font-weight: 600; }
+    .foot { font-size: 0.72rem; color: var(--champagne); opacity: 0.85; margin-top: 12px; }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .controls { display: none; }
+      .sign { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <div>
+      <label for="ssidInput">Wi-Fi Network Name (SSID)</label>
+      <input id="ssidInput" type="text" value="TheGoldenTree_Guest" oninput="updateWifi()" />
+    </div>
+    <div>
+      <label for="passInput">Wi-Fi Password</label>
+      <input id="passInput" type="text" value="GoldenTree2026" oninput="updateWifi()" />
+    </div>
+    <button class="btn" onclick="window.print()">Print / Save Counter Sign (5"&times;7")</button>
+  </div>
+
+  <div class="sign">
+    <div>
+      <img src="../01-brand-assets/golden-tree-hero.png" alt="The Golden Tree" class="seal" />
+      <div class="brand">THE GOLDEN TREE</div>
+      <div class="sub">Antiques &amp; Resale Gallery</div>
+      <div class="wifi-title">FREE GUEST WI-FI</div>
+      <div class="wifi-lead">Scan with your phone camera to connect instantly</div>
+      <div class="qr-box"><div id="qrcode"></div></div>
+    </div>
+
+    <div class="creds">
+      <div><strong>Network:</strong> <span id="ssidDisplay">TheGoldenTree_Guest</span></div>
+      <div><strong>Password:</strong> <span id="passDisplay">GoldenTree2026</span></div>
+    </div>
+
+    <div class="foot">127 E. Maple St., Gladwin, MI 48624 &bull; 989-256-3040</div>
+  </div>
+
+  <script>
+    let qr = null;
+    function updateWifi() {
+      const ssid = document.getElementById('ssidInput').value || 'TheGoldenTree_Guest';
+      const pass = document.getElementById('passInput').value || '';
+      document.getElementById('ssidDisplay').textContent = ssid;
+      document.getElementById('passDisplay').textContent = pass || '(Open Network)';
+      const payload = pass ? `WIFI:T:WPA;S:${ssid};P:${pass};;` : `WIFI:T:nopass;S:${ssid};;`;
+      const container = document.getElementById('qrcode');
+      container.innerHTML = '';
+      qr = new QRCode(container, { text: payload, width: 170, height: 170, colorDark: '#14100C', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+    }
+    updateWifi();
+  </script>
+</body>
+</html>

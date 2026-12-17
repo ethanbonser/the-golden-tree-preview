@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscription Services &amp; Pricing — ChillVibez Studios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #141124;
+      --indigo: #1E1838;
+      --pink: #EC4899;
+      --purple: #8B5CF6;
+      --purple-deep: #6D28D9;
+      --blue: #3B82F6;
+      --lavender-bg: #F8F6FF;
+      --border: #DCD6F0;
+      --muted: #5B5375;
+    }
+    @page {
+      size: letter portrait;
+      margin: 0.25in;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ece8f8;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 20px;
+      line-height: 1.4;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .bar {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .btn {
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+      color: #ffffff;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+    }
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      outline: 1.5px solid var(--purple);
+      outline-offset: -7px;
+      padding: 20px 24px 16px;
+    }
+
+    /* Executive Header */
+    .hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 11px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--pink), var(--purple), var(--blue)) 1;
+      gap: 16px;
+    }
+    .hdr-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .logo-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .studio-kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--pink), var(--purple-deep), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+    .hdr h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+    .sub-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .hdr-meta {
+      text-align: right;
+      font-size: 0.7rem;
+      color: #3E3659;
+      line-height: 1.42;
+      border-left: 1.5px solid var(--border);
+      padding-left: 14px;
+      flex-shrink: 0;
+    }
+    .hdr-meta .meta-label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--purple-deep);
+      font-weight: 700;
+    }
+    .hdr-meta strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* All Plans Banner — Standout Pink/Purple/Blue Strip */
+    .all-plans {
+      background: linear-gradient(135deg, #141124 0%, #241942 52%, #132245 100%);
+      color: #ffffff;
+      border: 2px solid var(--purple);
+      box-shadow: inset 0 0 0 1px rgba(236, 72, 153, 0.28);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 13px;
+    }
+    .all-plans-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #F472B6;
+      margin-bottom: 8px;
+      text-align: center;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.4);
+      padding-bottom: 5px;
+    }
+    .all-plans-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .all-cell {
+      padding: 6px 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 4px;
+    }
+    .all-cell strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .all-cell span {
+      display: inline-block;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+      font-weight: 800;
+      font-size: 0.61rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    /* Pricing Tiers */
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin-bottom: 12px;
+      align-items: stretch;
+    }
+    .tier {
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--blue);
+      border-radius: 5px;
+      padding: 12px 12px 10px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .tier.tier-3 {
+      border-top-color: var(--pink);
+    }
+    .tier.featured {
+      border: 1.5px solid var(--purple);
+      border-top: 4px solid var(--purple);
+      background: var(--lavender-bg);
+    }
+    .badge {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+      color: #ffffff;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 2px 11px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .tier-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+      margin-top: 2px;
+      letter-spacing: 0.03em;
+    }
+    .tier-sub {
+      font-size: 0.66rem;
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .price-box {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 2px;
+      margin-bottom: 8px;
+      background: rgba(139, 92, 246, 0.05);
+    }
+    .price-top-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .orig-price {
+      font-size: 0.72rem;
+      color: #847B9E;
+      text-decoration: line-through;
+    }
+    .discount-pill {
+      display: inline-block;
+      font-size: 0.56rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #831843;
+      background: #FCE7F3;
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+    .billing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      align-items: start;
+    }
+    .billing-col {
+      padding: 2px 3px;
+      border-right: 1px solid var(--border);
+    }
+    .billing-col:last-child {
+      border-right: none;
+    }
+    .billing-lbl {
+      display: block;
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 1px;
+    }
+    .billing-amt {
+      font-family: 'Cinzel', serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .billing-note {
+      display: block;
+      font-size: 0.53rem;
+      color: var(--purple-deep);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .tier ul {
+      list-style: none;
+      font-size: 0.69rem;
+      color: #26203B;
+    }
+    .tier li {
+      margin-bottom: 5px;
+      padding-left: 13px;
+      position: relative;
+      line-height: 1.28;
+    }
+    .tier li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      color: var(--purple);
+      font-size: 0.55rem;
+    }
+    .tier li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .tag-status {
+      color: var(--purple-deep);
+      font-weight: 700;
+      font-size: 0.67rem;
+    }
+
+    /* Bottom Panels */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 11px;
+      margin-bottom: 10px;
+    }
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 9px 12px;
+      background: #FDFCFF;
+    }
+    .panel h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      color: var(--ink);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid transparent;
+      border-image: linear-gradient(90deg, var(--pink), var(--purple), var(--blue)) 1;
+      padding-bottom: 4px;
+      margin-bottom: 7px;
+    }
+    .addon-list {
+      list-style: none;
+      font-size: 0.69rem;
+    }
+    .addon-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px dotted #DBD5EC;
+      padding-bottom: 3px;
+    }
+    .addon-list li:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .addon-price {
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+    .terms-list {
+      list-style: none;
+      font-size: 0.69rem;
+      color: #2A2342;
+    }
+    .terms-list li {
+      margin-bottom: 5px;
+      padding-left: 11px;
+      position: relative;
+      line-height: 1.33;
+    }
+    .terms-list li:last-child {
+      margin-bottom: 0;
+    }
+    .terms-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1.5px solid transparent;
+      border-image: linear-gradient(90deg, var(--pink), var(--purple), var(--blue)) 1;
+      padding-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.67rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .footer strong {
+      color: var(--ink);
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .bar { display: none; }
+      .sheet {
+        max-width: 100%;
+        border: 2px solid var(--ink);
+        padding: 16px 20px 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <button class="btn" onclick="window.print()">Print / Save Official PDF</button>
+  </div>
+
+  <div class="sheet">
+    <div class="hdr">
+      <div class="hdr-left">
+        <div class="logo-wrap">
+          <div class="logo-inner">
+            <img src="chillvibez-studios-logo.png" alt="ChillVibez Studios Official Logo" class="logo-img" />
+          </div>
+        </div>
+        <div>
+          <div class="studio-kicker">ChillVibez Studios &bull; Service Proposal &amp; Rate Card</div>
+          <h1>THE GOLDEN TREE — SUBSCRIPTION PLANS</h1>
+          <div class="sub-tag">$0 Down Monthly Care &bull; Special Friend Discount Rates</div>
+        </div>
+      </div>
+      <div class="hdr-meta">
+        <div class="meta-label">Prepared For</div>
+        <strong>The Golden Tree — Antiques &amp; Resale Gallery</strong><br />
+        127 E. Maple St., Gladwin, MI 48624 &bull; 989-256-3040<br />
+        <div class="meta-label" style="margin-top:3px;">Prepared By</div>
+        <strong>Ethan Bonser</strong> &bull; ChillVibez Studios
+      </div>
+    </div>
+
+    <div class="all-plans">
+      <div class="all-plans-title">Included With Every Subscription</div>
+      <div class="all-plans-grid">
+        <div class="all-cell">
+          <strong>Website &amp; Mobile App</strong>
+          <span>Unlimited Updates</span>
+        </div>
+        <div class="all-cell">
+          <strong>Printing Service</strong>
+          <span>Unlimited (No Cost)</span>
+        </div>
+        <div class="all-cell">
+          <strong>Lamination Service</strong>
+          <span>Unlimited (No Cost)</span>
+        </div>
+        <div class="all-cell">
+          <strong>Hosting, SSL &amp; QR Codes</strong>
+          <span>Included (No Cost)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tiers">
+      <!-- Tier 1 -->
+      <div class="tier">
+        <div class="tier-name">1. Digital Care</div>
+        <div class="tier-sub">Core Digital &amp; Storefront</div>
+        <div class="price-box">
+          <div class="price-top-row">
+            <span class="orig-price">Reg. $35/mo</span>
+            <span class="discount-pill">Friend Discount</span>
+          </div>
+          <div class="billing-grid">
+            <div class="billing-col">
+              <span class="billing-lbl">Monthly</span>
+              <span class="billing-amt">$25</span>
+              <span class="billing-note">per mo</span>
+            </div>
+            <div class="billing-col">
+              <span class="billing-lbl">6-Month</span>
+              <span class="billing-amt">$150</span>
+              <span class="billing-note">6 mos</span>
+            </div>
+            <div class="billing-col">
+              <span class="billing-lbl">Yearly</span>
+              <span class="billing-amt">$275</span>
+              <span class="billing-note">1 mo free</span>
+            </div>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Website &amp; Mobile App Updates:</strong> <span class="tag-status">Unlimited</span></li>
+          <li><strong>Printing Service:</strong> <span class="tag-status">Unlimited (No Cost)</span></li>
+          <li><strong>Lamination Service:</strong> <span class="tag-status">Unlimited (No Cost)</span></li>
+          <li><strong>Hosting, SSL, Digital vCard &amp; QR Codes:</strong> <span class="tag-status">Included (No Cost)</span></li>
+          <li><strong>Essential Storefront Print</strong> (Main Flyer, Service Hours, Window Decal, Desk Banner, Lawn Sign with Arrow, Official Letterhead): <span class="tag-status">Included (No Cost)</span></li>
+        </ul>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="tier featured">
+        <div class="badge">Recommended</div>
+        <div class="tier-name">2. Gallery Standard</div>
+        <div class="tier-sub">Operations &amp; Local Marketing</div>
+        <div class="price-box">
+          <div class="price-top-row">
+            <span class="orig-price">Reg. $60/mo</span>
+            <span class="discount-pill">Friend Discount</span>
+          </div>
+          <div class="billing-grid">
+            <div class="billing-col">
+              <span class="billing-lbl">Monthly</span>
+              <span class="billing-amt">$45</span>
+              <span class="billing-note">per mo</span>
+            </div>
+            <div class="billing-col">
+              <span class="billing-lbl">6-Month</span>
+              <span class="billing-amt">$270</span>
+              <span class="billing-note">6 mos</span>
+            </div>
+            <div class="billing-col">
+              <span class="billing-lbl">Yearly</span>
+              <span class="billing-amt">$495</span>
+              <span class="billing-note">1 mo free</span>
+            </div>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Everything in Digital Care:</strong> <span class="tag-status">Included (No Cost)</span></li>
+          <li><strong>Full Document &amp; Form Updates:</strong> <span class="tag-status">Unlimited (No Cost)</span></li>
+          <li><strong>Consignment &amp; Vendor Ops Pack</strong> (Agreements, Booth Rules, Inventory Tags &amp; Price Stickers): <span class="tag-status">Included (No Cost)</span></li>
+          <li><strong>In-Store Checkout &amp; Gift Suite</strong> (Receipts, Payouts, Bag Stuffer, Gift Certificates, Gift Cards, Greeting Card): <span class="tag-status">Included (No Cost)</span></li>
+          <li><strong>Local Marketing &amp; Social Kit</strong> (FB Cover/Profile, New Arrivals, Booth Spotlights, Seasonal Sale Flyer, Google Business Copy): <span class="tag-status">Included (No Cost)</span></li>
+          <li><strong>Flags &amp; Staff Training / Inventory Templates:</strong> <span class="tag-status">Included (No Cost)</span></li>
+        </ul>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="tier tier-3">
+        <div class="tier-name">3. Full Studio Partner</div>
+        <div class="tier-sub">Complete Media, Holiday &amp; Photo</div>
+        <div class="price-box">
+          <div class="price-top-row">
+            <span class="orig-price">Reg. $90/mo</span>
+            <span class="discount-pill">Friend Discount</span>
+          </div>
+          <div class="billing-grid">
+            <div class="billing-col">
+              <span class="billing-lbl">Monthly</span>
+              <span class="billing-amt">$75</span>
+              <span class="billing-note">per mo</span>
+            </div>
+            <div class="billing-col">
+              <span class="billing-lbl">6-Month</span>
+              <span class="billing-amt">$450</span>
+              <span class="billing-note">6 mos</span>
+            </div>
+            <div class="billing-col">
+              <span class="billing-lbl">Yearly</span>
+              <span class="billing-amt">$825</span>
+              <span class="billing-note">1 mo free</span>
+            </div>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Everything in Gallery Standard:</strong> <span class="tag-status">Included (No Cost)</span></li>
+          <li><strong>Product Photography &amp; Website/App Uploads:</strong> <span class="tag-status">Unlimited (No Cost)</span></li>
+          <li><strong>3 MP4 TV Commercial Ads:</strong> <span class="tag-status">Included (No Cost)</span></li>
+          <li><strong>10 Holiday Social Media Banners:</strong> <span class="tag-status">Included (No Cost)</span></li>
+          <li><strong>Complete Brand Book PDF &amp; Digital Hub:</strong> <span class="tag-status">Included (No Cost)</span></li>
+          <li><strong>PC &amp; Mobile Branded Wallpapers:</strong> <span class="tag-status">Included (No Cost)</span></li>
+          <li><strong>Priority 24–48 hr Turnaround:</strong> <span class="tag-status">Included (No Cost)</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="panel">
+        <h3>Optional Growth &amp; Service Add-Ons (Friend Discount)</h3>
+        <ul class="addon-list">
+          <li>
+            <span><strong>Full Document Update</strong> <em>(Digital Care plan)</em></span>
+            <span class="addon-price"><span class="orig-price">$10</span>$5 / document</span>
+          </li>
+          <li>
+            <span><strong>Product Photography</strong> <em>(Digital Care &amp; Standard)</em></span>
+            <span class="addon-price"><span class="orig-price">$15</span>$10/item &bull; <span class="orig-price">$65</span>$50/10-pack</span>
+          </li>
+          <li>
+            <span><strong>Google Business Profile &amp; Local SEO Growth</strong></span>
+            <span class="addon-price"><span class="orig-price">$25</span>$20 / month</span>
+          </li>
+          <li>
+            <span><strong>Online Store / Item Reservation Expansion</strong></span>
+            <span class="addon-price"><span class="orig-price">$30</span>$25 / month</span>
+          </li>
+          <li>
+            <span><strong>Custom .com Domain Registration</strong> <em>(at cost)</em></span>
+            <span class="addon-price">~$12–$15 / year</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>Service Terms</h3>
+        <ul class="terms-list">
+          <li><strong>$0 Down:</strong> Simple monthly subscription with zero upfront setup fee.</li>
+          <li><strong>Minimum Term:</strong> 6-month minimum commitment (or 12 months with <strong>1 month free</strong>).</li>
+          <li><strong>Managed Service:</strong> All website hosting, software, and custom design templates remain managed by ChillVibez Studios while active.</li>
+          <li><strong>Upgrade Anytime:</strong> Switch plans at the start of any billing cycle as the store grows.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div><strong>ChillVibez Studios</strong> &bull; Ethan Bonser &bull; Gladwin, Michigan</div>
+      <div>Custom Brand, Web, Mobile &amp; Print Solutions</div>
+    </div>
+  </div>
+</body>
+</html>
