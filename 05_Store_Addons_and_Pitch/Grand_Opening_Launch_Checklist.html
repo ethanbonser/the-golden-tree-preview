@@ -1,44 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>The Golden Tree — Grand Opening Launch Checklist</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Opening Launch Checklist — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
-    .header { text-align: center; margin-bottom: 32px; }
-    .header img { max-width: 180px; border-radius: 12px; }
-    h1 { margin-top: 12px; color: #9a7420; }
-    h2 { border-bottom: 2px solid #e6d5a8; padding-bottom: 6px; margin-top: 28px; }
-    ul { list-style: none; padding-left: 0; }
-    li { padding: 6px 0; }
-    input[type="checkbox"] { margin-right: 10px; transform: scale(1.1); }
+    :root { --espresso:#14100C; --gold:#D4AF37; --champagne:#F3E2B3; --cream:#FBF7EE; }
+    @page { size: letter portrait; margin: 0.45in; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #ede6d6; color: var(--espresso); font-family: 'Inter', sans-serif; padding: 24px; line-height: 1.55; }
+    .bar { text-align: center; margin-bottom: 14px; }
+    .btn { background: var(--espresso); color: var(--champagne); border: 1.5px solid var(--gold); padding: 9px 20px; border-radius: 5px; cursor: pointer; font-weight: 600; }
+    .sheet { max-width: 800px; margin: 0 auto; background: #fff; border: 2px solid var(--espresso); outline: 1px solid var(--gold); outline-offset: -8px; padding: 30px 36px; }
+    .header { text-align: center; border-bottom: 2px solid var(--gold); padding-bottom: 16px; margin-bottom: 22px; }
+    .header img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); margin-bottom: 8px; }
+    .kicker { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: #8A6608; font-weight: 700; }
+    h1 { font-family: 'Cinzel', serif; color: var(--espresso); font-size: 1.5rem; margin: 4px 0; }
+    .sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: #554838; }
+    .phase { background: var(--cream); border: 1px solid #E2D5B8; border-left: 4px solid var(--gold); border-radius: 5px; padding: 14px 18px; margin-bottom: 14px; }
+    h2 { font-family: 'Cinzel', serif; color: #8A6608; font-size: 1.02rem; margin-bottom: 8px; }
+    ul { list-style: none; padding-left: 0; font-size: 0.9rem; }
+    li { padding: 5px 0; display: flex; align-items: center; gap: 10px; }
+    input[type="checkbox"] { width: 16px; height: 16px; accent-color: #9E7B16; flex-shrink: 0; }
+    .foot { margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--gold); text-align: center; font-size: 0.78rem; color: #554838; }
+    @media print { body { background: #fff; padding: 0; } .bar { display: none; } }
   </style>
 </head>
 <body>
-  <div class="header">
-    <img src="../01-brand-assets/golden-tree-hero.png" alt="The Golden Tree Logo">
-    <h1>Grand Opening Launch Checklist</h1>
+  <div class="bar"><button class="btn" onclick="window.print()">Print / Save Checklist PDF</button></div>
+  <div class="sheet">
+    <div class="header">
+      <img src="../01-brand-assets/golden-tree-hero.png" alt="The Golden Tree Logo" />
+      <div class="kicker">The Golden Tree &mdash; Antiques &amp; Resale Gallery</div>
+      <h1>Grand Opening Launch Checklist</h1>
+      <div class="sub">127 E. Maple St., Gladwin, MI 48624 &bull; Store Rollout Plan</div>
+    </div>
+
+    <div class="phase">
+      <h2>4 Weeks Before Launch</h2>
+      <ul>
+        <li><input type="checkbox" /> <span>Finalize consignment vendor agreements and intake schedule</span></li>
+        <li><input type="checkbox" /> <span>Confirm POS/checkout hardware and payment processing</span></li>
+        <li><input type="checkbox" /> <span>Order signage, banners, and gift certificates</span></li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <h2>2 Weeks Before Launch</h2>
+      <ul>
+        <li><input type="checkbox" /> <span>Launch website and social media teaser campaign</span></li>
+        <li><input type="checkbox" /> <span>Complete staff training and inventory tagging</span></li>
+        <li><input type="checkbox" /> <span>Distribute local print &amp; digital flyers</span></li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <h2>Launch Week</h2>
+      <ul>
+        <li><input type="checkbox" /> <span>Final store walkthrough, lighting, and window display check</span></li>
+        <li><input type="checkbox" /> <span>Test QR codes, in-store checkout, and mobile app links</span></li>
+        <li><input type="checkbox" /> <span>Host grand opening event and capture photography</span></li>
+      </ul>
+    </div>
+
+    <div class="foot">The Golden Tree &mdash; Antiques &amp; Resale Gallery &bull; 989-256-3040</div>
   </div>
-
-  <h2>4 Weeks Before Launch</h2>
-  <ul>
-    <li><input type="checkbox"> Finalize consignment vendor agreements and intake schedule</li>
-    <li><input type="checkbox"> Confirm POS/checkout hardware and payment processing</li>
-    <li><input type="checkbox"> Order signage, banners, and gift certificates</li>
-  </ul>
-
-  <h2>2 Weeks Before Launch</h2>
-  <ul>
-    <li><input type="checkbox"> Launch website and social media teaser campaign</li>
-    <li><input type="checkbox"> Complete staff training and inventory tagging</li>
-    <li><input type="checkbox"> Distribute local print &amp; digital flyers</li>
-  </ul>
-
-  <h2>Launch Week</h2>
-  <ul>
-    <li><input type="checkbox"> Final store walkthrough, lighting, and window display check</li>
-    <li><input type="checkbox"> Test QR codes, in-store checkout, and mobile app links</li>
-    <li><input type="checkbox"> Host grand opening event and capture photography</li>
-  </ul>
 </body>
 </html>

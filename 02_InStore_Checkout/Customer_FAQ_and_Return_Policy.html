@@ -1,39 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>The Golden Tree — Customer FAQ &amp; Return Policy</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer FAQ &amp; Return Policy — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
-    .header { text-align: center; margin-bottom: 32px; }
-    .header img { max-width: 180px; border-radius: 12px; }
-    h1 { margin-top: 12px; color: #9a7420; }
-    h2 { border-bottom: 2px solid #e6d5a8; padding-bottom: 6px; margin-top: 28px; }
-    .faq-item { margin-bottom: 18px; }
-    .faq-q { font-weight: 600; }
+    :root { --espresso:#14100C; --gold:#D4AF37; --champagne:#F3E2B3; --cream:#FBF7EE; }
+    @page { size: letter portrait; margin: 0.45in; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #ede6d6; color: var(--espresso); font-family: 'Inter', sans-serif; padding: 24px; line-height: 1.55; }
+    .bar { text-align: center; margin-bottom: 14px; }
+    .btn { background: var(--espresso); color: var(--champagne); border: 1.5px solid var(--gold); padding: 9px 20px; border-radius: 5px; cursor: pointer; font-weight: 600; }
+    .sheet { max-width: 800px; margin: 0 auto; background: #fff; border: 2px solid var(--espresso); outline: 1px solid var(--gold); outline-offset: -8px; padding: 30px 36px; }
+    .header { text-align: center; border-bottom: 2px solid var(--gold); padding-bottom: 16px; margin-bottom: 22px; }
+    .header img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); margin-bottom: 8px; }
+    .kicker { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: #8A6608; font-weight: 700; }
+    h1 { font-family: 'Cinzel', serif; color: var(--espresso); font-size: 1.5rem; margin: 4px 0; }
+    .sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: #554838; }
+    h2 { font-family: 'Cinzel', serif; color: #8A6608; font-size: 1.05rem; border-bottom: 1px solid #e6d5a8; padding-bottom: 5px; margin: 22px 0 12px; }
+    .faq-item { background: var(--cream); border-left: 3.5px solid var(--gold); padding: 12px 15px; border-radius: 4px; margin-bottom: 12px; font-size: 0.9rem; }
+    .faq-q { font-weight: 700; color: var(--espresso); margin-bottom: 4px; }
+    .policy-box { background: #FDF9F0; border: 1px solid #DFD2B7; border-radius: 5px; padding: 14px 16px; font-size: 0.9rem; }
+    .foot { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--gold); text-align: center; font-size: 0.78rem; color: #554838; }
+    @media print { body { background: #fff; padding: 0; } .bar { display: none; } }
   </style>
 </head>
 <body>
-  <div class="header">
-    <img src="../01-brand-assets/golden-tree-hero.png" alt="The Golden Tree Logo">
-    <h1>Customer FAQ &amp; Return Policy</h1>
-  </div>
+  <div class="bar"><button class="btn" onclick="window.print()">Print / Save Policy PDF</button></div>
+  <div class="sheet">
+    <div class="header">
+      <img src="../01-brand-assets/golden-tree-hero.png" alt="The Golden Tree Logo" />
+      <div class="kicker">The Golden Tree &mdash; Antiques &amp; Resale Gallery</div>
+      <h1>Customer FAQ &amp; Return Policy</h1>
+      <div class="sub">Discover something worth keeping.</div>
+    </div>
 
-  <h2>Frequently Asked Questions</h2>
-  <div class="faq-item">
-    <div class="faq-q">How does consignment work at The Golden Tree?</div>
-    <div>Bring your curated items during intake hours. Once accepted, we price, display, and sell them on your behalf, and you earn a percentage of each sale.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">Do you offer gift certificates?</div>
-    <div>Yes! Physical and digital gift certificates are available in-store and online.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">Can I shop online or through the mobile app?</div>
-    <div>Yes, our website and mobile app feature select inventory with local pickup and shipping options.</div>
-  </div>
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">How does consignment work at The Golden Tree?</div>
+      <div>Bring your curated items during intake hours. Once accepted, we price, display, and sell them on your behalf, and you earn a percentage of each sale.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you offer gift certificates?</div>
+      <div>Yes! Physical and digital gift certificates are available in-store and online.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I shop online or through the mobile app?</div>
+      <div>Yes, our website and mobile app feature select inventory with local pickup and shipping options.</div>
+    </div>
 
-  <h2>Return &amp; Exchange Policy</h2>
-  <p>Because many of our items are one-of-a-kind consignment pieces, all sales are final unless an item is damaged or misrepresented at the time of purchase. Eligible returns or store-credit exchanges must be requested within 7 days with the original receipt and tags attached.</p>
+    <h2>Return &amp; Exchange Policy</h2>
+    <div class="policy-box">
+      Because many of our items are one-of-a-kind consignment pieces, all sales are final unless an item is damaged or misrepresented at the time of purchase. Eligible returns or store-credit exchanges must be requested within 7 days with the original receipt and tags attached.
+    </div>
+
+    <div class="foot">127 E. Maple St., Gladwin, MI 48624 &bull; Mon&ndash;Sat: 11:00 AM &ndash; 5:00 PM (Closed Sundays) &bull; 989-256-3040</div>
+  </div>
 </body>
 </html>
