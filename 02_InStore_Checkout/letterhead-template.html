@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Letterhead Template (8.5" &times; 11") — The Golden Tree</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --espresso:#14100C; --gold:#B8860B; --gold-bright:#D4AF37; --cream:#F8F2E4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:#ede6d6; color:var(--espresso); font-family:'Inter',sans-serif; padding:24px; line-height:1.65; }
+    .bar { text-align:center; margin-bottom:16px; }
+    .btn { background:var(--espresso); color:#F3E2B3; border:1px solid var(--gold-bright); padding:9px 20px; border-radius:4px; cursor:pointer; font-weight:600; }
+    .hint { font-size:0.8rem; color:#555; margin-top:6px; }
+    .page {
+      width:8.5in; min-height:11in; margin:0 auto; background:#fff;
+      border:1.5px solid var(--espresso); outline:1px solid var(--gold); outline-offset:-10px;
+      padding:0.65in 0.75in; display:flex; flex-direction:column; justify-content:space-between;
+      box-shadow:0 14px 36px rgba(0,0,0,0.14);
+    }
+    .lh-header {
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+      border-bottom:2px solid var(--gold); padding-bottom:14px; margin-bottom:28px;
+    }
+    .lh-brand { display:flex; align-items:center; gap:14px; }
+    .lh-brand img { width:68px; height:68px; border-radius:50%; border:1.5px solid var(--gold); }
+    .lh-brand h1 { font-family:'Cinzel',serif; font-size:1.5rem; letter-spacing:0.1em; color:var(--espresso); }
+    .lh-brand p { font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-top:2px; }
+    .lh-contact { text-align:right; font-size:0.78rem; line-height:1.55; color:#3a3228; }
+    .lh-body { flex:1; font-size:0.96rem; color:#1f1a14; }
+    .lh-date { margin-bottom:22px; color:#444; }
+    .lh-recipient { margin-bottom:24px; line-height:1.5; }
+    .lh-salutation { margin-bottom:14px; font-weight:600; }
+    .lh-para { margin-bottom:14px; }
+    .lh-signoff { margin-top:28px; line-height:1.6; }
+    .lh-footer {
+      border-top:1.5px solid var(--gold); padding-top:12px; margin-top:28px;
+      display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; color:#555;
+    }
+    .lh-tag { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.05rem; color:var(--gold); }
+    [contenteditable="true"]:focus { outline:none; }
+    @media print {
+      body { background:#fff; padding:0; }
+      .bar { display:none; }
+      .page { box-shadow:none; border:none; width:100%; min-height:100vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <button class="btn" onclick="window.print()">Print / Save Letterhead (PDF)</button>
+    <p class="hint">Click anywhere on the letter below to edit date, recipient, and message before printing.</p>
+  </div>
+
+  <div class="page" contenteditable="true">
+    <div>
+      <header class="lh-header">
+        <div class="lh-brand">
+          <img src="../01-brand-assets/logo-circular-seal.png" alt="The Golden Tree Seal" />
+          <div>
+            <h1>THE GOLDEN TREE</h1>
+            <p>Antiques &amp; Resale Gallery</p>
+          </div>
+        </div>
+        <div class="lh-contact">
+          <strong>127 E. Maple St., Gladwin, MI 48624</strong><br />
+          989-256-3040<br />
+          Monday &ndash; Saturday: 11:00 AM &ndash; 5:00 PM<br />
+          Closed Sundays &bull; Private Showings by Appt.
+        </div>
+      </header>
+
+      <main class="lh-body">
+        <p class="lh-date">December 16, 2026</p>
+        <div class="lh-recipient">
+          <strong>Recipient Name</strong><br />
+          Company / Address Line 1<br />
+          City, State ZIP
+        </div>
+        <p class="lh-salutation">Dear [Name],</p>
+        <p class="lh-para">
+          Thank you for connecting with <strong>The Golden Tree &mdash; Antiques &amp; Resale Gallery</strong> in downtown Gladwin, Michigan. Whether you are partnering with us for consignment, reserving a curated vendor booth, or arranging a private showing, we are honored to help share timeless treasures and new stories with our community.
+        </p>
+        <p class="lh-para">
+          [Click here to type your custom letter body, appraisal summary, consignment update, or official gallery correspondence...]
+        </p>
+        <div class="lh-signoff">
+          Warmest regards,<br /><br />
+          <strong>[Your Name]</strong><br />
+          The Golden Tree &mdash; Antiques &amp; Resale Gallery<br />
+          127 E. Maple St., Gladwin, MI 48624 &bull; 989-256-3040
+        </div>
+      </main>
+    </div>
+
+    <footer class="lh-footer">
+      <span class="lh-tag">Discover something worth keeping.</span>
+      <span>Style &amp; Sparkle &bull; Home &amp; Heritage &bull; Rare Finds</span>
+    </footer>
+  </div>
+</body>
+</html>
