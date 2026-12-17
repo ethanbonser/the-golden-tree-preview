@@ -105,25 +105,25 @@ body {
 }
 .hero h1, .metallic-gold {
   font-family: 'Cinzel', serif;
+  font-weight: 700;
   background: linear-gradient(
     180deg,
-    #FFF7D6 0%,
-    #F4D272 22%,
-    #D4A438 48%,
-    #7A4E0D 68%,
-    #C9962C 86%,
-    #F7DF94 100%
+    #FFF7CE 0%,
+    #F7CE52 28%,
+    #D99B26 56%,
+    #9E6310 78%,
+    #F4CA58 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 14px rgba(212, 175, 55, 0.35));
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.92));
 }
 .hero h1 {
   font-size: clamp(2.6rem, 6vw, 4.8rem);
-  letter-spacing: 0.1em;
-  line-height: 1.05;
+  letter-spacing: 0.08em;
+  line-height: 1.02;
 }
 .wordmark-lockup { display: flex; flex-direction: column; align-items: center; }
 .wm-the {
@@ -131,24 +131,48 @@ body {
   align-items: center;
   gap: 14px;
   font-family: 'Cinzel', serif;
-  font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: 0.25em;
-  color: #F4D272;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.22em;
+  color: #FAF4E6;
   margin-bottom: 4px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
 }
 .wm-the::before, .wm-the::after {
   content: "";
-  width: 56px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #F4D272, transparent);
+  width: 72px;
+  height: 5px;
+  border-top: 1.5px solid #E5B94C;
+  border-bottom: 1px solid #C8962E;
 }
-.wm-cap { font-size: 1.18em; }
+.wm-cap { font-size: 1.24em; }
 .hero-subtitle {
-  font-size: 1rem;
-  letter-spacing: 0.34em;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  font-size: clamp(0.85rem, 1.5vw, 1.08rem);
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  margin-bottom: 22px;
+  color: #FAF4E6;
+  margin-top: 4px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+}
+.wm-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(440px, 88%);
+  margin: 0 auto 20px;
+}
+.wm-ornament::before, .wm-ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #E5B94C);
+}
+.wm-ornament::after {
+  background: linear-gradient(90deg, #E5B94C, transparent);
 }
 .hero-tagline {
   font-family: 'Cormorant Garamond', serif;

@@ -47,19 +47,21 @@ body {
   display: block;
   font-family: 'Cinzel', serif;
   font-weight: 700;
-  background: linear-gradient(180deg, #FFF7D6 0%, #F4D272 25%, #D4A438 50%, #7A4E0D 70%, #F7DF94 100%);
+  background: linear-gradient(180deg, #FFF7CE 0%, #F7CE52 28%, #D99B26 56%, #9E6310 78%, #F4CA58 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-size: 1rem;
-  letter-spacing: 0.1em;
+  font-size: 0.96rem;
+  letter-spacing: 0.08em;
 }
+.app-cap { font-size: 1.2em; }
 .app-sub {
   display: block;
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.19em;
   text-transform: uppercase;
-  opacity: 0.8;
+  color: #FAF4E6;
 }
 .open-pill {
   font-size: 0.7rem;

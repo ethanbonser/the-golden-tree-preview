@@ -24,8 +24,11 @@
       display: flex; flex-direction: column; justify-content: space-between; align-items: center;
     }
     .seal { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); margin-bottom: 8px; }
-    .brand { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 800; color: var(--gold); letter-spacing: 0.06em; }
-    .sub { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--champagne); opacity: 0.9; margin-bottom: 12px; }
+    .wm-the { display: inline-flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.74rem; letter-spacing: 0.22em; color: #FAF4E6; margin-bottom: 2px; }
+    .wm-the::before, .wm-the::after { content: ""; width: 40px; height: 4px; border-top: 1.5px solid #E5B94C; border-bottom: 1px solid #C8962E; }
+    .brand { font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.05; background: linear-gradient(180deg, #FFF7CE 0%, #F7CE52 28%, #D99B26 56%, #9E6310 78%, #F4CA58 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .wm-cap { font-size: 1.22em; }
+    .sub { font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: #FAF4E6; margin-top: 3px; margin-bottom: 10px; }
     .wifi-title { font-family: 'Cinzel', serif; font-size: 1.55rem; color: #ffffff; letter-spacing: 0.06em; margin-bottom: 4px; }
     .wifi-lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.08rem; color: var(--champagne); margin-bottom: 14px; }
     .qr-box {
@@ -75,7 +78,8 @@
   <div class="sign">
     <div>
       <img src="../01-brand-assets/golden-tree-hero.png" alt="The Golden Tree" class="seal" />
-      <div class="brand">THE GOLDEN TREE</div>
+      <span class="wm-the">THE</span>
+      <div class="brand"><span class="wm-cap">G</span>OLDEN <span class="wm-cap">T</span>REE</div>
       <div class="sub">Antiques &amp; Resale Gallery</div>
       <div class="wifi-title">FREE GUEST WI-FI</div>
       <div class="wifi-lead">Scan with your phone camera to connect instantly</div>

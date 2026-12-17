@@ -19,8 +19,14 @@
       box-shadow: 0 24px 60px rgba(0,0,0,0.75);
     }
     .seal { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--gold); margin-bottom: 12px; }
-    h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.55rem; letter-spacing: 0.1em; }
-    .sub { font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.85; margin-top: 3px; }
+    .wm-the { display: inline-flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.22em; color: #FAF4E6; margin-bottom: 2px; }
+    .wm-the::before, .wm-the::after { content: ""; width: 42px; height: 4px; border-top: 1.5px solid #E5B94C; border-bottom: 1px solid #C8962E; }
+    h1 { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.55rem; letter-spacing: 0.08em; line-height: 1.05; background: linear-gradient(180deg, #FFF7CE 0%, #F7CE52 28%, #D99B26 56%, #9E6310 78%, #F4CA58 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.9)); }
+    .wm-cap { font-size: 1.22em; }
+    .sub { font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: #FAF4E6; margin-top: 4px; }
+    .wm-ornament { display: flex; align-items: center; justify-content: center; gap: 8px; width: min(290px, 88%); margin: 6px auto 0; }
+    .wm-ornament::before { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #E5B94C); }
+    .wm-ornament::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #E5B94C, transparent); }
     .tag { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: var(--parchment); margin: 10px 0 20px; }
     .btn-primary {
       display: block; width: 100%; background: linear-gradient(135deg, #F4D272, #B8860B);
@@ -56,8 +62,12 @@
 <body>
   <main class="vcard-box">
     <img class="seal" src="../01-brand-assets/golden-tree-hero.png" alt="The Golden Tree Seal" />
-    <h1>THE GOLDEN TREE</h1>
+    <span class="wm-the">THE</span>
+    <h1><span class="wm-cap">G</span>OLDEN <span class="wm-cap">T</span>REE</h1>
     <p class="sub">Antiques &amp; Resale Gallery</p>
+    <div class="wm-ornament" aria-hidden="true">
+      <svg width="20" height="10" viewBox="0 0 26 12" fill="none"><path d="M13 2C10.5 2 9 4.5 6.5 4.5C4.5 4.5 3 3.2 2 2M13 2C15.5 2 17 4.5 19.5 4.5C21.5 4.5 23 3.2 24 2M13 2V10M13 10C11.5 10 10.5 8.5 9.5 8.5M13 10C14.5 10 15.5 8.5 16.5 8.5" stroke="#E5B94C" stroke-width="1.3" stroke-linecap="round"/><circle cx="13" cy="6" r="1.4" fill="#F7CE52"/></svg>
+    </div>
     <p class="tag">Discover something worth keeping.</p>
 
     <a class="btn-primary" href="the-golden-tree.vcf" download="The-Golden-Tree.vcf" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Save Contact to Phone (vCard)</a>
