@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TV Commercials Showcase — The Golden Tree</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/artplayer@5.4.1/dist/artplayer.js"></script>
   <style>
     :root { --espresso: #14100C; --charcoal: #1E1813; --gold: #D4AF37; --champagne: #F3E2B3; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,7 +23,7 @@
       width: 100%; aspect-ratio: 16 / 9; border: 2px solid var(--gold); border-radius: 8px;
       overflow: hidden; background: #000; box-shadow: 0 24px 60px rgba(0,0,0,0.7);
     }
-    iframe { width: 100%; height: 100%; border: 0; }
+    .artplayer-app { width: 100%; height: 100%; }
     .meta { margin-top: 16px; display: flex; justify-content: space-between; font-size: 0.9rem; opacity: 0.85; flex-wrap: wrap; gap: 8px; }
   </style>
 </head>
@@ -31,17 +32,17 @@
     <header>
       <div>
         <h1>THE GOLDEN TREE — TV COMMERCIALS (16:9)</h1>
-        <p style="font-size:0.88rem; opacity:0.8;">Broadcast-ready animated HTML5 spots for local TV, lobby screens, and social video.</p>
+        <p style="font-size:0.88rem; opacity:0.8;">Broadcast-ready 16:9 MP4 spots for local TV, lobby screens, and social video.</p>
       </div>
       <div class="controls">
-        <button class="active" data-src="ad-1-grand-discovery.html" data-label="Spot 1: Grand Discovery (15s)">Spot 1 (15s)</button>
-        <button data-src="ad-2-three-pillars.html" data-label="Spot 2: Three Pillars (30s)">Spot 2 (30s)</button>
-        <button data-src="ad-3-consignment-and-visit.html" data-label="Spot 3: Consign &amp; Visit (15s)">Spot 3 (15s)</button>
+        <button class="active" data-src="ad-1-grand-discovery.mp4" data-label="Spot 1: Grand Discovery (15s)">Spot 1 (15s)</button>
+        <button data-src="ad-2-three-pillars.mp4" data-label="Spot 2: Three Pillars (30s)">Spot 2 (30s)</button>
+        <button data-src="ad-3-consignment-and-visit.mp4" data-label="Spot 3: Consign &amp; Visit (15s)">Spot 3 (15s)</button>
         <button id="replayBtn">&#8635; Replay</button>
       </div>
     </header>
     <div class="player-frame">
-      <iframe id="adFrame" src="ad-1-grand-discovery.html" title="TV Ad Player"></iframe>
+      <div class="artplayer-app" id="artplayerContainer"></div>
     </div>
     <div class="meta">
       <span id="spotLabel">Now Playing: Spot 1: Grand Discovery (15s)</span>
@@ -55,18 +56,43 @@
     </div>
   </div>
   <script>
-    const frame = document.getElementById("adFrame");
     const label = document.getElementById("spotLabel");
+    const art = new Artplayer({
+      container: "#artplayerContainer",
+      url: "ad-1-grand-discovery.mp4",
+      poster: "../01-brand-assets/golden-tree-hero.png",
+      title: "Spot 1: Grand Discovery (15s)",
+      volume: 0.8,
+      autoplay: false,
+      pip: true,
+      autoSize: false,
+      autoMini: true,
+      screenshot: true,
+      setting: true,
+      loop: false,
+      flip: true,
+      playbackRate: true,
+      aspectRatio: true,
+      fullscreen: true,
+      fullscreenWeb: true,
+      miniProgressBar: true,
+      mutex: true,
+      playsInline: true,
+      theme: "#D4AF37",
+    });
+
     document.querySelectorAll("[data-src]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-src]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        frame.src = btn.dataset.src;
+        art.switchUrl(btn.dataset.src).then(() => art.play());
         label.textContent = "Now Playing: " + btn.dataset.label;
       });
     });
+
     document.getElementById("replayBtn").addEventListener("click", () => {
-      frame.src = frame.src;
+      art.seek = 0;
+      art.play();
     });
   </script>
 </body>
