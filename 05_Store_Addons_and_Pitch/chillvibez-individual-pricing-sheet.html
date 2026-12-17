@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Individual &amp; À La Carte Pricing — ChillVibez Studios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #141124;
+      --pink: #EC4899;
+      --purple: #8B5CF6;
+      --purple-deep: #6D28D9;
+      --blue: #3B82F6;
+      --lavender-bg: #F8F6FF;
+      --border: #DCD6F0;
+      --muted: #5B5375;
+    }
+    @page { size: letter portrait; margin: 0.24in; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ece8f8;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 18px;
+      line-height: 1.35;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .bar { text-align: center; margin-bottom: 12px; }
+    .btn {
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+      color: #ffffff;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      outline: 1.5px solid var(--purple);
+      outline-offset: -7px;
+      padding: 16px 22px 13px;
+    }
+
+    /* Header */
+    .hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 9px;
+      margin-bottom: 11px;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--pink), var(--purple), var(--blue)) 1;
+      gap: 14px;
+    }
+    .hdr-left { display: flex; align-items: center; gap: 12px; }
+    .logo-wrap {
+      width: 54px; height: 54px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+      padding: 2px; flex-shrink: 0;
+    }
+    .logo-inner { width: 100%; height: 100%; border-radius: 10px; background: #000000; overflow: hidden; }
+    .logo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .studio-kicker {
+      font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+      background: linear-gradient(90deg, var(--pink), var(--purple-deep), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-weight: 800; margin-bottom: 1px;
+    }
+    .hdr h1 { font-family: 'Cinzel', serif; font-size: 1.15rem; font-weight: 800; color: var(--ink); line-height: 1.15; }
+    .sub-tag { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 0.9rem; color: var(--muted); }
+    .hdr-meta {
+      text-align: right; font-size: 0.68rem; color: #3E3659; line-height: 1.38;
+      border-left: 1.5px solid var(--border); padding-left: 12px; flex-shrink: 0;
+    }
+    .hdr-meta .meta-label { font-size: 0.57rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--purple-deep); font-weight: 700; }
+    .hdr-meta strong { color: var(--ink); font-weight: 700; }
+
+    /* Grid of 4 Rate Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--purple);
+      border-radius: 5px;
+      padding: 9px 11px;
+      background: #FDFCFF;
+    }
+    .card.c-blue { border-top-color: var(--blue); }
+    .card.c-pink { border-top-color: var(--pink); }
+    .card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      color: var(--ink);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .col-head {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.56rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+    .rate-list { list-style: none; font-size: 0.67rem; }
+    .rate-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 3.5px 0;
+      border-bottom: 1px dotted #E2DCF0;
+    }
+    .rate-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .item-name { color: #241E38; line-height: 1.25; }
+    .item-name strong { color: var(--ink); font-weight: 600; }
+    .price-pair { white-space: nowrap; text-align: right; flex-shrink: 0; }
+    .orig { font-size: 0.63rem; color: #8A80A3; text-decoration: line-through; margin-right: 4px; }
+    .disc { font-weight: 800; color: var(--purple-deep); font-size: 0.7rem; }
+    .note-tag {
+      display: inline-block;
+      font-size: 0.55rem;
+      font-weight: 700;
+      color: #831843;
+      background: #FCE7F3;
+      padding: 0 4px;
+      border-radius: 2px;
+      margin-left: 3px;
+    }
+
+    /* Bundle Callout */
+    .bundle-banner {
+      background: linear-gradient(135deg, #141124 0%, #241942 52%, #132245 100%);
+      color: #ffffff;
+      border: 1.5px solid var(--purple);
+      border-radius: 5px;
+      padding: 8px 14px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.7rem;
+    }
+    .bundle-banner strong { color: #F472B6; font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.04em; }
+    .bundle-pills { display: flex; gap: 6px; flex-shrink: 0; }
+    .b-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(139,92,246,0.55);
+      border-radius: 3px;
+      padding: 3px 8px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .b-pill span { color: #93C5FD; }
+
+    .footer {
+      border-top: 1.5px solid transparent;
+      border-image: linear-gradient(90deg, var(--pink), var(--purple), var(--blue)) 1;
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+    .footer strong { color: var(--ink); }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .bar { display: none; }
+      .sheet { max-width: 100%; border: 2px solid var(--ink); padding: 14px 18px 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar"><button class="btn" onclick="window.print()">Print / Save Individual Pricing PDF</button></div>
+
+  <div class="sheet">
+    <div class="hdr">
+      <div class="hdr-left">
+        <div class="logo-wrap"><div class="logo-inner"><img src="chillvibez-studios-logo.png" alt="ChillVibez Studios" class="logo-img" /></div></div>
+        <div>
+          <div class="studio-kicker">ChillVibez Studios &bull; À La Carte Rate Card</div>
+          <h1>INDIVIDUAL PRODUCTS, SERVICES &amp; ADD-ONS</h1>
+          <div class="sub-tag">Standard Studio Rates vs. Friend Discount Pricing</div>
+        </div>
+      </div>
+      <div class="hdr-meta">
+        <div class="meta-label">Prepared For</div>
+        <strong>The Golden Tree — Antiques &amp; Resale Gallery</strong><br />
+        127 E. Maple St., Gladwin, MI 48624<br />
+        <div class="meta-label" style="margin-top:2px;">Prepared By</div>
+        <strong>Ethan Bonser</strong> &bull; ChillVibez Studios
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- 1. Digital Platforms & Media -->
+      <div class="card c-blue">
+        <h2>1. Digital Platforms &amp; Media <span class="col-head">Reg. &rarr; Friend</span></h2>
+        <ul class="rate-list">
+          <li>
+            <span class="item-name"><strong>Custom Website</strong> (Design, Build &amp; Setup)</span>
+            <span class="price-pair"><span class="orig">$450</span><span class="disc">$250</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Mobile App (PWA)</strong> (Favorites &amp; Quick Actions)</span>
+            <span class="price-pair"><span class="orig">$350</span><span class="disc">$200</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Broadcast TV Commercial Ad</strong> (Single 15s/30s MP4)</span>
+            <span class="price-pair"><span class="orig">$75</span><span class="disc">$45</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>TV Commercial 3-Pack</strong> (Full Broadcast Suite)</span>
+            <span class="price-pair"><span class="orig">$200</span><span class="disc">$120</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Digital vCard &amp; Custom QR Code Suite</strong></span>
+            <span class="price-pair"><span class="orig">$50</span><span class="disc">$25</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>12-Page Brand Book PDF &amp; Master Hub</strong></span>
+            <span class="price-pair"><span class="orig">$200</span><span class="disc">$120</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>PC &amp; Mobile Branded Wallpapers</strong> (Set)</span>
+            <span class="price-pair"><span class="orig">$35</span><span class="disc">$20</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2. Print, Signage & Brand Assets -->
+      <div class="card c-pink">
+        <h2>2. Print, Signage &amp; Brand Assets <span class="col-head">Reg. &rarr; Friend</span></h2>
+        <ul class="rate-list">
+          <li>
+            <span class="item-name"><strong>Storefront Window / Door Decal Design</strong></span>
+            <span class="price-pair"><span class="orig">$65</span><span class="disc">$35</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Lawn Sign w/ Arrow, Desk Banner, or Flag</strong> (Each)</span>
+            <span class="price-pair"><span class="orig">$65</span><span class="disc">$35</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Main Flyer, Service Hours, or Sale Flyer</strong> (Each)</span>
+            <span class="price-pair"><span class="orig">$45</span><span class="disc">$25</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Gift Cert, Gift Card, Business, Loyalty, or Greeting Card</strong></span>
+            <span class="price-pair"><span class="orig">$40</span><span class="disc">$20</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Checkout Bag Stuffer &amp; Review Card</strong></span>
+            <span class="price-pair"><span class="orig">$40</span><span class="disc">$20</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Official Store Letterhead Template</strong></span>
+            <span class="price-pair"><span class="orig">$35</span><span class="disc">$20</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Grand Opening Press Release &amp; Radio Scripts</strong></span>
+            <span class="price-pair"><span class="orig">$60</span><span class="disc">$35</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 3. Operations, Forms & Social -->
+      <div class="card">
+        <h2>3. Operations, Forms &amp; Social <span class="col-head">Reg. &rarr; Friend</span></h2>
+        <ul class="rate-list">
+          <li>
+            <span class="item-name"><strong>Editable Consignment Agreement &amp; Intake Packet</strong></span>
+            <span class="price-pair"><span class="orig">$75</span><span class="disc">$40</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Editable Vendor Booth Rules, Pricing &amp; Payouts</strong></span>
+            <span class="price-pair"><span class="orig">$60</span><span class="disc">$35</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Inventory Tags, Price Stickers &amp; SOLD/HOLD Tags</strong></span>
+            <span class="price-pair"><span class="orig">$45</span><span class="disc">$25</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>In-Store Guest Wi-Fi QR Sign &amp; Aisle Signs</strong></span>
+            <span class="price-pair"><span class="orig">$40</span><span class="disc">$20</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Staff Training &amp; Inventory Templates</strong></span>
+            <span class="price-pair"><span class="orig">$50</span><span class="disc">$25</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Facebook Cover, Profile &amp; Social Post Templates</strong></span>
+            <span class="price-pair"><span class="orig">$60</span><span class="disc">$35</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>10 Holiday Social Banners</strong> (or $8/ea)</span>
+            <span class="price-pair"><span class="orig">$150</span><span class="disc">$85</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 4. Ongoing Services & Growth Add-Ons -->
+      <div class="card c-blue">
+        <h2>4. Services, Printing &amp; Add-Ons <span class="col-head">Reg. &rarr; Friend</span></h2>
+        <ul class="rate-list">
+          <li>
+            <span class="item-name"><strong>Full Document Update / Custom Edit</strong></span>
+            <span class="price-pair"><span class="orig">$10</span><span class="disc">$5 / doc</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Product Photography</strong> (Single Item)</span>
+            <span class="price-pair"><span class="orig">$15</span><span class="disc">$10 / item</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Product Photography</strong> (10-Item Pack)</span>
+            <span class="price-pair"><span class="orig">$65</span><span class="disc">$50 / 10-pk</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Estate &amp; Gallery Archive Photo Session</strong></span>
+            <span class="price-pair"><span class="orig">$125+</span><span class="disc">$100+</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Printing Service</strong> <span class="note-tag">Free w/ Sub</span></span>
+            <span class="price-pair"><span class="orig">$0.50+</span><span class="disc">$0.25/pg</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Lamination Service</strong> <span class="note-tag">Free w/ Sub</span></span>
+            <span class="price-pair"><span class="orig">$2.00</span><span class="disc">$1.00/pg</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Google Business, Profiles &amp; Local SEO</strong></span>
+            <span class="price-pair"><span class="orig">$25</span><span class="disc">$10 / mo</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Online Store / Item Reservation Expansion</strong></span>
+            <span class="price-pair"><span class="orig">$30</span><span class="disc">$25 / mo</span></span>
+          </li>
+          <li>
+            <span class="item-name"><strong>Custom .com Domain Registration</strong> (At Cost)</span>
+            <span class="price-pair"><span class="disc">~$12–$15/yr</span></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bundle-banner">
+      <div>
+        <strong>Save Significantly With a $0 Down Subscription</strong><br />
+        Every monthly plan bundles your website, mobile app, hosting, QR codes, <strong>Unlimited Updates</strong>, <strong>Unlimited Printing</strong>, and <strong>Unlimited Lamination</strong>.
+      </div>
+      <div class="bundle-pills">
+        <div class="b-pill">Digital Care <span>$25/mo</span></div>
+        <div class="b-pill">Gallery Std <span>$45/mo</span></div>
+        <div class="b-pill">Full Partner <span>$75/mo</span></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div><strong>ChillVibez Studios</strong> &bull; Ethan Bonser &bull; Gladwin, Michigan</div>
+      <div>Individual Rate Card &bull; Friend Discount Applied</div>
+    </div>
+  </div>
+</body>
+</html>
