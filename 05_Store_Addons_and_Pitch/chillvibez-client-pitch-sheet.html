@@ -7,24 +7,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root { --espresso:#14100C; --charcoal:#1E1813; --gold:#D4AF37; --champagne:#F3E2B3; --cream:#F8F2E4; }
+    @page { size: letter portrait; margin: 0.25in; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:#ede6d6; color:var(--espresso); font-family:'Inter',sans-serif; padding:24px; line-height:1.5; }
-    .sheet { max-width:860px; margin:0 auto; background:#fff; border:2px solid var(--espresso); outline:1px solid var(--gold); outline-offset:-8px; padding:34px 40px; }
-    .hdr { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid var(--gold); padding-bottom:14px; margin-bottom:18px; }
-    .hdr h1 { font-family:'Cinzel',serif; font-size:1.55rem; color:var(--espresso); }
-    .hdr .studio { font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:#B8860B; font-weight:700; }
-    .intro { background:var(--cream); border-left:4px solid var(--gold); padding:12px 16px; margin-bottom:18px; font-size:0.9rem; }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:18px; }
-    .box { border:1px solid #d9cbb0; padding:12px 14px; border-radius:4px; }
-    .box h2 { font-family:'Cinzel',serif; font-size:0.95rem; color:#B8860B; margin-bottom:6px; }
-    .box ul { margin-left:16px; font-size:0.82rem; }
-    .box li { margin-bottom:4px; }
-    .live-box { background:var(--espresso); color:var(--champagne); padding:14px 18px; border-radius:4px; font-size:0.85rem; }
+    body { background:#ede6d6; color:var(--espresso); font-family:'Inter',sans-serif; padding:24px; line-height:1.42; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .sheet { max-width:860px; margin:0 auto; background:#fff; border:2px solid var(--espresso); outline:1px solid var(--gold); outline-offset:-7px; padding:20px 26px; }
+    .hdr { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid var(--gold); padding-bottom:10px; margin-bottom:12px; }
+    .hdr h1 { font-family:'Cinzel',serif; font-size:1.38rem; color:var(--espresso); }
+    .hdr .studio { font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase; color:#B8860B; font-weight:700; }
+    .intro { background:var(--cream); border-left:4px solid var(--gold); padding:9px 14px; margin-bottom:12px; font-size:0.82rem; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+    .box { border:1px solid #d9cbb0; padding:10px 12px; border-radius:4px; break-inside:avoid; page-break-inside:avoid; }
+    .box h2 { font-family:'Cinzel',serif; font-size:0.88rem; color:#B8860B; margin-bottom:5px; }
+    .box ul { margin-left:15px; font-size:0.77rem; }
+    .box li { margin-bottom:3px; }
+    .live-box { background:var(--espresso); color:var(--champagne); padding:10px 14px; border-radius:4px; font-size:0.78rem; }
     .live-box strong { color:var(--gold); }
-    .foot { margin-top:16px; text-align:center; font-size:0.8rem; color:#555; }
+    .foot { margin-top:10px; text-align:center; font-size:0.75rem; color:#555; }
     .bar { text-align:center; margin-bottom:14px; }
     .btn { background:var(--espresso); color:var(--champagne); border:1px solid var(--gold); padding:8px 18px; border-radius:4px; cursor:pointer; font-weight:600; }
-    @media print { body { background:#fff; padding:0; } .bar { display:none; } .sheet { border:1px solid #000; } }
+    @media print { body { background:#fff; padding:0; } .bar { display:none; } .sheet { border:2px solid var(--espresso); max-width:100%; padding:16px 20px; } }
   </style>
 </head>
 <body>

@@ -30,7 +30,19 @@
     .controls { text-align:center; margin-bottom:16px; }
     .btn { background:#14100C; color:#F3E2B3; border:1px solid #D4AF37; padding:8px 18px; border-radius:4px; cursor:pointer; font-weight:600; }
     @media print { body { background:#fff; padding:0; } .controls { display:none; } .receipt { box-shadow:none; border:none; } }
-  </style>
+  
+  /* Print & PDF Anti-Cutoff Guard */
+  @page { size: letter portrait; margin: 0.3in; }
+  @media print {
+    html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet, .page, .card, .box, .panel, .section, .phase, .faq-item, .swatch-card, .tier, .sig-grid, tr, figure, .template-card {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    img { max-width: 100%; }
+  }
+
+</style>
 </head>
 <body>
   <div class="controls"><button class="btn" onclick="window.print()">Print Thermal / Counter Receipt</button></div>

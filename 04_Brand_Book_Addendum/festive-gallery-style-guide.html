@@ -28,7 +28,19 @@
     .btn { background:var(--slate); color:#F2C464; border:1px solid var(--gold); padding:9px 20px; border-radius:4px; cursor:pointer; font-weight:600; }
     @media (max-width:700px) { .two { grid-template-columns:1fr; } .doc { padding:24px 20px; } }
     @media print { body { background:#fff; padding:0; } .bar { display:none; } .doc { border:1px solid #000; } }
-  </style>
+  
+  /* Print & PDF Anti-Cutoff Guard */
+  @page { size: letter portrait; margin: 0.3in; }
+  @media print {
+    html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet, .page, .card, .box, .panel, .section, .phase, .faq-item, .swatch-card, .tier, .sig-grid, tr, figure, .template-card {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    img { max-width: 100%; }
+  }
+
+</style>
 </head>
 <body>
   <div class="bar"><button class="btn" onclick="window.print()">Print / Save Style Specification Guide</button></div>

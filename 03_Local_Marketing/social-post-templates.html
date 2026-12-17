@@ -14,7 +14,19 @@
     .card img { width:100%; height:auto; border-radius:4px; border:1px solid #D4AF37; }
     .card h2 { font-family:'Cinzel',serif; color:#D4AF37; font-size:1rem; margin:12px 0 8px; }
     .dl { display:inline-block; padding:8px 16px; background:#D4AF37; color:#14100C; text-decoration:none; border-radius:4px; font-weight:700; font-size:0.84rem; }
-  </style>
+  
+  /* Print & PDF Anti-Cutoff Guard */
+  @page { size: letter portrait; margin: 0.3in; }
+  @media print {
+    html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet, .page, .card, .box, .panel, .section, .phase, .faq-item, .swatch-card, .tier, .sig-grid, tr, figure, .template-card {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    img { max-width: 100%; }
+  }
+
+</style>
 </head>
 <body>
   <h1>New Arrivals &amp; Booth Spotlight Social Templates</h1>

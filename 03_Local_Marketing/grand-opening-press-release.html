@@ -7,27 +7,38 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root { --espresso:#14100C; --gold:#D4AF37; --champagne:#F3E2B3; --cream:#FBF7EE; }
-    @page { size: letter portrait; margin: 0.45in; }
+    @page { size: letter portrait; margin: 0.28in; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #ede6d6; color: var(--espresso); font-family: 'Inter', sans-serif; padding: 22px; line-height: 1.55; }
+    body { background: #ede6d6; color: var(--espresso); font-family: 'Inter', sans-serif; padding: 22px; line-height: 1.44; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .bar { text-align: center; margin-bottom: 14px; }
     .btn { background: var(--espresso); color: var(--champagne); border: 1.5px solid var(--gold); padding: 9px 20px; border-radius: 5px; cursor: pointer; font-weight: 600; }
-    .sheet { max-width: 820px; margin: 0 auto; background: #fff; border: 2px solid var(--espresso); outline: 1px solid var(--gold); outline-offset: -8px; padding: 30px 36px; }
-    .hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--gold); padding-bottom: 12px; margin-bottom: 16px; }
+    .sheet { max-width: 820px; margin: 0 auto; background: #fff; border: 2px solid var(--espresso); outline: 1px solid var(--gold); outline-offset: -7px; padding: 20px 26px; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 12px; }
     .hdr-left { display: flex; align-items: center; gap: 12px; }
-    .hdr-left img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); }
-    .hdr h1 { font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--espresso); }
-    .kicker { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: #9E7B16; font-weight: 700; }
-    .meta { background: var(--cream); border-left: 4px solid var(--gold); padding: 10px 14px; font-size: 0.82rem; margin-bottom: 16px; }
-    h2 { font-family: 'Cinzel', serif; font-size: 1.02rem; color: #8A6608; margin: 16px 0 8px; border-bottom: 1px solid #E5D9BF; padding-bottom: 4px; }
-    .headline { font-family: 'Cinzel', serif; font-size: 1.22rem; font-weight: 700; color: var(--espresso); margin-bottom: 8px; }
-    p { font-size: 0.88rem; margin-bottom: 10px; color: #221B15; }
-    .radio-box { background: #FDF9F0; border: 1px solid #DFD2B7; border-radius: 5px; padding: 12px 15px; margin-bottom: 10px; font-size: 0.84rem; }
+    .hdr-left img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); }
+    .hdr h1 { font-family: 'Cinzel', serif; font-size: 1.18rem; color: var(--espresso); }
+    .kicker { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: #9E7B16; font-weight: 700; }
+    .meta { background: var(--cream); border-left: 4px solid var(--gold); padding: 8px 12px; font-size: 0.78rem; margin-bottom: 12px; }
+    h2 { font-family: 'Cinzel', serif; font-size: 0.96rem; color: #8A6608; margin: 12px 0 6px; border-bottom: 1px solid #E5D9BF; padding-bottom: 3px; }
+    .headline { font-family: 'Cinzel', serif; font-size: 1.12rem; font-weight: 700; color: var(--espresso); margin-bottom: 6px; }
+    p { font-size: 0.82rem; margin-bottom: 8px; color: #221B15; }
+    .radio-box { background: #FDF9F0; border: 1px solid #DFD2B7; border-radius: 5px; padding: 9px 12px; margin-bottom: 8px; font-size: 0.79rem; }
     .radio-box strong { color: #8A6608; display: block; margin-bottom: 4px; font-family: 'Cinzel', serif; }
     [contenteditable] { outline: none; border-bottom: 1px dashed #B8860B; padding: 0 2px; }
     .foot { margin-top: 16px; border-top: 1px solid var(--gold); padding-top: 8px; font-size: 0.76rem; text-align: center; color: #554838; }
     @media print { body { background: #fff; padding: 0; } .bar { display: none; } [contenteditable] { border-bottom: none; } }
-  </style>
+  
+  /* Print & PDF Anti-Cutoff Guard */
+    @media print {
+    html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet, .page, .card, .box, .panel, .section, .phase, .faq-item, .swatch-card, .tier, .sig-grid, tr, figure, .template-card {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    img { max-width: 100%; }
+  }
+
+</style>
 </head>
 <body>
   <div class="bar"><button class="btn" onclick="window.print()">Print / Save Press Release PDF</button></div>

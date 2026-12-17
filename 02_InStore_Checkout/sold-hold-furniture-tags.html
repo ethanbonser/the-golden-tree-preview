@@ -35,7 +35,18 @@
     .field span { flex: 1; text-align: right; font-weight: 600; outline: none; color: var(--espresso); }
     .tag-foot { margin-top: 14px; padding-top: 8px; border-top: 1px solid #E2D5B8; text-align: center; font-size: 0.68rem; color: #554838; }
     @media print { body { background: #ffffff; padding: 0; } .bar { display: none; } .punch { background: #ffffff; } }
-  </style>
+  
+  /* Print & PDF Anti-Cutoff Guard */
+    @media print {
+    html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet, .page, .card, .box, .panel, .section, .phase, .faq-item, .swatch-card, .tier, .sig-grid, tr, figure, .template-card {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    img { max-width: 100%; }
+  }
+
+</style>
 </head>
 <body>
   <div class="bar">

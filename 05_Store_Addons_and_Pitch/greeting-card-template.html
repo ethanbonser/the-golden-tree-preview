@@ -24,7 +24,19 @@
     .inside-foot { font-size:0.78rem; color:var(--gold); border-top:1px solid #d6c5a3; padding-top:12px; }
     [contenteditable="true"]:focus { outline:none; }
     @media print { body { background:#fff; padding:0; } h1, .bar { display:none; } .spread { gap:0; } .panel { box-shadow:none; page-break-after:always; } }
-  </style>
+  
+  /* Print & PDF Anti-Cutoff Guard */
+  @page { size: letter portrait; margin: 0.3in; }
+  @media print {
+    html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet, .page, .card, .box, .panel, .section, .phase, .faq-item, .swatch-card, .tier, .sig-grid, tr, figure, .template-card {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    img { max-width: 100%; }
+  }
+
+</style>
 </head>
 <body>
   <h1>5" &times; 7" Greeting Card Template (Front &amp; Editable Inside)</h1>

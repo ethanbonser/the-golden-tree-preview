@@ -9,8 +9,20 @@
     h1 { font-family:Georgia,serif; color:#D4AF37; margin-bottom:20px; }
     img { max-width:92vw; max-height:82vh; border:2px solid #D4AF37; border-radius:6px; box-shadow:0 20px 50px rgba(0,0,0,0.7); }
     .btn { display:inline-block; margin-top:18px; padding:10px 22px; background:#D4AF37; color:#14100C; text-decoration:none; font-weight:700; border-radius:4px; }
-    @media print { body { background:#fff; padding:0; } h1, .btn { display:none; } img { border:none; box-shadow:none; max-width:100%; max-height:100%; } }
-  </style>
+    @page { size: letter portrait; margin: 0.25in; }
+    @media print { body { background:#fff; padding:0; margin:0; } h1, .btn { display:none; } img { border:none; box-shadow:none; max-width:100%; max-height:96vh; width:auto; height:auto; display:block; margin:0 auto; } }
+  
+  /* Print & PDF Anti-Cutoff Guard */
+    @media print {
+    html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet, .page, .card, .box, .panel, .section, .phase, .faq-item, .swatch-card, .tier, .sig-grid, tr, figure, .template-card {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    img { max-width: 100%; }
+  }
+
+</style>
 </head>
 <body>
   <h1>Storefront Window Cling / Door Decal (18" &times; 24")</h1>

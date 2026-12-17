@@ -25,7 +25,18 @@
     input[type="checkbox"] { width: 16px; height: 16px; accent-color: #9E7B16; flex-shrink: 0; }
     .foot { margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--gold); text-align: center; font-size: 0.78rem; color: #554838; }
     @media print { body { background: #fff; padding: 0; } .bar { display: none; } }
-  </style>
+  
+  /* Print & PDF Anti-Cutoff Guard */
+    @media print {
+    html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet, .page, .card, .box, .panel, .section, .phase, .faq-item, .swatch-card, .tier, .sig-grid, tr, figure, .template-card {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    img { max-width: 100%; }
+  }
+
+</style>
 </head>
 <body>
   <div class="bar"><button class="btn" onclick="window.print()">Print / Save Checklist PDF</button></div>
