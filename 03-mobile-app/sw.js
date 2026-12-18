@@ -1,4 +1,4 @@
-const CACHE_NAME = "golden-tree-app-v1";
+const CACHE_NAME = "golden-tree-app-v2";
 const ASSETS = [
   "./",
   "./index.html",
