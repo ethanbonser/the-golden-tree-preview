@@ -19,6 +19,7 @@
 - **`01-brand-assets/`** — Official Circular Seal (`logo-circular-seal.png`), Heritage Crest (`logo-crest-badge.png`), and Hero Golden Tree artwork (`golden-tree-hero.png`).
 - **`02-website/`** — Responsive gallery website with Three Pillars (*Style & Sparkle*, *Home & Heritage*, *Rare Finds*), filterable Featured Treasures, Formspree-ready Consignment inquiry form, and QR visit panel.
 - **`03-mobile-app/`** — 5-tab mobile-first PWA (Home, Treasures with search/favorites, Photo Service, Digital Gift Pass, Visit & Maps).
+- **`android-app/`** — Native Flutter Android app (`com.chillvibez.goldentree`) with offline bundled `.webp` assets, Treasure Detail sheets, interactive 9-stamp Collector's Club tracker, and native Call/Maps/Share actions.
 - **`04-tv-ads/`** — 3 broadcast-ready 16:9 `.mp4` TV commercials (`15s`, `30s`, `15s`), HTML5 animated players, and voiceover scripts.
 - **`05-print-and-digital-flyers/`** — High-resolution `8.5" × 11"` Digital Flyer & Service Hours Flyer.
 - **`06-signage-and-banners/`** — `24" × 18"` Lawn Sign with Arrow, `6' × 2'` Store Desk Banner, and Vertical Storefront Flag.
@@ -41,6 +42,7 @@
 - `python scripts/render_tv_ads_mp4.py` — Render 16:9 H.264 `.mp4` TV commercials.
 - `python scripts/build_brand_book.py` — Compile the 12-page Brand Book PDF.
 - `python scripts/update_domain.py https://yourdomain.com` — One-command custom domain updater for all QR codes, print assets, GBP copy, and Brand Book PDF.
+- `cd android-app && flutter test && flutter build apk --debug` — Run unit/widget tests and build the Android `.apk` (`android-app/build/app/outputs/flutter-apk/app-debug.apk`).
 
 ---
 © 2026 **ChillVibez Studios** — **Ethan Bonser**. See [LICENSE](LICENSE) for full terms.

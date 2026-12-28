@@ -4,10 +4,12 @@
 - **Frontend / Print:** Static HTML5, CSS3, Vanilla JS (no bundler)
 - **Video Player:** ArtPlayer.js `(v5.4.1)` vendored locally at `04-tv-ads/artplayer.js`
 - **Asset Scripts:** Python `(v3.14.0)` with `Pillow` `(v12.3.0)` and `qrcode` `(v8.2.0)` (see `requirements.txt`)
+- **Android App:** Native Flutter / Dart (`android-app/`, package `com.chillvibez.goldentree`)
 
 ## Directory Ownership
 - `index.html`: Master Brand Hub linking all client deliverables.
 - `01-brand-assets/` – `11-brand-book/`, `01_Consignment_Vendor_Ops/` – `06_Wallpapers/`, `13_Staff_Training_and_Inventory/`: Client-facing brand, web, mobile, print, video, and operations assets.
+- `android-app/`: Native Flutter Android app source, bundled offline `.webp` assets, and unit/widget tests.
 - `scripts/`: Asset generation, PDF rendering, and verification utilities (excluded from client ZIP).
 - `00_Personal_Reference/`: Private studio backups and personal reference files (git-ignored).
 

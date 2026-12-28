@@ -2,6 +2,13 @@
 
 All notable releases and deliverables for **The Golden Tree — Antiques & Resale Gallery** Brand & Digital Suite by **ChillVibez Studios (Ethan Bonser)**.
 
+## (v1.1.0) — 2026-12-28
+### Added
+- **Native Android App (`android-app/`):**
+  - Built a native Flutter Android app (`com.chillvibez.goldentree`) using the dark-espresso & metallic-gold heritage palette (`#14100C`, `#1E1813`, `#D4AF37`, `#F3E2B3`) and offline-bundled `.webp` artwork + custom launcher icons.
+  - Implemented the 5-tab experience (**Home**, **Treasures**, **Gallery**, **Gifts**, **Visit**), tap-to-view Treasure Detail bottom sheets with *Call to Inquire*, an interactive 9-stamp Collector's Club tracker (`shared_preferences`), and native Call / Maps / Share intents.
+  - Added unit & widget tests (`app_state_test.dart`, `widget_test.dart`) and updated the Master Brand Hub, Pitch Sheet, README, and AGENTS docs.
+
 ## (v1.0.0) — 2026-12-11
 ### Added
 - **Core Brand Identity & Print Suite:**
