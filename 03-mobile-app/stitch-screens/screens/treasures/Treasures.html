@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Treasures — The Golden Tree — Antiques &amp; Resale Gallery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col items-center">
+
+  <div class="w-full max-w-md min-h-screen bg-surface flex flex-col relative pb-24">
+
+    <!-- Sticky Top App Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-molten-gold/30 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-surface-container-high to-surface-container border border-molten-gold/60 flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-6 h-6 text-molten-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21v-7" />
+            <path d="M8.5 21h7" />
+            <path d="M12 16l-2 2M12 16l2 2" />
+            <path d="M12 14c-1.8 0-3-.8-3.8-1.5-1.4.4-3-.5-3.2-2-.2-1.3.7-2.5 2-2.8-.2-1.5.9-3 2.5-3.3.6-1 1.5-1.4 2.5-1.4s1.9.4 2.5 1.4c1.6.3 2.7 1.8 2.5 3.3 1.3.3 2.2 1.5 2 2.8-.2 1.5-1.8 2.4-3.2 2-.8.7-2 1.5-3.8 1.5Z" />
+            <path d="M12 14l-2.5-3M12 12l2.5-2.5" />
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-molten-gold tracking-wider leading-tight">GOLDEN TREE</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-tight">Antiques &amp; Resale Gallery</span>
+        </div>
+      </div>
+      <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-molten-gold/40 bg-surface-container text-molten-gold font-label text-label-sm shrink-0">Gladwin, MI</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Search Bar -->
+      <form
+        id="treasure-search-form"
+        data-component-id="searchbar-standard"
+        data-component-type="searchbar"
+        data-component-variant="standard"
+        role="search"
+        class="flex items-center w-full min-h-12 rounded-full bg-surface-container border border-molten-gold/30 px-gutter-lg gap-gutter-sm focus-within:border-molten-gold"
+      >
+        <svg class="w-5 h-5 text-molten-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          id="treasure-search-input"
+          type="search"
+          aria-label="Search antiques, jewelry, furniture"
+          placeholder="Search antiques, jewelry, furniture..."
+          class="w-full bg-transparent border-none p-0 text-body-md text-crisp-ivory placeholder:text-on-surface-variant/60 focus:ring-0"
+        />
+        <button type="submit" aria-label="Filter treasures" class="inline-flex items-center justify-center w-10 h-10 -mr-2 rounded-full text-molten-gold hover:bg-surface-container-high transition-colors duration-state-change">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="7" y1="12" x2="17" y2="12" />
+            <line x1="10" y1="18" x2="14" y2="18" />
+          </svg>
+        </button>
+      </form>
+
+      <!-- Horizontal Scrollable Filter Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Category Filters">
+        <button
+          data-filter="All"
+          data-component-id="chip-filter-active"
+          data-component-type="chip"
+          data-component-variant="filter"
+          aria-pressed="true"
+          type="button"
+          class="filter-chip shrink-0 inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-md">All</span>
+        </button>
+
+        <button
+          data-filter="Style & Sparkle"
+          data-component-id="chip-action"
+          data-component-type="chip"
+          data-component-variant="filter"
+          aria-pressed="false"
+          type="button"
+          class="filter-chip shrink-0 inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-surface-container border border-molten-gold/30 text-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high"
+        >
+          <span data-design-text-token="label-md">Style &amp; Sparkle</span>
+        </button>
+
+        <button
+          data-filter="Home & Heritage"
+          data-component-id="chip-action"
+          data-component-type="chip"
+          data-component-variant="filter"
+          aria-pressed="false"
+          type="button"
+          class="filter-chip shrink-0 inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-surface-container border border-molten-gold/30 text-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high"
+        >
+          <span data-design-text-token="label-md">Home &amp; Heritage</span>
+        </button>
+
+        <button
+          data-filter="Rare Finds"
+          data-component-id="chip-action"
+          data-component-type="chip"
+          data-component-variant="filter"
+          aria-pressed="false"
+          type="button"
+          class="filter-chip shrink-0 inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-surface-container border border-molten-gold/30 text-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high"
+        >
+          <span data-design-text-token="label-md">Rare Finds</span>
+        </button>
+
+        <button
+          data-filter="Saved"
+          data-component-id="chip-action"
+          data-component-type="chip"
+          data-component-variant="filter"
+          aria-pressed="false"
+          type="button"
+          class="filter-chip shrink-0 inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-surface-container border border-molten-gold/30 text-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high"
+        >
+          <span data-design-text-token="label-md">Saved</span>
+        </button>
+      </div>
+
+      <!-- 2-Column Product Card Grid -->
+      <section aria-label="Curated Treasures" class="grid grid-cols-2 gap-gutter-md items-stretch pb-gutter-lg" id="treasures-grid">
+
+        <!-- Card 1 -->
+        <article
+          data-category="Style & Sparkle"
+          data-title="Elgin 14k Gold Pocket Watch"
+          data-price="$1,250"
+          data-image="../../images/treasure_pocket_watch.jpg"
+          data-desc="Circa 1894 • 15-jewel movement in a hand-engraved floral 14k yellow gold hunter case. Tested and keeping accurate time."
+          data-saved="true"
+          class="treasure-card h-full rounded-md bg-gradient-to-b from-surface-container-high to-surface-container border border-molten-gold/35 overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-molten-gold/70"
+        >
+          <div class="relative aspect-[4/3] w-full bg-surface-container-high">
+            <button type="button" class="open-detail w-full h-full block text-left" aria-label="View Elgin 14k Gold Pocket Watch details">
+              <img src="../../images/treasure_pocket_watch.jpg" alt="19th-century Elgin 14k gold pocket watch" class="w-full h-full object-cover" />
+            </button>
+            <button type="button" aria-label="Save Elgin 14k Gold Pocket Watch" aria-pressed="true" class="fav-btn absolute top-1 right-1 w-12 h-12 rounded-full flex items-center justify-center text-molten-gold bg-deep-espresso/70">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+            </button>
+          </div>
+          <button type="button" class="open-detail p-gutter-md flex-1 flex flex-col justify-between text-left gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-molten-gold">Style &amp; Sparkle</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-crisp-ivory text-balance leading-snug">Elgin 14k Gold Pocket Watch</h3>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-molten-gold tabular-nums">$1,250</span>
+          </button>
+        </article>
+
+        <!-- Card 2 -->
+        <article
+          data-category="Home & Heritage"
+          data-title="Dragonfly Stained-Glass Lamp"
+          data-price="$685"
+          data-image="../../images/treasure_stained_glass.jpg"
+          data-desc="Early 20th-century leaded stained-glass table lamp with warm amber glass jewels and cast-bronze base. Rewired for safe modern use."
+          data-saved="false"
+          class="treasure-card h-full rounded-md bg-gradient-to-b from-surface-container-high to-surface-container border border-molten-gold/35 overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-molten-gold/70"
+        >
+          <div class="relative aspect-[4/3] w-full bg-surface-container-high">
+            <button type="button" class="open-detail w-full h-full block text-left" aria-label="View Dragonfly Stained-Glass Lamp details">
+              <img src="../../images/treasure_stained_glass.jpg" alt="Vintage stained-glass table lamp" class="w-full h-full object-cover" />
+            </button>
+            <button type="button" aria-label="Save Dragonfly Stained-Glass Lamp" aria-pressed="false" class="fav-btn absolute top-1 right-1 w-12 h-12 rounded-full flex items-center justify-center text-crisp-ivory bg-deep-espresso/70">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+            </button>
+          </div>
+          <button type="button" class="open-detail p-gutter-md flex-1 flex flex-col justify-between text-left gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-molten-gold">Home &amp; Heritage</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-crisp-ivory text-balance leading-snug">Dragonfly Stained-Glass Lamp</h3>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-molten-gold tabular-nums">$685</span>
+          </button>
+        </article>
+
+        <!-- Card 3 -->
+        <article
+          data-category="Style & Sparkle"
+          data-title="Victorian Shell Cameo Brooch"
+          data-price="$395"
+          data-image="../../images/treasure_cameo_brooch.jpg"
+          data-desc="Circa 1880 • Hand-carved sardonyx shell cameo set in an ornate 14k gold filigree bezel with safety clasp and pendant bail."
+          data-saved="false"
+          class="treasure-card h-full rounded-md bg-gradient-to-b from-surface-container-high to-surface-container border border-molten-gold/35 overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-molten-gold/70"
+        >
+          <div class="relative aspect-[4/3] w-full bg-surface-container-high">
+            <button type="button" class="open-detail w-full h-full block text-left" aria-label="View Victorian Shell Cameo Brooch details">
+              <img src="../../images/treasure_cameo_brooch.jpg" alt="Victorian carved shell cameo brooch" class="w-full h-full object-cover" />
+            </button>
+            <button type="button" aria-label="Save Victorian Shell Cameo Brooch" aria-pressed="false" class="fav-btn absolute top-1 right-1 w-12 h-12 rounded-full flex items-center justify-center text-crisp-ivory bg-deep-espresso/70">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+            </button>
+          </div>
+          <button type="button" class="open-detail p-gutter-md flex-1 flex flex-col justify-between text-left gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-molten-gold">Style &amp; Sparkle</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-crisp-ivory text-balance leading-snug">Victorian Shell Cameo Brooch</h3>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-molten-gold tabular-nums">$395</span>
+          </button>
+        </article>
+
+        <!-- Card 4 -->
+        <article
+          data-category="Rare Finds"
+          data-title="Limoges Gilded Tea Service"
+          data-price="$440"
+          data-image="../../images/treasure_porcelain_china.jpg"
+          data-desc="Circa 1910 • French Limoges hand-painted porcelain teacup, saucer, and dessert plate trio with 22k gold gilt trim. No chips or hairlines."
+          data-saved="true"
+          class="treasure-card h-full rounded-md bg-gradient-to-b from-surface-container-high to-surface-container border border-molten-gold/35 overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-molten-gold/70"
+        >
+          <div class="relative aspect-[4/3] w-full bg-surface-container-high">
+            <button type="button" class="open-detail w-full h-full block text-left" aria-label="View Limoges Gilded Tea Service details">
+              <img src="../../images/treasure_porcelain_china.jpg" alt="Limoges hand-painted porcelain tea set" class="w-full h-full object-cover" />
+            </button>
+            <button type="button" aria-label="Save Limoges Gilded Tea Service" aria-pressed="true" class="fav-btn absolute top-1 right-1 w-12 h-12 rounded-full flex items-center justify-center text-molten-gold bg-deep-espresso/70">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+            </button>
+          </div>
+          <button type="button" class="open-detail p-gutter-md flex-1 flex flex-col justify-between text-left gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-molten-gold">Rare Finds</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-crisp-ivory text-balance leading-snug">Limoges Gilded Tea Service</h3>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-molten-gold tabular-nums">$440</span>
+          </button>
+        </article>
+
+        <!-- Card 5 -->
+        <article
+          data-category="Home & Heritage"
+          data-title="Federal Mahogany Secretary"
+          data-price="$1,890"
+          data-image="../../images/treasure_heirloom_furniture.jpg"
+          data-desc="Mid-19th century solid mahogany slant-front secretary desk with original brass pulls and pigeonhole interior. Warm hand-rubbed patina."
+          data-saved="false"
+          class="treasure-card h-full rounded-md bg-gradient-to-b from-surface-container-high to-surface-container border border-molten-gold/35 overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-molten-gold/70"
+        >
+          <div class="relative aspect-[4/3] w-full bg-surface-container-high">
+            <button type="button" class="open-detail w-full h-full block text-left" aria-label="View Federal Mahogany Secretary details">
+              <img src="../../images/treasure_heirloom_furniture.jpg" alt="19th-century mahogany secretary desk" class="w-full h-full object-cover" />
+            </button>
+            <button type="button" aria-label="Save Federal Mahogany Secretary" aria-pressed="false" class="fav-btn absolute top-1 right-1 w-12 h-12 rounded-full flex items-center justify-center text-crisp-ivory bg-deep-espresso/70">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+            </button>
+          </div>
+          <button type="button" class="open-detail p-gutter-md flex-1 flex flex-col justify-between text-left gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-molten-gold">Home &amp; Heritage</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-crisp-ivory text-balance leading-snug">Federal Mahogany Secretary</h3>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-molten-gold tabular-nums">$1,890</span>
+          </button>
+        </article>
+
+        <!-- Card 6 -->
+        <article
+          data-category="Rare Finds"
+          data-title="Gorham Sterling Repousse Pitcher"
+          data-price="$920"
+          data-image="../../images/treasure_silver_crystal.jpg"
+          data-desc="Circa 1902 • Hallmarked Gorham .925 sterling silver water pitcher with floral repousse chasing and clear provenance."
+          data-saved="false"
+          class="treasure-card h-full rounded-md bg-gradient-to-b from-surface-container-high to-surface-container border border-molten-gold/35 overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-molten-gold/70"
+        >
+          <div class="relative aspect-[4/3] w-full bg-surface-container-high">
+            <button type="button" class="open-detail w-full h-full block text-left" aria-label="View Gorham Sterling Repousse Pitcher details">
+              <img src="../../images/treasure_silver_crystal.jpg" alt="Antique sterling silver pitcher and crystal" class="w-full h-full object-cover" />
+            </button>
+            <button type="button" aria-label="Save Gorham Sterling Repousse Pitcher" aria-pressed="false" class="fav-btn absolute top-1 right-1 w-12 h-12 rounded-full flex items-center justify-center text-crisp-ivory bg-deep-espresso/70">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+            </button>
+          </div>
+          <button type="button" class="open-detail p-gutter-md flex-1 flex flex-col justify-between text-left gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-molten-gold">Rare Finds</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-crisp-ivory text-balance leading-snug">Gorham Sterling Pitcher</h3>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-molten-gold tabular-nums">$920</span>
+          </button>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Interactive Treasure Detail Modal Bottom Sheet -->
+    <dialog
+      id="treasure-detail-dialog"
+      data-component-id="modal-standard"
+      data-component-type="modal"
+      data-component-variant="standard"
+      aria-labelledby="detail-title"
+      class="m-0 mt-auto mx-auto w-full max-w-md rounded-t-xl bg-surface-container-high border-t border-x border-molten-gold/40 text-on-surface p-gutter-xl backdrop:bg-surface-container-lowest/80"
+    >
+      <div class="w-10 h-1 rounded-full bg-molten-gold/40 mx-auto mb-gutter-lg" aria-hidden="true"></div>
+      <div class="relative aspect-[4/3] w-full rounded-md overflow-hidden border border-molten-gold/30 mb-gutter-lg">
+        <img id="detail-image" src="../../images/treasure_pocket_watch.jpg" alt="" class="w-full h-full object-cover" />
+        <button id="close-detail-btn" type="button" aria-label="Close detail sheet" class="absolute top-2 right-2 w-12 h-12 rounded-full bg-deep-espresso/80 border border-molten-gold/40 text-molten-gold flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+        <span id="detail-category" data-design-text-token="label-sm" class="inline-flex self-start px-gutter-md py-gutter-xs rounded-full border border-molten-gold/40 bg-surface-container text-molten-gold font-label text-label-sm">Style &amp; Sparkle</span>
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 id="detail-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-crisp-ivory">Elgin 14k Gold Pocket Watch</h2>
+          <span id="detail-price" data-design-text-token="headline-md" class="font-headline text-headline-md text-molten-gold tabular-nums shrink-0">$1,250</span>
+        </div>
+        <p id="detail-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Circa 1894 • 15-jewel movement in a hand-engraved floral 14k yellow gold hunter case.
+        </p>
+      </div>
+      <footer class="flex flex-col gap-gutter-sm">
+        <button type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-12 w-full rounded-full bg-surface-container border border-molten-gold/30 text-crisp-ivory font-label text-label-lg hover:bg-surface-container-highest">
+          <svg class="w-5 h-5 text-molten-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+          <span data-design-text-token="label-lg">Save to Favorites</span>
+        </button>
+        <a href="tel:9892563040" class="inline-flex items-center justify-center gap-gutter-sm min-h-12 w-full rounded-full bg-gradient-to-b from-gold-highlight via-molten-gold to-gold-shadow text-on-primary font-label text-label-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span data-design-text-token="label-lg">Call About This Piece</span>
+        </a>
+      </footer>
+    </dialog>
+
+    <!-- Persistent Bottom Navigation Bar (5 Tabs) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-surface-container border-t border-molten-gold/30 px-gutter-xs">
+      <div class="grid grid-cols-5 items-stretch">
+        <a href="../home/Home.html" class="min-h-14 py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-molten-gold border-t-2 border-transparent">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <a href="../treasures/Treasures.html" aria-current="page" class="min-h-14 py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-molten-gold border-t-2 border-molten-gold">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h12l4 6-10 13L2 9z" />
+            <path d="M2 9h20" />
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Treasures</span>
+        </a>
+
+        <a href="../gallery/Gallery.html" class="min-h-14 py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-molten-gold border-t-2 border-transparent">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="9" cy="9" r="2" />
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Gallery</span>
+        </a>
+
+        <a href="../gifts-loyalty/GiftsAndLoyalty.html" class="min-h-14 py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-molten-gold border-t-2 border-transparent">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="8" width="18" height="4" rx="1" />
+            <path d="M12 8v13" />
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Gifts</span>
+        </a>
+
+        <a href="../visit/Visit.html" class="min-h-14 py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-molten-gold border-t-2 border-transparent">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Visit</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.treasure-card');
+      const searchInput = document.getElementById('treasure-search-input');
+      const dialog = document.getElementById('treasure-detail-dialog');
+      const closeBtn = document.getElementById('close-detail-btn');
+      let activeFilter = 'All';
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach((card) => {
+          const cat = card.dataset.category;
+          const saved = card.dataset.saved === 'true';
+          const title = (card.dataset.title || '').toLowerCase();
+          const matchesCat = activeFilter === 'All' || (activeFilter === 'Saved' ? saved : cat === activeFilter);
+          const matchesQuery = !q || title.includes(q) || cat.toLowerCase().includes(q);
+          card.hidden = !(matchesCat && matchesQuery);
+        });
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.dataset.filter;
+          chips.forEach((c) => {
+            const isSel = c === chip;
+            c.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+            c.className = isSel
+              ? 'filter-chip shrink-0 inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change'
+              : 'filter-chip shrink-0 inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-surface-container border border-molten-gold/30 text-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high';
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      document.getElementById('treasure-search-form').addEventListener('submit', (e) => { e.preventDefault(); applyFilters(); });
+
+      document.querySelectorAll('.fav-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const card = btn.closest('.treasure-card');
+          const next = card.dataset.saved !== 'true';
+          card.dataset.saved = next ? 'true' : 'false';
+          btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+          btn.classList.toggle('text-molten-gold', next);
+          btn.classList.toggle('text-crisp-ivory', !next);
+          const svg = btn.querySelector('svg');
+          if (svg) svg.setAttribute('fill', next ? 'currentColor' : 'none');
+          if (activeFilter === 'Saved') applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.open-detail').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const card = trigger.closest('.treasure-card');
+          document.getElementById('detail-image').src = card.dataset.image;
+          document.getElementById('detail-image').alt = card.dataset.title;
+          document.getElementById('detail-category').textContent = card.dataset.category;
+          document.getElementById('detail-title').textContent = card.dataset.title;
+          document.getElementById('detail-price').textContent = card.dataset.price;
+          document.getElementById('detail-desc').textContent = card.dataset.desc;
+          dialog.showModal();
+        });
+      });
+
+      closeBtn.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    })();
+  </script>
+
+</body>
+</html>

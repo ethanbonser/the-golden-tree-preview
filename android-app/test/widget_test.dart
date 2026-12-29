@@ -18,28 +18,28 @@ void main() {
     await tester.pumpWidget(GoldenTreeApp(appState: appState));
     await tester.pumpAndSettle();
 
-    // Home tab renders brand header and hero copy
+    // Home tab renders brand header and Stitch hero copy
     expect(find.text('THE GOLDEN TREE'), findsOneWidget);
-    expect(find.text('Timeless Treasures'), findsOneWidget);
+    expect(find.text('TIMELESS TREASURES'), findsOneWidget);
 
     // Navigate to Treasures tab
     await tester.tap(find.text('Treasures'));
     await tester.pumpAndSettle();
-    expect(find.text('Victorian Gold Brooch'), findsOneWidget);
+    expect(find.text('Elgin 14k Gold Pocket Watch'), findsOneWidget);
 
     // Search for a non-existent item -> empty state
     await tester.enterText(find.byType(TextField), 'zzznonexistent');
     await tester.pumpAndSettle();
     expect(find.text('No matching treasures found'), findsOneWidget);
 
-    // Clear search and tap a treasure to open detail sheet
-    await tester.enterText(find.byType(TextField), 'Brooch');
+    // Filter search and tap a treasure to open detail sheet
+    await tester.enterText(find.byType(TextField), 'Pocket Watch');
     await tester.pumpAndSettle();
-    final brooch = find.text('Victorian Gold Brooch');
-    await tester.ensureVisible(brooch);
-    await tester.tap(brooch);
+    final watch = find.text('Elgin 14k Gold Pocket Watch');
+    await tester.ensureVisible(watch);
+    await tester.tap(watch);
     await tester.pumpAndSettle();
-    expect(find.text('Call to Inquire'), findsOneWidget);
+    expect(find.text('Call About This Piece'), findsOneWidget);
 
     // Close bottom sheet
     await tester.tapAt(const Offset(10, 10));
@@ -48,7 +48,7 @@ void main() {
     // Navigate to Gallery tab
     await tester.tap(find.text('Gallery'));
     await tester.pumpAndSettle();
-    expect(find.text('Gallery Highlights'), findsOneWidget);
+    expect(find.text('CURATED GALLERY'), findsOneWidget);
 
     // Navigate to Gifts tab and tap 9th stamp to unlock 15% OFF
     await tester.tap(find.text('Gifts'));

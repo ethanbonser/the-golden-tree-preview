@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../data/gallery_data.dart';
 import '../theme/app_theme.dart';
+import '../widgets/golden_flourish.dart';
 
-/// Home tab mirroring the Golden Tree mobile experience:
-/// Hero banner, 4 quick actions, and Three Gallery Pillars.
+/// Home tab matching the Stitch Home.html screen.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
@@ -17,262 +18,274 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
       children: [
-        _HeroCard(),
-        const SizedBox(height: 14),
-        _QuickActionsGrid(
-          onBrowse: () => onNavigateTab(1),
-          onGallery: () => onNavigateTab(2),
-          onGifts: () => onNavigateTab(3),
-          onCall: onCallGallery,
+        // Atmospheric Hero Card with exact Stitch wordmark lockup
+        Container(
+          constraints: const BoxConstraints(minHeight: 330),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: const Color(0x73D4AF37)),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Positioned.fill(
+                child: Image.asset(
+                  GalleryInfo.heroAsset,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        const Color(0x8C14100C),
+                        const Color(0x6614100C),
+                        const Color(0xEB14100C),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 26, 20, 24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const GoldenTreeWordmark(titleSize: 27, capSize: 34),
+                    const SizedBox(height: 16),
+                    const Text(
+                      GalleryInfo.tagline,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: 'serif',
+                        fontStyle: FontStyle.italic,
+                        fontSize: 17,
+                        color: AppColors.goldHighlight,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'TIMELESS TREASURES',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: 'serif',
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.0,
+                        color: AppColors.ivory,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      '${GalleryInfo.shortAddress} • ${GalleryInfo.shortHours}',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: AppColors.cream,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 16),
+
+        // Quick Action 2x2 Grid
+        Row(
+          children: [
+            Expanded(
+              child: _QuickActionTile(
+                icon: Icons.diamond_outlined,
+                label: 'Browse Finds',
+                onTap: () => onNavigateTab(1),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _QuickActionTile(
+                icon: Icons.photo_library_outlined,
+                label: 'Gallery',
+                onTap: () => onNavigateTab(2),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: _QuickActionTile(
+                icon: Icons.card_giftcard_outlined,
+                label: 'Gift Pass',
+                onTap: () => onNavigateTab(3),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _QuickActionTile(
+                icon: Icons.phone_outlined,
+                label: 'Call Gallery',
+                onTap: onCallGallery,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+
+        // Three Gallery Pillars
         const Text(
           'THREE GALLERY PILLARS',
           style: TextStyle(
             fontFamily: 'serif',
-            fontSize: 13,
+            fontSize: 15,
             fontWeight: FontWeight.w700,
-            letterSpacing: 1.4,
+            letterSpacing: 1.2,
             color: AppColors.gold,
           ),
         ),
-        const SizedBox(height: 10),
-        _PillarRow(
-          assetPath: 'assets/images/sample-1-png.webp',
-          title: 'Style & Sparkle',
-          subtitle: 'Fine & Vintage Jewelry, Watches, Handbags, Silver & Brooches',
-          onTap: () => onNavigateTab(1),
-        ),
-        const SizedBox(height: 10),
-        _PillarRow(
-          assetPath: 'assets/images/sample-2-png.webp',
-          title: 'Home & Heritage',
-          subtitle: 'Furniture, Lamps, Decor, Collectibles & Vintage Kitchenware',
-          onTap: () => onNavigateTab(1),
-        ),
-        const SizedBox(height: 10),
-        _PillarRow(
-          assetPath: 'assets/images/sample-3-png.webp',
-          title: 'Rare Finds',
-          subtitle: 'Antiques, Curiosities, Porcelain, Fine China & One-of-a-Kind Pieces',
-          onTap: () => onNavigateTab(1),
-        ),
-      ],
-    );
-  }
-}
-
-class _HeroCard extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: Stack(
-        children: [
-          AspectRatio(
-            aspectRatio: 16 / 10,
-            child: Image.asset(
-              GalleryInfo.heroAsset,
-              fit: BoxFit.cover,
-              width: double.infinity,
-            ),
+        const SizedBox(height: 12),
+        for (var i = 0; i < kGalleryPillars.length; i++) ...[
+          _PillarCard(
+            pillar: kGalleryPillars[i],
+            onTap: () => onNavigateTab(1),
           ),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.goldSoft),
-                gradient: const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Color(0x1414100C),
-                    Color(0x9914100C),
-                    Color(0xEB14100C),
-                  ],
-                  stops: [0.0, 0.55, 1.0],
-                ),
-              ),
-            ),
-          ),
-          const Positioned(
-            left: 16,
-            right: 16,
-            bottom: 14,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  GalleryInfo.tagline,
-                  style: TextStyle(
-                    fontFamily: 'serif',
-                    fontStyle: FontStyle.italic,
-                    fontSize: 15,
-                    color: AppColors.gold,
-                  ),
-                ),
-                SizedBox(height: 2),
-                Text(
-                  'Timeless Treasures',
-                  style: TextStyle(
-                    fontFamily: 'serif',
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.cream,
-                  ),
-                ),
-                SizedBox(height: 4),
-                Text(
-                  '${GalleryInfo.shortAddress} • ${GalleryInfo.shortHours}',
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    color: AppColors.mutedCream,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _QuickActionsGrid extends StatelessWidget {
-  const _QuickActionsGrid({
-    required this.onBrowse,
-    required this.onGallery,
-    required this.onGifts,
-    required this.onCall,
-  });
-
-  final VoidCallback onBrowse;
-  final VoidCallback onGallery;
-  final VoidCallback onGifts;
-  final VoidCallback onCall;
-
-  @override
-  Widget build(BuildContext context) {
-    final actions = [
-      (Icons.diamond_outlined, 'Browse Finds', onBrowse),
-      (Icons.photo_library_outlined, 'Gallery', onGallery),
-      (Icons.card_giftcard_outlined, 'Gift Pass', onGifts),
-      (Icons.phone_outlined, 'Call Gallery', onCall),
-    ];
-
-    return Row(
-      children: [
-        for (var i = 0; i < actions.length; i++) ...[
-          if (i > 0) const SizedBox(width: 8),
-          Expanded(
-            child: Material(
-              color: AppColors.surface,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-                side: const BorderSide(color: AppColors.goldSoft),
-              ),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(12),
-                onTap: actions[i].$3,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 12,
-                    horizontal: 4,
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(actions[i].$1, color: AppColors.gold, size: 20),
-                      const SizedBox(height: 6),
-                      Text(
-                        actions[i].$2,
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.cream,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
+          if (i < kGalleryPillars.length - 1) const SizedBox(height: 12),
         ],
       ],
     );
   }
 }
 
-class _PillarRow extends StatelessWidget {
-  const _PillarRow({
-    required this.assetPath,
-    required this.title,
-    required this.subtitle,
+class _QuickActionTile extends StatelessWidget {
+  const _QuickActionTile({
+    required this.icon,
+    required this.label,
     required this.onTap,
   });
 
-  final String assetPath;
-  final String title;
-  final String subtitle;
+  final IconData icon;
+  final String label;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: const BorderSide(color: AppColors.goldSoft),
-      ),
+      color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(10),
+        borderRadius: BorderRadius.circular(12),
+        child: Ink(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          decoration: BoxDecoration(
+            gradient: AppColors.cardGradient,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.goldSoft),
+          ),
           child: Row(
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.asset(
-                  assetPath,
-                  width: 68,
-                  height: 68,
-                  fit: BoxFit.cover,
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0x1AD4AF37),
+                  border: Border.all(color: AppColors.goldSoft),
+                ),
+                child: Icon(icon, size: 17, color: AppColors.gold),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.ivory,
+                  ),
                 ),
               ),
-              const SizedBox(width: 12),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PillarCard extends StatelessWidget {
+  const _PillarCard({required this.pillar, required this.onTap});
+
+  final PillarSpec pillar;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Ink(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            gradient: AppColors.cardGradient,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppColors.goldSoft),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 68,
+                height: 68,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: AppColors.goldSoft),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Image.asset(pillar.assetPath, fit: BoxFit.cover),
+              ),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title,
+                      pillar.title,
                       style: const TextStyle(
                         fontFamily: 'serif',
-                        fontSize: 15,
+                        fontSize: 15.5,
                         fontWeight: FontWeight.w700,
                         color: AppColors.gold,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      subtitle,
+                      pillar.description,
                       style: const TextStyle(
                         fontSize: 12.5,
                         height: 1.35,
-                        color: AppColors.mutedCream,
+                        color: AppColors.cream,
                       ),
                     ),
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: AppColors.goldSoft),
+              const SizedBox(width: 6),
+              const Icon(
+                Icons.chevron_right,
+                color: AppColors.gold,
+                size: 20,
+              ),
             ],
           ),
         ),

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Treasure Detail Bottom Sheet — The Golden Tree — Antiques &amp; Resale Gallery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col items-center">
+
+  <div class="w-full max-w-md min-h-screen bg-surface flex flex-col justify-between relative overflow-hidden">
+
+    <!-- Dimmed Background Context (Treasures Grid Preview) -->
+    <div class="px-page-margin pt-gutter-lg opacity-25 pointer-events-none select-none flex flex-col gap-gutter-lg" aria-hidden="true">
+      <div class="min-h-12 rounded-full bg-surface-container border border-molten-gold/30 px-gutter-lg flex items-center">
+        <span class="text-body-md text-on-surface-variant">Search antiques, jewelry, furniture...</span>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div class="rounded-md bg-surface-container border border-molten-gold/30 h-44"></div>
+        <div class="rounded-md bg-surface-container border border-molten-gold/30 h-44"></div>
+      </div>
+    </div>
+
+    <!-- Scrim -->
+    <div class="absolute inset-0 bg-surface-container-lowest/75 z-10" aria-hidden="true"></div>
+
+    <!-- Treasure Detail Modal Bottom Sheet -->
+    <section
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sheet-item-title"
+      data-component-id="modal-standard"
+      data-component-type="modal"
+      data-component-variant="standard"
+      class="relative z-20 mt-auto w-full rounded-t-xl bg-surface-container-high border-t border-x border-molten-gold/40 px-gutter-xl pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg"
+    >
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-molten-gold/40 mx-auto" aria-hidden="true"></div>
+
+      <!-- Large Photo Preview -->
+      <div class="relative aspect-[4/3] w-full rounded-md overflow-hidden border border-molten-gold/30 bg-surface-container">
+        <img
+          src="../../images/treasure_pocket_watch.jpg"
+          alt="19th-Century Elgin 14k Gold Pocket Watch"
+          class="w-full h-full object-cover"
+        />
+        <a
+          href="../treasures/Treasures.html"
+          aria-label="Close detail sheet"
+          class="absolute top-2 right-2 w-12 h-12 rounded-full bg-deep-espresso/85 border border-molten-gold/40 text-molten-gold flex items-center justify-center transition-colors duration-state-change hover:bg-surface-container"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Category Pill, Title, Price & Era/Condition Description -->
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="inline-flex self-start px-gutter-md py-gutter-xs rounded-full border border-molten-gold/40 bg-surface-container text-molten-gold font-label text-label-sm">
+          Style &amp; Sparkle
+        </span>
+
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h1 id="sheet-item-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-crisp-ivory text-balance">
+            Elgin 14k Gold Pocket Watch
+          </h1>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-molten-gold tabular-nums shrink-0">
+            $1,250
+          </span>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Circa 1894 &bull; 15-jewel movement in a hand-engraved floral 14k yellow gold hunter case. Tested and keeping accurate time with minimal patina consistent with age.
+        </p>
+      </div>
+
+      <!-- Actions -->
+      <footer class="flex flex-col gap-gutter-md pt-gutter-xs">
+        <button
+          id="sheet-fav-btn"
+          type="button"
+          aria-pressed="false"
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          class="inline-flex items-center justify-center gap-gutter-sm min-h-12 w-full rounded-full bg-surface-container border border-molten-gold/30 text-crisp-ivory font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-highest hover:border-molten-gold/60"
+        >
+          <svg class="w-5 h-5 text-molten-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+          <span data-design-text-token="label-lg">Save to Favorites</span>
+        </button>
+
+        <a
+          href="tel:9892563040"
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          class="inline-flex items-center justify-center gap-gutter-sm min-h-12 w-full rounded-full bg-gradient-to-r from-gold-highlight via-molten-gold to-gold-shadow text-deep-espresso font-label text-label-lg transition-opacity duration-state-change hover:opacity-90"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span data-design-text-token="label-lg">Call About This Piece</span>
+        </a>
+      </footer>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('sheet-fav-btn');
+      btn.addEventListener('click', () => {
+        const next = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        btn.querySelector('svg').setAttribute('fill', next ? 'currentColor' : 'none');
+        btn.querySelector('span').textContent = next ? 'Saved to Favorites' : 'Save to Favorites';
+      });
+    })();
+  </script>
+
+</body>
+</html>
