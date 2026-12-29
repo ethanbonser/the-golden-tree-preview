@@ -5,7 +5,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {".git", "backups", "backups_pre_mobbin_upgrade", "node_modules", "__pycache__"}
+SKIP_DIRS = {".git", "backups", "backups_pre_mobbin_upgrade", "node_modules", "__pycache__", "build", ".dart_tool", "ephemeral"}
 
 
 def main() -> int:
