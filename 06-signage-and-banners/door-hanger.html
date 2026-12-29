@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reversible Open / Closed Doorknob Door Hanger — The Golden Tree</title>
+  <link rel="icon" type="image/webp" href="../web-thumbs/logo-circular-seal.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #14100C;
+      --charcoal: #1E1813;
+      --gold: #D4AF37;
+      --gold-light: #F7CE52;
+      --gold-dark: #9E6310;
+      --ivory: #FAF4E6;
+      --cream: #FBF7EE;
+      --champagne: #F3E2B3;
+    }
+    @page { size: letter portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d0a08;
+      color: var(--ivory);
+      font-family: 'Inter', sans-serif;
+      padding: 20px 12px 36px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .toolbar {
+      max-width: 8.5in;
+      margin: 0 auto 16px;
+      background: var(--charcoal);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 8px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .toolbar p { font-size: 0.82rem; color: var(--champagne); }
+    .toolbar strong { color: var(--gold); }
+    .btn {
+      background: linear-gradient(135deg, #FFF7CE, #D4AF37, #9E6310);
+      color: var(--espresso);
+      border: none;
+      padding: 9px 18px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    /* US Letter Sheet holding 2x 4.25" x 11" Door Hangers side-by-side */
+    .sheet {
+      width: 8.5in;
+      height: 11in;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 4.25in 4.25in;
+      background: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+      position: relative;
+    }
+    /* Center vertical cut guide */
+    .sheet::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 4.25in;
+      border-left: 1px dashed rgba(212, 175, 55, 0.65);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .hanger {
+      width: 4.25in;
+      height: 11in;
+      position: relative;
+      padding: 0.28in 0.28in 0.32in;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* OPEN Side (Dark Espresso + Hero Oak Backdrop) */
+    .hanger-open {
+      background: var(--espresso);
+      color: var(--ivory);
+    }
+    .hanger-open .bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: 0.36;
+      z-index: 0;
+    }
+    .hanger-open .scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 16, 12, 0.68) 0%,
+        rgba(20, 16, 12, 0.55) 36%,
+        rgba(20, 16, 12, 0.90) 72%,
+        rgba(20, 16, 12, 0.97) 100%
+      );
+      z-index: 1;
+    }
+
+    /* CLOSED Side (Warm Antique Cream — instantly distinguishable from outside!) */
+    .hanger-closed {
+      background: linear-gradient(180deg, #FBF7EE 0%, #F4E9D2 100%);
+      color: var(--espresso);
+    }
+
+    /* Ornate inner border frame */
+    .frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.2in 0.22in 0.22in;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hanger-closed .frame {
+      border-color: var(--espresso);
+      outline: 1px solid #B8860B;
+      outline-offset: -7px;
+    }
+
+    /* Doorknob Die-Cut Circle + Entry Slit */
+    .knob-area {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 0.08in;
+      margin-bottom: 0.1in;
+    }
+    .side-tag {
+      font-size: 0.56rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.72;
+      margin-bottom: 6px;
+    }
+    .knob-hole {
+      width: 1.5in;
+      height: 1.5in;
+      border-radius: 50%;
+      border: 1.8px dashed var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.56rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--champagne);
+      background: rgba(20, 16, 12, 0.35);
+      position: relative;
+    }
+    .hanger-closed .knob-hole {
+      border-color: #8A6608;
+      color: #6E5108;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    /* Entry slit from left edge into knob hole */
+    .knob-hole::before {
+      content: "";
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      width: 1.15in;
+      border-top: 1.5px dashed var(--gold);
+    }
+    .hanger-closed .knob-hole::before {
+      border-top-color: #8A6608;
+    }
+
+    /* Exact Brand Wordmark Lockup */
+    .wm-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 4px 0 8px;
+    }
+    .wm-the {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--ivory);
+      margin-bottom: 2px;
+    }
+    .hanger-closed .wm-the { color: var(--espresso); }
+    .wm-the::before, .wm-the::after {
+      content: "";
+      width: 36px;
+      height: 4px;
+      border-top: 1.5px solid #E5B94C;
+      border-bottom: 1px solid #C8962E;
+    }
+    .hanger-closed .wm-the::before, .hanger-closed .wm-the::after {
+      border-top-color: #8A6608;
+      border-bottom-color: #B8860B;
+    }
+    .wm-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.62rem;
+      letter-spacing: 0.06em;
+      line-height: 1.02;
+      background: linear-gradient(180deg, #FFF7CE 0%, #F7CE52 28%, #D99B26 56%, #9E6310 78%, #F4CA58 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hanger-closed .wm-title {
+      background: none;
+      -webkit-text-fill-color: var(--espresso);
+      color: var(--espresso);
+    }
+    .wm-cap { font-size: 1.22em; }
+    .wm-sub {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      margin-top: 3px;
+    }
+    .hanger-closed .wm-sub { color: #5E450A; }
+    .wm-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 82%;
+      margin: 6px auto 0;
+    }
+    .wm-ornament::before, .wm-ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #E5B94C;
+    }
+    .hanger-closed .wm-ornament::before, .hanger-closed .wm-ornament::after {
+      background: #9E7B16;
+    }
+
+    /* Main Status Badge */
+    .status-block {
+      width: 100%;
+      padding: 14px 10px;
+      border-radius: 8px;
+      margin: 6px 0;
+    }
+    .status-open {
+      background: linear-gradient(135deg, rgba(255, 247, 206, 0.14), rgba(212, 175, 55, 0.22));
+      border: 1.5px solid var(--gold);
+    }
+    .status-closed {
+      background: var(--espresso);
+      border: 1.5px solid var(--gold);
+      color: var(--ivory);
+    }
+    .status-kicker {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--champagne);
+      margin-bottom: 2px;
+    }
+    .status-word {
+      font-family: 'Cinzel', serif;
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      color: #F7CE52;
+    }
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--champagne);
+      margin: 6px 0 4px;
+    }
+    .hanger-closed .tagline { color: #3D3124; }
+    .pillars {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hanger-closed .pillars { color: #7C5806; }
+
+    /* Hours / Editable Note Box */
+    .info-card {
+      width: 100%;
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-size: 0.72rem;
+      line-height: 1.45;
+      margin: 4px 0 8px;
+    }
+    .hanger-open .info-card {
+      background: rgba(20, 16, 12, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--ivory);
+    }
+    .hanger-closed .info-card {
+      background: #ffffff;
+      border: 1px solid #C8B489;
+      color: var(--espresso);
+    }
+    .info-card strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .hanger-closed .info-card strong { color: #8A6608; }
+    .note-line {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed #C8B489;
+      font-size: 0.7rem;
+      font-style: italic;
+      color: #4D3F30;
+      outline: none;
+    }
+
+    /* QR + Footer */
+    .qr-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .qr-frame {
+      background: #ffffff;
+      padding: 5px;
+      border-radius: 6px;
+      border: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .qr-frame img { width: 0.88in; height: 0.88in; display: block; }
+    .qr-copy {
+      text-align: left;
+      font-size: 0.67rem;
+      line-height: 1.38;
+    }
+    .qr-copy strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.69rem;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .hanger-closed .qr-copy strong { color: var(--espresso); }
+    .footer-meta {
+      width: 100%;
+      border-top: 1px solid rgba(212, 175, 55, 0.45);
+      padding-top: 6px;
+      font-size: 0.64rem;
+      line-height: 1.38;
+    }
+    .hanger-closed .footer-meta { border-top-color: #B8860B; color: #3D3124; }
+    .footer-meta strong { color: var(--gold-light); font-size: 0.72rem; }
+    .hanger-closed .footer-meta strong { color: var(--espresso); }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <p><strong>Reversible Open / Closed Doorknob Door Hanger</strong> (2-Up on 8.5"&times;11" Letter &bull; 4.25"&times;11" each).<br />Print on heavy cardstock, cut down the center dashed line, punch the doorknob circle + slit, and glue back-to-back.</p>
+    <button class="btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="sheet">
+    <!-- SIDE A: OPEN -->
+    <div class="hanger hanger-open">
+      <img class="bg-img" src="../01-brand-assets/golden-tree-hero.png" alt="" />
+      <div class="scrim"></div>
+      <div class="frame">
+        <div class="knob-area">
+          <div class="side-tag">Front Side &bull; Display When Open</div>
+          <div class="knob-hole">Cut Doorknob<br />Hole Here</div>
+        </div>
+
+        <div>
+          <div class="wm-lockup">
+            <span class="wm-the">THE</span>
+            <div class="wm-title"><span class="wm-cap">G</span>OLDEN <span class="wm-cap">T</span>REE</div>
+            <div class="wm-sub">Antiques &amp; Resale Gallery</div>
+            <div class="wm-ornament" aria-hidden="true">
+              <svg width="20" height="10" viewBox="0 0 26 12" fill="none"><path d="M13 2C10.5 2 9 4.5 6.5 4.5C4.5 4.5 3 3.2 2 2M13 2C15.5 2 17 4.5 19.5 4.5C21.5 4.5 23 3.2 24 2M13 2V10" stroke="#E5B94C" stroke-width="1.3" stroke-linecap="round"/><circle cx="13" cy="6" r="1.4" fill="#F7CE52"/></svg>
+            </div>
+          </div>
+
+          <div class="status-block status-open">
+            <div class="status-kicker">Come on in &mdash; We&rsquo;re</div>
+            <div class="status-word">OPEN</div>
+          </div>
+
+          <p class="tagline">Discover something worth keeping.</p>
+          <p class="pillars">Style &amp; Sparkle &bull; Home &amp; Heritage &bull; Rare Finds</p>
+
+          <div class="info-card">
+            <strong>Gallery Hours</strong>
+            Monday &ndash; Saturday: 11:00 AM &ndash; 5:00 PM<br />
+            Closed Sundays &bull; Private Showings Available
+          </div>
+        </div>
+
+        <div style="width:100%;">
+          <div class="qr-row">
+            <div class="qr-frame"><img src="../10-qr-codes/qr-website.png" alt="Website QR Code" /></div>
+            <div class="qr-copy">
+              <strong>Explore Online</strong>
+              Scan to browse curated treasures, hours, and consignment info anytime.
+            </div>
+          </div>
+          <div class="footer-meta" style="margin-top:8px;">
+            127 E. Maple St., Gladwin, MI 48624<br />
+            <strong>989-256-3040</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDE B: CLOSED -->
+    <div class="hanger hanger-closed">
+      <div class="frame">
+        <div class="knob-area">
+          <div class="side-tag">Back Side &bull; Display When Closed</div>
+          <div class="knob-hole">Cut Doorknob<br />Hole Here</div>
+        </div>
+
+        <div>
+          <div class="wm-lockup">
+            <span class="wm-the">THE</span>
+            <div class="wm-title"><span class="wm-cap">G</span>OLDEN <span class="wm-cap">T</span>REE</div>
+            <div class="wm-sub">Antiques &amp; Resale Gallery</div>
+            <div class="wm-ornament" aria-hidden="true">
+              <svg width="20" height="10" viewBox="0 0 26 12" fill="none"><path d="M13 2C10.5 2 9 4.5 6.5 4.5C4.5 4.5 3 3.2 2 2M13 2C15.5 2 17 4.5 19.5 4.5C21.5 4.5 23 3.2 24 2M13 2V10" stroke="#8A6608" stroke-width="1.3" stroke-linecap="round"/><circle cx="13" cy="6" r="1.4" fill="#9E7B16"/></svg>
+            </div>
+          </div>
+
+          <div class="status-block status-closed">
+            <div class="status-kicker">Sorry, We&rsquo;re</div>
+            <div class="status-word">CLOSED</div>
+          </div>
+
+          <p class="tagline">See you on your next treasure hunt!</p>
+          <p class="pillars">Consignment &amp; Vendor Booths Welcome</p>
+
+          <div class="info-card">
+            <strong>Regular Store Hours</strong>
+            Monday &ndash; Saturday: 11:00 AM &ndash; 5:00 PM<br />
+            Closed Sundays
+            <div class="note-line" contenteditable="true">Note: Call ahead for private showings or holiday hours.</div>
+          </div>
+        </div>
+
+        <div style="width:100%;">
+          <div class="qr-row">
+            <div class="qr-frame"><img src="../10-qr-codes/qr-mobile-app.png" alt="Mobile App QR Code" /></div>
+            <div class="qr-copy">
+              <strong>Shop After Hours</strong>
+              Scan to open our mobile app, save favorites, or contact the gallery.
+            </div>
+          </div>
+          <div class="footer-meta" style="margin-top:8px;">
+            127 E. Maple St., Gladwin, MI 48624<br />
+            <strong>989-256-3040</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
