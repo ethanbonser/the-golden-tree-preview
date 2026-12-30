@@ -35,16 +35,21 @@ def make_thumb(png_path: str, thumb_name: str, max_dim: int = 640) -> None:
 def render_pc_wordmark(assets: dict) -> str:
     W, H = 3840, 2160
     im = Image.new("RGB", (W, H), ESPRESSO)
-    full_bleed_background(im, assets["hero"], darkness=0.42)
+    hero = assets["hero"].convert("RGB")
+    # Fit full hero (full golden tree + exact wordmark) cleanly in the upper 78% without cropping the tree or logo
+    target_w = min(W - 360, int((H * 0.74) * hero.width / hero.height))
+    target_h = int(target_w * hero.height / hero.width)
+    resized = hero.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    hx = (W - target_w) // 2
+    hy = 95
+    im.paste(resized, (hx, hy))
     draw = ImageDraw.Draw(im)
     draw_ornate_frame(draw, W, H, pad=54, gap=20)
 
-    draw_wordmark_lockup(im, W // 2, H // 2 + 120, scale=1.75, show_subtitle=True, max_w=W - 500)
-    draw = ImageDraw.Draw(im)
     tag = "Discover something worth keeping."
-    draw.text((W // 2, H // 2 + 370), tag, fill=PARCHMENT, font=fit_font(draw, tag, "italic", W - 600, 86), anchor="mm")
+    draw.text((W // 2, hy + target_h + 115), tag, fill=PARCHMENT, font=fit_font(draw, tag, "italic", W - 600, 86), anchor="mm")
     loc = "127 E. Maple St., Gladwin, MI 48624  •  989-256-3040"
-    draw.text((W // 2, H - 170), loc, fill=GOLD_BRIGHT, font=fit_font(draw, loc, "sans_b", W - 600, 38), anchor="mm")
+    draw.text((W // 2, H - 140), loc, fill=GOLD_BRIGHT, font=fit_font(draw, loc, "sans_b", W - 600, 38), anchor="mm")
 
     out = os.path.join(OUT_DIR, "wallpaper-pc-golden-tree-4k.png")
     im.save(out, "PNG", optimize=True)
@@ -55,7 +60,7 @@ def render_pc_wordmark(assets: dict) -> str:
 def render_pc_seal(assets: dict) -> str:
     W, H = 3840, 2160
     im = Image.new("RGB", (W, H), ESPRESSO)
-    full_bleed_background(im, assets["hero"], darkness=0.64)
+    full_bleed_background(im, assets["canopy"], darkness=0.22)
     draw = ImageDraw.Draw(im)
     draw_ornate_frame(draw, W, H, pad=54, gap=20)
 
@@ -75,16 +80,19 @@ def render_pc_seal(assets: dict) -> str:
 def render_mobile_wordmark(assets: dict) -> str:
     W, H = 1290, 2796
     im = Image.new("RGB", (W, H), ESPRESSO)
-    full_bleed_background(im, assets["hero"], darkness=0.45)
+    hero = assets["hero"].convert("RGB")
+    target_w = W - 130
+    target_h = int(target_w * hero.height / hero.width)
+    resized = hero.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    hx = (W - target_w) // 2
+    hy = int(H * 0.34)
+    im.paste(resized, (hx, hy))
     draw = ImageDraw.Draw(im)
     draw_ornate_frame(draw, W, H, pad=36, gap=14)
 
-    # Positioned below the phone lock-screen clock area
-    draw_wordmark_lockup(im, W // 2, int(H * 0.54), scale=0.98, show_subtitle=True, max_w=W - 160)
-    draw = ImageDraw.Draw(im)
-    draw.line([(220, int(H * 0.62)), (W - 220, int(H * 0.62))], fill=GOLD_DARK, width=2)
+    draw.line([(220, hy + target_h + 75), (W - 220, hy + target_h + 75)], fill=GOLD_DARK, width=2)
     tag = "Discover something worth keeping."
-    draw.text((W // 2, int(H * 0.66)), tag, fill=PARCHMENT, font=fit_font(draw, tag, "italic", W - 180, 56), anchor="mm")
+    draw.text((W // 2, hy + target_h + 150), tag, fill=PARCHMENT, font=fit_font(draw, tag, "italic", W - 180, 56), anchor="mm")
     loc = "127 E. Maple St., Gladwin, MI 48624"
     draw.text((W // 2, H - 220), loc, fill=GOLD_BRIGHT, font=fit_font(draw, loc, "sans_b", W - 180, 32), anchor="mm")
 
@@ -97,7 +105,7 @@ def render_mobile_wordmark(assets: dict) -> str:
 def render_mobile_crest(assets: dict) -> str:
     W, H = 1290, 2796
     im = Image.new("RGB", (W, H), ESPRESSO)
-    full_bleed_background(im, assets["hero"], darkness=0.62)
+    full_bleed_background(im, assets["canopy"], darkness=0.25)
     draw = ImageDraw.Draw(im)
     draw_ornate_frame(draw, W, H, pad=36, gap=14)
 

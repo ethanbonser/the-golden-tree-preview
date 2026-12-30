@@ -23,7 +23,7 @@ from generate_print_assets import (
 W, H, FPS = 1280, 720, 24
 
 
-def ken_burns_frame(img: Image.Image, progress: float, zoom_start: float = 1.0, zoom_end: float = 1.12) -> Image.Image:
+def ken_burns_frame(img: Image.Image, progress: float, zoom_start: float = 1.0, zoom_end: float = 1.06, tint_alpha: int = 24) -> Image.Image:
     z = zoom_start + (zoom_end - zoom_start) * progress
     iw, ih = img.size
     cw, ch = int(iw / z), int(ih / z)
@@ -31,8 +31,15 @@ def ken_burns_frame(img: Image.Image, progress: float, zoom_start: float = 1.0, 
     top = (ih - ch) // 2
     cropped = img.crop((left, top, left + cw, top + ch))
     frame = ImageOps.fit(cropped, (W, H), method=Image.Resampling.BILINEAR).convert("RGBA")
-    scrim = Image.new("RGBA", (W, H), (20, 16, 12, 135))
-    return Image.alpha_composite(frame, scrim).convert("RGB")
+    # Light forest-emerald tint (#0A2416) + soft bottom gradient band for captions
+    scrim = Image.new("RGBA", (W, H), (10, 36, 22, tint_alpha))
+    out = Image.alpha_composite(frame, scrim)
+    band = Image.new("RGBA", (W, H), (10, 36, 22, 0))
+    bd = ImageDraw.Draw(band)
+    for y in range(int(H * 0.70), H):
+        t = (y - int(H * 0.70)) / max(1, H - int(H * 0.70))
+        bd.line([(0, y), (W, y)], fill=(10, 36, 22, int(205 * t)))
+    return Image.alpha_composite(out, band).convert("RGB")
 
 
 def render_spot(filename: str, scenes: list[dict]) -> str:
@@ -43,25 +50,28 @@ def render_spot(filename: str, scenes: list[dict]) -> str:
         total_frames = int(sc["sec"] * FPS)
         src = Image.open(os.path.join(ROOT, sc["img"])).convert("RGB")
 
+        is_hero = "golden-tree-hero" in sc["img"]
         # Pre-render text overlay on transparent RGBA once per scene for fast encoding
         overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        if sc.get("lockup"):
+        if sc.get("lockup") and not is_hero:
             draw_wordmark_lockup(overlay, W // 2, 310, scale=0.88, show_subtitle=True)
         if sc.get("kicker"):
             d = ImageDraw.Draw(overlay)
             d.text((W // 2, 175), sc["kicker"].upper(), fill=GOLD_BRIGHT, font=font(24, "sans_b"), anchor="mm")
-        if sc.get("title"):
+        if sc.get("title") and not is_hero:
             draw_metallic_gold_text(overlay, (W // 2, 290), sc["title"], font(68, "roman"), anchor="mm", shadow_offset=4, glow_radius=8)
         if sc.get("subtitle"):
             d = ImageDraw.Draw(overlay)
-            d.multiline_text((W // 2, 435), sc["subtitle"], fill=PARCHMENT, font=font(36, "italic"), anchor="mm", align="center")
+            y_sub = 570 if is_hero else 435
+            d.multiline_text((W // 2, y_sub), sc["subtitle"], fill=PARCHMENT, font=font(34 if is_hero else 36, "italic"), anchor="mm", align="center")
         if sc.get("footer"):
             d = ImageDraw.Draw(overlay)
-            d.multiline_text((W // 2, 575), sc["footer"], fill=CHAMPAGNE, font=font(26, "sans_b"), anchor="mm", align="center")
+            y_foot = 640 if is_hero else 575
+            d.multiline_text((W // 2, y_foot), sc["footer"], fill=CHAMPAGNE, font=font(25 if is_hero else 26, "sans_b"), anchor="mm", align="center")
 
         for f_idx in range(total_frames):
             p = f_idx / max(1, total_frames - 1)
-            bg = ken_burns_frame(src, p).convert("RGBA")
+            bg = ken_burns_frame(src, p, zoom_end=1.05 if is_hero else 1.09, tint_alpha=0 if is_hero else 36).convert("RGBA")
             # Smooth fade-in/out on text overlay
             alpha_scale = min(1.0, f_idx / 10.0, (total_frames - 1 - f_idx) / 8.0)
             alpha_scale = max(0.0, alpha_scale)

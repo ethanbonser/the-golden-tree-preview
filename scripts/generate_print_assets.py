@@ -6,8 +6,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-ESPRESSO = (20, 16, 12)
-CHARCOAL = (30, 24, 19)
+ESPRESSO = (10, 36, 22)
+CHARCOAL = (15, 45, 29)
 GOLD = (212, 175, 55)
 GOLD_BRIGHT = (244, 210, 114)
 GOLD_DARK = (140, 109, 63)
@@ -238,20 +238,23 @@ def cover_crop(img: Image.Image, target_w: int, target_h: int) -> Image.Image:
     return ImageOps.fit(img.convert("RGB"), (target_w, target_h), method=Image.Resampling.LANCZOS)
 
 
-def full_bleed_background(im: Image.Image, hero: Image.Image, darkness: float = 0.55) -> None:
-    """Fill the entire canvas with cropped hero artwork + vertical gradient + subtle vignette."""
+def full_bleed_background(im: Image.Image, hero: Image.Image, darkness: float = 0.35) -> None:
+    """Fill the entire canvas with cropped hero artwork + light forest-emerald tint (bright golden tree)."""
     W, H = im.size
     bg = cover_crop(hero, W, H).convert("RGBA")
-    # Vertical gradient overlay (espresso #14100C, lighter in center, richer at top/bottom)
-    overlay = Image.new("RGBA", (W, H), (20, 16, 12, 0))
+    # Forest-emerald gradient overlay (#0A2416): keep upper tree bright, deepen bottom for legibility
+    overlay = Image.new("RGBA", (W, H), (10, 36, 22, 0))
     od = ImageDraw.Draw(overlay)
-    base_mid = int(145 * darkness + 35)
-    edge_alpha = min(238, int(215 + 35 * darkness))
+    base_mid = int(55 * darkness)
+    edge_alpha = min(205, int(130 + 60 * darkness))
     for y in range(H):
-        t = abs((y / max(1, H - 1)) - 0.44) * 2.0
-        t = min(1.0, t)
-        a = int(base_mid + (edge_alpha - base_mid) * (t ** 1.25))
-        od.line([(0, y), (W, y)], fill=(20, 16, 12, a))
+        norm_y = y / max(1, H - 1)
+        if norm_y < 0.45:
+            a = int(base_mid * (norm_y / 0.45))
+        else:
+            t = (norm_y - 0.45) / 0.55
+            a = int(base_mid + (edge_alpha - base_mid) * (t ** 1.15))
+        od.line([(0, y), (W, y)], fill=(10, 36, 22, a))
     merged = Image.alpha_composite(bg, overlay).convert("RGB")
     im.paste(merged, (0, 0))
 
@@ -328,6 +331,7 @@ def paste_arched_photo(base: Image.Image, photo: Image.Image, box: tuple[int, in
 def load_assets():
     return {
         "hero": Image.open(os.path.join(ROOT, "01-brand-assets", "golden-tree-hero.png")),
+        "canopy": Image.open(os.path.join(ROOT, "01-brand-assets", "golden-tree-canopy.png")),
         "seal_path": os.path.join(ROOT, "01-brand-assets", "logo-circular-seal.png"),
         "crest_path": os.path.join(ROOT, "01-brand-assets", "logo-crest-badge.png"),
         "s1": Image.open(os.path.join(ROOT, "09-photography-samples", "Sample (1).png")),
@@ -341,8 +345,8 @@ def load_assets():
 def render_digital_flyer(assets: dict) -> str:
     W, H = 1700, 2200
     im = Image.new("RGB", (W, H), ESPRESSO)
-    full_bleed_background(im, assets["hero"], darkness=0.52)
-    paste_gradient_fade(im, assets["hero"], (0, 0, W, 860), fade_bottom=True)
+    full_bleed_background(im, assets["canopy"], darkness=0.35)
+    paste_gradient_fade(im, assets["canopy"], (0, 0, W, 860), fade_bottom=True)
     draw = ImageDraw.Draw(im)
     draw_ornate_frame(draw, W, H, pad=28, gap=12)
 
@@ -402,8 +406,8 @@ def render_digital_flyer(assets: dict) -> str:
 def render_service_hours_flyer(assets: dict) -> str:
     W, H = 1700, 2200
     im = Image.new("RGB", (W, H), ESPRESSO)
-    full_bleed_background(im, assets["hero"], darkness=0.58)
-    paste_gradient_fade(im, assets["hero"], (0, 0, W, 600), fade_bottom=True)
+    full_bleed_background(im, assets["canopy"], darkness=0.38)
+    paste_gradient_fade(im, assets["canopy"], (0, 0, W, 600), fade_bottom=True)
     draw = ImageDraw.Draw(im)
     draw_ornate_frame(draw, W, H, pad=28, gap=14)
 
@@ -451,7 +455,7 @@ def render_service_hours_flyer(assets: dict) -> str:
 def render_lawn_sign(assets: dict) -> str:
     W, H = 2400, 1800
     im = Image.new("RGB", (W, H), ESPRESSO)
-    full_bleed_background(im, assets["hero"], darkness=0.52)
+    full_bleed_background(im, assets["canopy"], darkness=0.30)
     draw = ImageDraw.Draw(im)
     draw_ornate_frame(draw, W, H, pad=36, gap=16)
 
@@ -497,7 +501,7 @@ def render_lawn_sign(assets: dict) -> str:
 def render_store_desk_banner(assets: dict) -> str:
     W, H = 3000, 1000
     im = Image.new("RGB", (W, H), ESPRESSO)
-    full_bleed_background(im, assets["hero"], darkness=0.50)
+    full_bleed_background(im, assets["canopy"], darkness=0.30)
     draw = ImageDraw.Draw(im)
     draw_ornate_frame(draw, W, H, pad=26, gap=12)
 
@@ -533,8 +537,8 @@ def render_store_desk_banner(assets: dict) -> str:
 def render_flag_design(assets: dict) -> str:
     W, H = 1000, 2800
     im = Image.new("RGB", (W, H), ESPRESSO)
-    full_bleed_background(im, assets["hero"], darkness=0.52)
-    paste_gradient_fade(im, assets["hero"], (0, 0, W, 860), fade_bottom=True)
+    full_bleed_background(im, assets["canopy"], darkness=0.35)
+    paste_gradient_fade(im, assets["canopy"], (0, 0, W, 860), fade_bottom=True)
     draw = ImageDraw.Draw(im)
     draw_ornate_frame(draw, W, H, pad=28, gap=12)
 
@@ -618,7 +622,7 @@ def render_gift_certificate(assets: dict) -> str:
 def render_gift_cards(assets: dict) -> tuple[str, str]:
     W, H = 1050, 600
     front = Image.new("RGB", (W, H), ESPRESSO)
-    full_bleed_background(front, assets["hero"], darkness=0.50)
+    full_bleed_background(front, assets["canopy"], darkness=0.30)
     df = ImageDraw.Draw(front)
     draw_ornate_frame(df, W, H, pad=18, gap=8)
     draw_wordmark_lockup(front, W // 2, 290, scale=0.60, show_subtitle=True, max_w=W - 100)
@@ -629,7 +633,7 @@ def render_gift_cards(assets: dict) -> tuple[str, str]:
     front.save(out_front, "PNG", dpi=(300, 300))
 
     back = Image.new("RGB", (W, H), CHARCOAL)
-    full_bleed_background(back, assets["hero"], darkness=0.72)
+    full_bleed_background(back, assets["canopy"], darkness=0.52)
     db = ImageDraw.Draw(back)
     draw_ornate_frame(db, W, H, pad=18, gap=8)
     draw_metallic_gold_text(back, (375, 95), "THE GOLDEN TREE", fit_font(db, "THE GOLDEN TREE", "roman", 600, 36), anchor="mm", shadow_offset=2, glow_radius=4)
@@ -652,7 +656,7 @@ def render_gift_cards(assets: dict) -> tuple[str, str]:
 def render_social_media(assets: dict) -> tuple[str, str]:
     BW, BH = 1640, 624
     banner = Image.new("RGB", (BW, BH), ESPRESSO)
-    full_bleed_background(banner, assets["hero"], darkness=0.50)
+    full_bleed_background(banner, assets["canopy"], darkness=0.30)
     db = ImageDraw.Draw(banner)
     draw_ornate_frame(db, BW, BH, pad=16, gap=8)
     draw_wordmark_lockup(banner, BW // 2, 235, scale=0.90, show_subtitle=True, max_w=BW - 160)
@@ -665,7 +669,7 @@ def render_social_media(assets: dict) -> tuple[str, str]:
 
     PW = 1080
     prof = Image.new("RGB", (PW, PW), ESPRESSO)
-    full_bleed_background(prof, assets["hero"], darkness=0.52)
+    full_bleed_background(prof, assets["canopy"], darkness=0.32)
     dp = ImageDraw.Draw(prof)
     dp.ellipse([36, 36, PW - 36, PW - 36], outline=GOLD, width=8)
     draw_wordmark_lockup(prof, PW // 2, 715, scale=0.88, show_subtitle=True, max_w=PW - 180)

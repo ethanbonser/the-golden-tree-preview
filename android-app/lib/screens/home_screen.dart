@@ -22,43 +22,25 @@ class HomeScreen extends StatelessWidget {
       children: [
         // Atmospheric Hero Card with exact Stitch wordmark lockup
         Container(
-          constraints: const BoxConstraints(minHeight: 330),
           decoration: BoxDecoration(
+            color: AppColors.surface,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: const Color(0x73D4AF37)),
           ),
           clipBehavior: Clip.antiAlias,
-          child: Stack(
-            alignment: Alignment.center,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Positioned.fill(
-                child: Image.asset(
-                  GalleryInfo.heroAsset,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        const Color(0x8C14100C),
-                        const Color(0x6614100C),
-                        const Color(0xEB14100C),
-                      ],
-                    ),
-                  ),
-                ),
+              Image.asset(
+                GalleryInfo.heroAsset,
+                width: double.infinity,
+                fit: BoxFit.contain,
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 26, 20, 24),
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 22),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const GoldenTreeWordmark(titleSize: 27, capSize: 34),
-                    const SizedBox(height: 16),
                     const Text(
                       GalleryInfo.tagline,
                       textAlign: TextAlign.center,

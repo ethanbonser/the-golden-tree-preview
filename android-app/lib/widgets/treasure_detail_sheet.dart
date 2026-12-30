@@ -64,7 +64,7 @@ Future<void> showTreasureDetailSheet({
                         top: 8,
                         right: 8,
                         child: Material(
-                          color: const Color(0xD914100C),
+                          color: const Color(0xD90A2416),
                           shape: const CircleBorder(
                             side: BorderSide(color: AppColors.goldSoft),
                           ),

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-/// Dark-espresso and molten-gold heritage palette matching the Stitch UI spec.
+/// Deep forest-emerald and molten-gold heritage palette matching The Golden Tree brand poster.
 abstract final class AppColors {
-  static const Color background = Color(0xFF14100C); // deep-espresso
-  static const Color surfaceLowest = Color(0xFF0F0C09);
-  static const Color surfaceLow = Color(0xFF19140F);
-  static const Color surface = Color(0xFF1E1813); // warm-charcoal
-  static const Color surfaceElevated = Color(0xFF282019);
-  static const Color surfaceHighest = Color(0xFF332920);
+  static const Color background = Color(0xFF0A2416); // deep-forest-emerald
+  static const Color surfaceLowest = Color(0xFF071A10);
+  static const Color surfaceLow = Color(0xFF0C2A1A);
+  static const Color surface = Color(0xFF0F2D1D); // rich-emerald
+  static const Color surfaceElevated = Color(0xFF153B27);
+  static const Color surfaceHighest = Color(0xFF1B4A31);
 
   static const Color gold = Color(0xFFD4AF37); // molten-gold
   static const Color goldHighlight = Color(0xFFFFF7CE);

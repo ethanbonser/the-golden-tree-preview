@@ -7,18 +7,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
-    :root { --espresso:#14100C; --charcoal:#1E1813; --gold:#D4AF37; --champagne:#F3E2B3; --cream:#FBF7EE; }
+    :root { --espresso:#0A2416; --charcoal:#0F2D1D; --gold:#D4AF37; --champagne:#F3E2B3; --cream:#FBF7EE; }
     @page { size: 5in 7in; margin: 0.25in; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #14100C; font-family: 'Inter', sans-serif; color: var(--champagne); padding: 24px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .controls { max-width: 480px; margin: 0 auto 18px; background: #1E1813; border: 1px solid rgba(212,175,55,0.35); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; }
+    body { background: #0A2416; font-family: 'Inter', sans-serif; color: var(--champagne); padding: 24px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .controls { max-width: 480px; margin: 0 auto 18px; background: #0F2D1D; border: 1px solid rgba(212,175,55,0.35); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; }
     .controls label { font-size: 0.75rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 3px; }
-    .controls input { width: 100%; padding: 7px 10px; border-radius: 4px; border: 1px solid rgba(212,175,55,0.4); background: #14100C; color: #fff; font-size: 0.9rem; }
+    .controls input { width: 100%; padding: 7px 10px; border-radius: 4px; border: 1px solid rgba(212,175,55,0.4); background: #0A2416; color: #fff; font-size: 0.9rem; }
     .btn { background: var(--gold); color: var(--espresso); border: none; padding: 10px 18px; border-radius: 5px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
 
     .sign {
       width: 4.5in; min-height: 6.5in; margin: 0 auto;
-      background: linear-gradient(180deg, #16110D 0%, #1E1813 100%);
+      background: linear-gradient(180deg, #16110D 0%, #0F2D1D 100%);
       border: 2px solid var(--gold); outline: 1px solid rgba(243,226,179,0.4); outline-offset: -8px;
       border-radius: 8px; padding: 26px 24px; text-align: center;
       display: flex; flex-direction: column; justify-content: space-between; align-items: center;
@@ -104,7 +104,7 @@
       const payload = pass ? `WIFI:T:WPA;S:${ssid};P:${pass};;` : `WIFI:T:nopass;S:${ssid};;`;
       const container = document.getElementById('qrcode');
       container.innerHTML = '';
-      qr = new QRCode(container, { text: payload, width: 170, height: 170, colorDark: '#14100C', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+      qr = new QRCode(container, { text: payload, width: 170, height: 170, colorDark: '#0A2416', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
     }
     updateWifi();
   </script>

@@ -256,7 +256,7 @@ class _TreasureCard extends StatelessWidget {
                         top: 6,
                         right: 6,
                         child: Material(
-                          color: const Color(0xCC14100C),
+                          color: const Color(0xCC0A2416),
                           shape: const CircleBorder(
                             side: BorderSide(color: AppColors.goldSoft),
                           ),
