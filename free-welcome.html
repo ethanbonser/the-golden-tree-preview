@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Golden Tree — Complimentary Launch Gifts | ChillVibez Studios</title>
+  <link rel="icon" type="image/webp" href="web-thumbs/logo-circular-seal.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #14100C;
+      --charcoal: #1E1813;
+      --gold: #D4AF37;
+      --champagne: #F3E2B3;
+      --ivory: #FAF4E6;
+      --border: rgba(212, 175, 55, 0.34);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--espresso);
+      color: var(--champagne);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+    .container { width: min(1040px, 92%); margin: 0 auto; padding: 36px 0 48px; }
+
+    .hero {
+      position: relative;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 46px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      background:
+        linear-gradient(180deg, rgba(20, 16, 12, 0.72), rgba(20, 16, 12, 0.92)),
+        url("01-brand-assets/golden-tree-hero.png") center/cover no-repeat;
+    }
+    .wm-the {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      color: var(--ivory);
+      margin-bottom: 4px;
+    }
+    .wm-the::before, .wm-the::after {
+      content: "";
+      width: 56px;
+      height: 5px;
+      border-top: 1.5px solid #E5B94C;
+      border-bottom: 1px solid #C8962E;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #FFF7CE 0%, #F7CE52 28%, #D99B26 56%, #9E6310 78%, #F4CA58 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .wm-cap { font-size: 1.22em; }
+    .sub {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      margin-top: 4px;
+    }
+    .pill {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold);
+      color: #FFF7CE;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--ivory);
+      margin-top: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-top { display: flex; gap: 12px; align-items: flex-start; }
+    .thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .free-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      background: var(--gold);
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 5px;
+    }
+    .card h2 {
+      font-family: 'Cinzel', serif;
+      color: var(--ivory);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .card p { font-size: 0.84rem; color: var(--champagne); opacity: 0.9; }
+    .btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 7px 14px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: var(--gold); color: var(--espresso); }
+
+    .contact-panel {
+      background: linear-gradient(135deg, #141124 0%, #241942 52%, #132245 100%);
+      border: 1.5px solid #8B5CF6;
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: #ffffff;
+    }
+    .contact-left { display: flex; align-items: center; gap: 16px; max-width: 600px; }
+    .cv-logo {
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid #EC4899;
+      flex-shrink: 0;
+    }
+    .contact-left h3 { font-family: 'Cinzel', serif; color: #F472B6; font-size: 1.05rem; margin-bottom: 4px; }
+    .contact-left p { font-size: 0.86rem; color: #E2E8F0; }
+    .contact-left strong { color: #93C5FD; }
+    .qr-box {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 8px;
+      border: 2px solid #EC4899;
+      text-align: center;
+    }
+    .qr-box img { width: 120px; height: 120px; display: block; }
+    .qr-box span {
+      display: block;
+      color: #141124;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--champagne);
+      opacity: 0.85;
+    }
+    footer a { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <span class="wm-the">THE</span>
+      <h1><span class="wm-cap">G</span>OLDEN <span class="wm-cap">T</span>REE</h1>
+      <p class="sub">Antiques &amp; Resale Gallery</p>
+      <div class="pill">Complimentary Launch Gifts &bull; Free ($0.00)</div>
+      <p class="tag">Prepared with appreciation by ChillVibez Studios for your Gladwin opening.</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-top">
+          <img class="thumb" src="web-thumbs/free-printing-service-voucher.webp" alt="Free Printing Service Voucher" />
+          <div>
+            <span class="free-tag">Complimentary Voucher</span>
+            <h2>Free Printing Service</h2>
+            <p>Unlimited free printing for anything created for The Golden Tree — flyers, tags, forms, cards, or signage ($0.00).</p>
+          </div>
+        </div>
+        <a class="btn" href="05_Store_Addons_and_Pitch/free-printing-service.html" target="_blank">Open Free Printing Voucher</a>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <img class="thumb" src="web-thumbs/wallpaper-pc-golden-tree.webp" alt="PC and Mobile Wallpapers" />
+          <div>
+            <span class="free-tag">Complimentary Gift</span>
+            <h2>PC (4K) &amp; Mobile Wallpapers</h2>
+            <p>4 high-resolution branded backgrounds for your store computers and phones (Wordmark, Circular Seal &amp; Heritage Crest).</p>
+          </div>
+        </div>
+        <a class="btn" href="06_Wallpapers/wallpapers.html" target="_blank">Download Wallpapers</a>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <img class="thumb" src="web-thumbs/qr-website.webp" alt="Branded QR Codes and vCard" />
+          <div>
+            <span class="free-tag">Complimentary Gift</span>
+            <h2>Branded QR Codes &amp; vCard</h2>
+            <p>Printable checkout QR display card plus your store's Digital vCard for effortless customer contact saving.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn" href="10-qr-codes/qr-counter-card.html" target="_blank">Counter QR Card</a>
+          <a class="btn" href="10-qr-codes/vcard.html" target="_blank">Digital vCard</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="free-tag">Complimentary Gift</span>
+          <h2>Official Store Letterhead</h2>
+          <p>Editable 8.5"&times;11" Golden Tree business stationery with Circular Seal header for vendor and client letters.</p>
+        </div>
+        <a class="btn" href="02_InStore_Checkout/letterhead-template.html" target="_blank">Open Editable Letterhead</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="free-tag">Complimentary Gift</span>
+          <h2>Customer FAQ &amp; Return Policy</h2>
+          <p>Printable counter sheet answering shopper questions on hours, as-is final sales, consignment, and booths.</p>
+        </div>
+        <a class="btn" href="02_InStore_Checkout/Customer_FAQ_and_Return_Policy.html" target="_blank">Open FAQ &amp; Policy</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="free-tag">Complimentary Gift</span>
+          <h2>Grand Opening Launch Checklist</h2>
+          <p>Interactive opening-week checklist covering signage, checkout prep, booth setup, and local rollout.</p>
+        </div>
+        <a class="btn" href="05_Store_Addons_and_Pitch/Grand_Opening_Launch_Checklist.html" target="_blank">Open Launch Checklist</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="free-tag">Complimentary Gift</span>
+          <h2>Google Business Profile Copy Pack</h2>
+          <p>Ready-to-paste business description, categories, service listings, and Q&amp;A entries optimized for Gladwin, MI.</p>
+        </div>
+        <a class="btn" href="03_Local_Marketing/google-business-profile-copy.md" target="_blank">Open Copy Pack</a>
+      </article>
+    </section>
+
+    <section class="contact-panel">
+      <div class="contact-left">
+        <img class="cv-logo" src="01-brand-assets/chillvibez-studios-logo.png" alt="ChillVibez Studios" />
+        <div>
+          <h3>Your Contact — ChillVibez Studios</h3>
+          <p>
+            <strong>Ethan Bonser</strong> &bull; Gladwin, Michigan<br />
+            <strong>Phone:</strong> 989-424-0350 &bull; <strong>Email:</strong> ethanbonser@gmail.com<br />
+            Scan the QR code with your phone camera to save my contact card directly to your phone.
+          </p>
+        </div>
+      </div>
+      <div class="qr-box">
+        <img src="05_Store_Addons_and_Pitch/chillvibez-contact-qr.png" alt="ChillVibez Studios vCard QR Code" />
+        <span>Scan to Save Contact</span>
+      </div>
+    </section>
+
+    <footer>
+      127 E. Maple St., Gladwin, MI 48624 &bull; 989-256-3040<br />
+      Interested in launching the full Website, Mobile App, TV Ads &amp; Operations Suite?
+      <a href="05_Store_Addons_and_Pitch/ChillVibez_Studios_Subscription_Pricing_Sheet.pdf" target="_blank">View Subscription Plans (PDF)</a>
+    </footer>
+  </div>
+</body>
+</html>
