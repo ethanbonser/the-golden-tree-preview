@@ -440,9 +440,35 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       font-size: 0.67rem;
       color: var(--muted);
       letter-spacing: 0.02em;
+    }
+    .footer-qr {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .footer-qr img {
+      width: 48px;
+      height: 48px;
+      border: 1.5px solid var(--purple);
+      border-radius: 5px;
+      background: #ffffff;
+      padding: 2px;
+      display: block;
+    }
+    .footer-qr-text {
+      text-align: right;
+      line-height: 1.25;
+      font-size: 0.6rem;
+    }
+    .footer-qr-text strong {
+      display: block;
+      color: var(--purple-deep);
+      font-size: 0.64rem;
     }
     .footer strong {
       color: var(--ink);
@@ -690,8 +716,17 @@
     </div>
 
     <div class="footer">
-      <div><strong>ChillVibez Studios</strong> &bull; Ethan Bonser &bull; Gladwin, MI &bull; <strong>ethanbonser@proton.me</strong></div>
-      <div style="color:#6D28D9;font-weight:700;">Ready to launch? Pick a plan &amp; go live today!</div>
+      <div style="line-height:1.4;">
+        <div><strong>ChillVibez Studios / Labs</strong> &bull; Ethan Tyler Bonser &bull; Gladwin, MI &bull; <strong>ethanbonser@proton.me</strong></div>
+        <div style="color:#6D28D9;font-weight:700;">Ready to launch? Pick a plan &amp; go live today!</div>
+      </div>
+      <div class="footer-qr">
+        <div class="footer-qr-text">
+          <strong>Save My Contact</strong>
+          Scan QR (vCard)
+        </div>
+        <img src="chillvibez-contact-qr.png" alt="Scan to Save ChillVibez Studios Contact (vCard)" />
+      </div>
     </div>
   </div>
 </body>
