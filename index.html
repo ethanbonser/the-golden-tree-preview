@@ -44,27 +44,38 @@
     }
     .about-suite {
       background: var(--charcoal); border: 1px solid var(--border); border-left: 4px solid var(--gold);
-      border-radius: 8px; padding: 20px 24px; margin-bottom: 32px;
+      border-radius: 8px; padding: 20px 24px; margin-bottom: 24px;
     }
     .about-suite h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.1rem; margin-bottom: 6px; }
     .about-suite p { font-size: 0.92rem; color: var(--parchment); opacity: 0.92; }
-    .logo-showcase { margin-bottom: 34px; }
-    .logo-showcase h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.3rem; margin-bottom: 6px; text-align: center; }
-    .logo-showcase > p { text-align: center; font-size: 0.9rem; opacity: 0.88; margin-bottom: 18px; }
-    .logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .logo-card {
-      background: var(--charcoal); border: 1px solid var(--border); border-radius: 8px; padding: 22px;
-      text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    .featured-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px;
+      margin-bottom: 26px;
     }
-    .logo-card img { width: 180px; height: 180px; object-fit: cover; border-radius: 8px; border: 2px solid var(--gold); margin-bottom: 14px; }
-    .logo-card.round img { border-radius: 50%; }
-    .logo-card h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.05rem; margin-bottom: 6px; }
-    .logo-card p { font-size: 0.84rem; opacity: 0.9; margin-bottom: 14px; }
-    .logo-card a {
-      font-size: 0.8rem; color: var(--gold); border: 1px solid var(--border); padding: 6px 14px;
-      border-radius: 4px; text-decoration: none; font-weight: 600;
+    .feat-card {
+      background: var(--charcoal); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .logo-card a:hover { background: var(--gold); color: var(--espresso); }
+    .feat-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .feat-card img { width: 100%; height: 148px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .feat-body { padding: 14px 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 10px; }
+    .feat-kicker { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .feat-body h3 { font-family: 'Cinzel', serif; color: var(--parchment); font-size: 1.02rem; line-height: 1.25; }
+    .feat-body p { font-size: 0.82rem; color: var(--champagne); opacity: 0.88; }
+    .feat-link { color: var(--gold); font-size: 0.84rem; font-weight: 600; text-decoration: none; }
+    .feat-link:hover { text-decoration: underline; color: #FFF7CE; }
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; padding: 10px 14px;
+      background: rgba(15, 45, 29, 0.85); border: 1px solid var(--border); border-radius: 8px;
+      position: sticky; top: 10px; z-index: 20; backdrop-filter: blur(8px);
+    }
+    .filter-btn {
+      background: transparent; color: var(--champagne); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--gold); color: #FFF7CE; }
+    .filter-btn.active { background: var(--gold); color: var(--espresso); border-color: var(--gold); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(490px, 1fr)); gap: 22px; }
     .card {
       background: var(--charcoal); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px;
@@ -80,7 +91,7 @@
     .item-list li:last-child { border-bottom: none; padding-bottom: 2px; }
     .thumb {
       width: 64px; height: 64px; flex-shrink: 0; object-fit: cover;
-      border-radius: 5px; border: 1px solid var(--gold); background: #0d0a08;
+      border-radius: 5px; border: 1px solid var(--gold); background: #0A2416;
     }
     .item-info { flex: 1; font-size: 0.84rem; line-height: 1.5; }
     .item-info a {
@@ -108,11 +119,67 @@
 
     <section class="about-suite">
       <h2>About This Brand &amp; Digital Suite</h2>
-      <p>Created by <strong>ChillVibez Studios (Ethan Bonser)</strong> for <strong>The Golden Tree &mdash; Antiques &amp; Resale Gallery</strong> (127 E. Maple St., Gladwin, MI 48624 &bull; 989-256-3040). Every logo, website, mobile app, TV commercial, print flyer, store sign, editable consignor form, and social campaign below is cataloged with its size, format, and purpose so you can preview, print, or share any asset immediately.</p>
+      <p>Created by <strong>ChillVibez Studios (Ethan Bonser)</strong> for <strong>The Golden Tree &mdash; Antiques &amp; Resale Gallery</strong> (127 E. Maple St., Gladwin, MI 48624 &bull; 989-256-3040). Every website, mobile app, TV commercial, print flyer, store sign, editable consignor form, and social campaign below is organized by category so you can preview, print, or share any asset immediately.</p>
     </section>
 
-    <section class="grid">
-      <article class="card">
+    <section class="featured-row" aria-label="Featured Deliverables">
+      <article class="feat-card">
+        <img decoding="async" src="web-thumbs/golden-tree-hero.webp" alt="Official Website Preview" />
+        <div class="feat-body">
+          <div>
+            <span class="feat-kicker">Website</span>
+            <h3>Official Gallery Website</h3>
+            <p>Responsive web showcase for Gladwin visitors, treasures, and consignment.</p>
+          </div>
+          <a class="feat-link" href="02-website/index.html" target="_blank">Open Website &rarr;</a>
+        </div>
+      </article>
+      <article class="feat-card">
+        <img decoding="async" src="web-thumbs/qr-mobile-app.webp" alt="Mobile App Preview" />
+        <div class="feat-body">
+          <div>
+            <span class="feat-kicker">Mobile &amp; Android</span>
+            <h3>5-Tab App &amp; Android APK</h3>
+            <p>Interactive web app plus installable Android APK (54.7 MB).</p>
+          </div>
+          <a class="feat-link" href="03-mobile-app/index.html" target="_blank">Launch App Preview &rarr;</a>
+        </div>
+      </article>
+      <article class="feat-card">
+        <img decoding="async" src="web-thumbs/facebook-banner-gallery-edition.webp" alt="TV Commercials Preview" />
+        <div class="feat-body">
+          <div>
+            <span class="feat-kicker">Video &amp; Broadcast</span>
+            <h3>16:9 TV Commercials</h3>
+            <p>Three broadcast-ready MP4 spots with interactive player.</p>
+          </div>
+          <a class="feat-link" href="04-tv-ads/tv-ads-showcase.html" target="_blank">Watch Commercials &rarr;</a>
+        </div>
+      </article>
+      <article class="feat-card">
+        <img decoding="async" src="web-thumbs/flyer-digital.webp" alt="Brand Book & Print Preview" />
+        <div class="feat-body">
+          <div>
+            <span class="feat-kicker">Brand Guidelines</span>
+            <h3>12-Page Brand Book PDF</h3>
+            <p>Complete visual standards, typography, palette, and usage specs.</p>
+          </div>
+          <a class="feat-link" href="11-brand-book/The-Golden-Tree-Brand-Book.pdf" target="_blank">Open Brand Book &rarr;</a>
+        </div>
+      </article>
+    </section>
+
+    <nav class="filter-bar" aria-label="Filter Brand Assets">
+      <button class="filter-btn active" data-filter="all">All Assets</button>
+      <button class="filter-btn" data-filter="brand-web">Brand &amp; Web</button>
+      <button class="filter-btn" data-filter="tv-social">TV &amp; Social</button>
+      <button class="filter-btn" data-filter="print-signage">Print &amp; Signage</button>
+      <button class="filter-btn" data-filter="instore-ops">In-Store &amp; Ops</button>
+      <button class="filter-btn" data-filter="studio-pitch">Studio &amp; Pitch</button>
+    </nav>
+
+    <section class="grid" id="assetGrid">
+      <article class="card" data-cat="brand-web">
         <h2>0. Official Brand Artwork</h2>
         <p>Core sunlit golden oak artwork used across every print, web, mobile, and in-store asset.</p>
         <ul class="item-list">
@@ -126,7 +193,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="brand-web">
         <h2>1. Mobile &amp; Android App</h2>
         <p>Installable 5-tab mobile web app (PWA) and native Flutter Android app formatted for shoppers in Gladwin.</p>
         <ul class="item-list">
@@ -147,7 +214,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="tv-social">
         <h2>2. TV Commercials Suite</h2>
         <p>Broadcast-ready 16:9 commercials in both animated HTML5 and H.264 MP4 video formats.</p>
         <ul class="item-list">
@@ -179,7 +246,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="print-signage">
         <h2>3. Digital &amp; Service Hours Flyers</h2>
         <p>Full-bleed 8.5"&times;11" (1700&times;2200 PNG @ 200 DPI) print and digital flyers with ornate gold framing.</p>
         <ul class="item-list">
@@ -200,7 +267,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="print-signage">
         <h2>4. Lawn Sign, Desk Banner &amp; Flag</h2>
         <p>High-visibility outdoor and counter signage with full-bleed Golden Tree artwork and ornate borders.</p>
         <ul class="item-list">
@@ -241,7 +308,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="brand-web">
         <h2>5. Official Website</h2>
         <p>Full responsive desktop and mobile website built for The Golden Tree in Gladwin, MI.</p>
         <ul class="item-list">
@@ -255,7 +322,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="print-signage">
         <h2>6. Gift Certificates &amp; Gift Cards</h2>
         <p>Print-ready gift pieces for birthdays, holidays, and special occasions in-store.</p>
         <ul class="item-list">
@@ -276,7 +343,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="tv-social">
         <h2>8. Social Media &amp; USA Holiday Kits</h2>
         <p>Facebook cover banners, profile pictures, and 10 seasonal USA holiday editions.</p>
         <ul class="item-list">
@@ -297,7 +364,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="print-signage">
         <h2>9. Branded QR Codes &mdash; Complimentary FREE</h2>
         <p>Complimentary ($0.00) high-error-correction (<code>ERROR_CORRECT_H</code>) QR codes &amp; Digital vCard linked to your live public URLs.</p>
         <ul class="item-list">
@@ -332,7 +399,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="instore-ops">
         <h2>10. Consignment &amp; Vendor Booth Operations</h2>
         <p>Editable browser-ready forms and printable tags for daily consignor and booth management.</p>
         <ul class="item-list">
@@ -369,7 +436,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="instore-ops">
         <h2>11. In-Store &amp; Checkout Assets</h2>
         <p>Front-door signage, counter checkout templates, and store policy sheets.</p>
         <ul class="item-list">
@@ -419,7 +486,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="tv-social">
         <h2>12. Local Marketing &amp; Directory Pack</h2>
         <p>Reusable social post frames, editable event flyers, and Google Business Profile copy.</p>
         <ul class="item-list">
@@ -451,7 +518,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="brand-web">
         <h2>13. Brand Book PDF &amp; Spec Addenda</h2>
         <p>The complete 12-page Brand Book PDF plus standalone HTML visual, lighting, and festive style guides.</p>
         <ul class="item-list">
@@ -483,7 +550,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="studio-pitch">
         <h2>14. Store Addons, Launch Checklist &amp; Client Pitch</h2>
         <p>Print-ready loyalty &amp; review cards, in-store aisle signs, launch checklist, and ChillVibez Studios pitch sheet.</p>
         <ul class="item-list">
@@ -577,5 +644,21 @@
       </div>
     </footer>
   </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('#assetGrid .card');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var f = btn.getAttribute('data-filter');
+          cards.forEach(function (c) {
+            c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? 'flex' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
